@@ -57,4 +57,5 @@ def check(name, room):
 
 
 count = sum(check(n, r) for n, r in rooms.items())
+check("alagada",rooms["bombas"])
 print("OK:", count, "posicoes,", sum(len(r["doors"]) for r in rooms.values()), "saidas com sinal")

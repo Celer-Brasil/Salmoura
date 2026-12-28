@@ -1,13 +1,13 @@
 {
   "name": "Salmoura",
   "packageName": "celeros.salmoura",
-  "version": "0.5.0",
+  "version": "0.7.0",
   "api": 62,
   "author": "CelerOS",
   "type": "Game",
   "category": "Arcade",
   "description": "Explore os 12 ambientes do Ilhéu Raso. Decifre sinais, drene a torre e resgate os sobreviventes.",
-  "changelog": "Minimapa orientado pela câmera, rotas marcáveis e alertas de ataque. Dalva ganha uma esquiva com animação própria e recarga.",
+  "changelog": "Mar interativo e reflexos na maquete do farol. Segure sobre a água para criar ondas. Os passos deixam rastros nas salas alagadas.",
   "boards": [
     "guition-s31"
   ],

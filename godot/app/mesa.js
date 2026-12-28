@@ -195,7 +195,7 @@ function create(ui) {
         for(id in T.notes) if(s.tower[id]) a.push(T.notes[id]);
         if(s.tower.lastro) a.push(["Guincho","Use o setor da carta, a marca na oficina e o número da resposta de rádio. Confira o mapa."]);
         if(s.tower.estrelas) a.push(["Constelação","Na ordem da luz, leia as placas das bombas, da sala de cartas e do rádio."]);
-        if(s.took[4]) a.push(["Bilhete do Anselmo",ui.note]);
+        if(s.bag.indexOf("bilhete")>=0) a.push(["Bilhete do Anselmo",ui.note]);
         if(!a.length) a.push(["Caderno vazio","Leia os papéis da estação para anotar as pistas."]);
         n=a[(page%a.length+a.length)%a.length];
         ui.sheet("PISTAS   /   "+((page%a.length+a.length)%a.length+1)+" DE "+a.length);

@@ -11,6 +11,7 @@ int main(int argc, char** argv) {
     std::ifstream in(argv[2]);
     char kind;
     int frames = 0, checked = 0, most = 0, dropped = 0, bad = 0, asked = 0, wrong = 0;
+    int minified = 0, reflected = 0, mapped = 0, water = 0, fallback = 0, wet = 0;
     double tiles = 0;
     std::string name;
     while (in >> kind) {
@@ -25,29 +26,43 @@ int main(int argc, char** argv) {
         }
         else if (kind == 'P') { in >> name; if (frames) h->save((out + "/" + name + ".ppm").c_str()); }
         else if (kind == 'D') {
-            int ms, w, t; in >> ms >> w >> t;
+            int ms, w, t, scale; in >> ms >> w >> t >> scale;
             if (w != h->w || t != h->h) { h->w = w; h->h = t; for (auto& b : h->buffer) b.assign(size_t(w) * t, 0x1234); h->frame = 0; }
-            if (!h->draw(ms)) return 4;
+            auto draw = [&](uint16_t* pixels, int dt, bool keep) {
+                CelerVideo v{sizeof(CelerVideo), 0, nullptr, nullptr, 0, 0};
+                CelerScreen target{pixels, w, w, t, scale, CELER_SCREEN_SWAP | CELER_SCREEN_VIDEO |
+                    (keep ? CELER_SCREEN_RETAINED : 2), nullptr, &v};
+                return core_frame(h->memory.data(), dt, &target);
+            };
+            if (!draw(h->buffer[h->frame & 1].data(), ms, h->frame > 1)) return 4;
+            ++h->frame;
             ++frames;
             const int tris = int(core_get(h->memory.data(), 0, 0));
             tiles += core_get(h->memory.data(), 1, 0);
             if (tris > most) most = tris;
             dropped += int(core_get(h->memory.data(), 2, 0));
-            if (frames % 97 == 0 && w == 704) {
+            const auto stat = [&](int i) { return int(core_get(h->memory.data(), i, 0)); };
+            mapped += stat(10); fallback += stat(11); water += stat(12);
+            if (w == 704 && stat(12)) ++wet;
+            if (stat(14) || (w != 384 && stat(13))) return 6;
+            reflected += stat(13); minified += stat(20);
+            if (frames % 97 == 0 || w == 384) {
                 // Mesmo estado, tela limpa: precisa sair identico.
                 auto partial = h->buffer[(h->frame - 1) & 1];
                 auto full = std::vector<uint16_t>(size_t(w) * t, 0x4321);
                 auto saved = h->memory;
-                CelerVideo v{sizeof(CelerVideo), 0, nullptr, nullptr, 0, 0};
-                CelerScreen s{full.data(), w, w, t, 0, CELER_SCREEN_SWAP | CELER_SCREEN_VIDEO | 2, nullptr, &v};
-                core_frame(h->memory.data(), 0, &s);
+                if (!draw(full.data(), 0, false)) return 4;
                 h->memory = saved;
                 ++checked;
                 if (full != partial) { ++bad; if (bad == 1) printf("quadro %d difere do redesenho completo\n", frames); }
             }
         }
     }
-    printf("%s: %d quadros, %d comparados, %d diferentes, max %d triangulos, %d descartes, media de %.0f blocos de 2904\n", bad || dropped || wrong > asked / 1000 ? "FALHOU" : "OK", frames, checked, bad, most, dropped, tiles / frames);
+    printf("C3D: %d com textura, %d sem textura por limite, %d com shader, %d quadros alagados\n",
+           mapped, fallback, water, wet);
+    printf("Maquete: %d triangulos refletidos, %d com mipmaps\n",reflected,minified);
+    if (!mapped || fallback || !water || !wet || !reflected || !minified) return 5;
+    printf("%s: %d quadros, %d comparados, %d diferentes, max %d triangulos, %d descartes, media de %.0f blocos de 5808\n", bad || dropped || wrong > asked / 1000 ? "FALHOU" : "OK", frames, checked, bad, most, dropped, tiles / frames);
     printf("colisao: %d consultas, %d divergentes da referencia (fronteira de arredondamento)\n", asked, wrong);
     return bad || dropped || wrong > asked / 1000;
 }

@@ -1,4 +1,4 @@
-# Salmoura 0.5.0
+# Salmoura 0.7.0
 
 Inverno de 1963. A mecânica Dalva Reis desembarca no Ilhéu Raso para descobrir
 por que o farol apagou. A campanha tem três atos, 12 ambientes, 27 câmeras fixas e 17
@@ -18,13 +18,30 @@ O [Celer 3D](https://github.com/Celer-Brasil/C3D) desenha a cena em 704 × 528 (
 1024 × 600 da Guition S31 ficam 160 pixels de cada lado para controles e
 36 acima e abaixo para a câmera, os objetivos e os avisos de combate.
 
+A abertura ocupa os 1024 × 600 pixels do painel. Toque na água para criar
+ondas. Reacenda a luz no alto da torre para ganhar uma maquete do ilhéu.
+Você pode girar a peça com um dedo e usar dois dedos para aproximá-la.
+Segure o dedo no mar da maquete para gerar uma onda no ponto tocado.
+Na casa de bombas, os passos de Dalva deixam dois anéis de espuma na
+água até a solução dos tanques. A luz da mira
+acompanha Dalva e ilumina os modelos dinâmicos. A iluminação das paredes
+e dos móveis continua gravada nos cenários.
+
 ## Montar e instalar
 
 Use o Blender com Cycles, Python com NumPy e Pillow, liblz4, Node e o
-compilador da S31. Na raiz do CelerOS-OpenApps, execute os comandos abaixo.
+compilador da S31. Use o C3D com `g.only([modelo, agua])`, reflexos,
+mipmaps e `ordered.h`. O build confere esses recursos no checkout local.
+Se o SDK ainda usar a versão anterior, o jogo procura o checkout `C3D` ao lado
+do CelerOS. Para indicar outra pasta, use `export C3D_DIR=/caminho/para/C3D`.
+Na raiz do CelerOS-OpenApps, execute os comandos abaixo.
 A variável opcional `BLENDER` indica o caminho do executável. Ao atualizar de
 versões anteriores à 0.4.1, refaça o bake completo para atualizar as posições
 das câmeras, as zonas de corte e os mapas de profundidade.
+Com o bake da 0.6.0, execute `bash projects/Salmoura/bake.sh 160 corredor`
+para atualizar as três câmeras do corredor antes do build. Se estiver na
+0.4.1 ou na 0.5, gere também a sala inundada com
+`bash projects/Salmoura/bake.sh 192 alagada`.
 
 ```sh
 bash projects/Salmoura/bake.sh   # primeira vez ou ao mudar os cenarios
@@ -44,10 +61,15 @@ por arquivo, 16 arquivos extras e 256 KB de assets da Loja. O build verifica os 
 - Arraste na direção da tela em que quer andar. Dalva vira sozinha. Leve
   o direcional até a borda para correr, inclusive nas diagonais.
 - Quando a câmera muda, mantenha o direcional pressionado para continuar no
-  mesmo rumo. Solte e volte a mover ou mude a direção em mais de 32 graus
-  para seguir o novo enquadramento.
+  mesmo rumo. A seta dourada indica o sentido da marcha na nova tela.
+  Vire o direcional pelo menos uma diagonal para mudar de rumo suavemente.
+  Soltar e mover de novo adota a nova câmera de imediato. Ao atravessar
+  uma porta, manter o direcional pressionado leva Dalva para dentro da sala.
 - Use a mão para examinar, pegar ou abrir. A legenda muda perto dos objetos.
-  Em **Itens**, selecione um objeto para vê-lo em 3D. O cantil recupera vigor.
+  Em **Itens**, selecione um objeto, arraste sobre a prévia para girar e use
+  dois dedos para aproximar ou afastar. O cantil recupera vigor.
+  Selecione o bilhete para ler a pista. Toque no papel ou em **Ler** para
+  ampliar. No controle, use A para ampliar e B para voltar ao inventário.
 - Toque em **Mira** para acompanhar a criatura mais próxima com linha de
   tiro livre. Mova-se para desviar e toque em **Atirar** para disparar.
   A mira riscada indica que não há alvo e o disparo fica bloqueado.
@@ -102,6 +124,13 @@ Nos mecanismos novos, X restaura a posição inicial e Y ou Start desfaz.
 Os três modelos originais foram construídos pelo MCP Blender do ZCode com
 Blender 5.3.1. Cada peça acompanha um osso. As cores são materiais por face.
 Os clipes, a arma, os objetos, os brilhos e a alavanca ficam em `models.py`.
+A maquete, a textura da torre e as ondas dos passos ficam em `ilheu.py`.
+A abertura usa o C3D ordenado em `farol.cpp`. Duas listas de geometria
+separam o horizonte e o mar da ilha em primeiro plano. O C3D guarda as
+faixas projetadas do sol e do mar, calcula o deslocamento das ondas e
+pinta as partes que mudaram em cada página do painel. O menu é capturado
+novamente quando a seleção muda. A abertura libera sua arena de 1.664 KiB
+antes de reservar 2.688 KiB para o jogo, os modelos e a maior sala.
 
 | Arquivo | Triângulos | Ossos | Clipes |
 | --- | ---: | ---: | ---: |
@@ -132,4 +161,49 @@ o resgate. Também simula o treino com gamepad e uma partida anterior. `replay.c
 sanitizers, compara o redesenho parcial com o completo e confere a colisão.
 `test_navega.js` verifica os 144 pares de salas, a orientação do minimapa e
 a distância, a proteção e a recarga da esquiva com tempos de quadro variados.
+O replay exige a maquete texturizada, água animada, rotação e zoom.
+Também verifica o uso de mipmaps à distância e o reflexo da malha
+simplificada do ilhéu, isolada da campanha pelo filtro de objetos do C3D.
+`test_farol.cpp` compara 107 quadros em tela cheia com a versão escalar,
+verifica as margens da memória de vídeo e simula a troca dos menus.
 As capturas do motor ficam em `build-salmoura/fotos`.
+
+
+## Desempenho na Guition S31
+
+Durante a campanha, em duas faixas de quatro linhas, os dois núcleos conseguem usar a SRAM
+do driver. A conversão RGB565 usa SIMD no núcleo compatível. Na campanha
+o mapa de profundidade continua ocultando Dalva atrás de obstáculos. Para a
+casa de bombas, o Blender prepara os reflexos do piso inundado nas duas
+câmeras. O C3D recalcula os arcos de espuma em volta das botas. Resolver
+os tanques troca o cenário na mesma câmera, sem recriar os atores.
+
+Medições com CelerOS 1.22.0, API 68, CPU a 320 MHz e C3D 0.7 local.
+
+Na abertura em tela cheia, o C3D recebeu de 5.313 a 5.348 triângulos por
+quadro na S31. Com o menu visível, foram 225 quadros nos primeiros
+5.001 ms (44,99 FPS) e 694 nos 15.001 ms seguintes (46,26 FPS).
+A média dos 20.002 ms foi de 45,95 FPS. Quatro quadros passaram de 25 ms,
+três deles na primeira janela.
+
+Cada cena da campanha teve dez quadros de aquecimento e uma janela de cinco segundos.
+O tempo nativo exclui a espera pela troca de tela. Os testes de combate
+mantêm a mira ativa e restauram o vigor para repetir os ataques.
+
+| Cena | Quadros | FPS | Tempo nativo médio | Acima de 25 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Caminhada no átrio | 232 | 46,39 | 4,34 ms | 0 |
+| Combate em piso seco | 231 | 46,20 | 6,50 ms | 1 |
+| Combate na água | 232 | 46,39 | 7,27 ms | 0 |
+| Caminhada na água | 232 | 46,40 | 7,20 ms | 0 |
+| Átrio em repouso | 231 | 46,20 | 4,91 ms | 1 |
+
+O maior intervalo nessas cinco janelas foi de 43 ms. As janelas não incluem
+cortes de câmera, leitura do SD nem abertura dos menus. Um ensaio anterior
+com mudança de câmera no átrio chegou a 107 ms. Os resultados são amostras
+da placa e podem variar com as tarefas em segundo plano.
+
+Para repetir o ensaio, rode `python3 projects/Salmoura/bench.py` depois
+do build. Ele cria `build-salmoura/SalmouraBench` com pacote próprio, sem
+gravar na campanha. Instale essa pasta pelo mesmo comando de bancada e
+acompanhe `celerctl logcat --grep SALMOURA`.

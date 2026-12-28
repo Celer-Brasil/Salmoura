@@ -6,8 +6,7 @@ import json, pathlib, shutil, subprocess, sys
 sys.dont_write_bytecode = True
 here = pathlib.Path(__file__).resolve().parent
 root = here.parents[1]
-sys.path.insert(0, str(root / "tools"))
-import sdk
+from motor import sdk
 import models, rooms
 from cameras import Camera, SIGN_Z
 from modelkit import write_pack
@@ -26,13 +25,18 @@ for name, room in index["rooms"].items():
     room["signZ"] = SIGN_Z
     for i, view in enumerate(room["views"]):
         view["signs"] = Camera(work / "assado-704" / name, i).signs(room["doors"])
+# Variante visual, sem outra sala no mapa ou no save.
+if index["rooms"].pop("alagada") != index["rooms"]["bombas"]:
+    sys.exit("As duas versoes da casa de bombas precisam das mesmas cameras e colisoes.")
 text = json.dumps(index, separators=(",", ":"))
 assert len(text) < 60000
 (out / "models.js").write_text("module.exports=" + text + ";\n")
 for f in (here / "app").iterdir():
     shutil.copy(f, out / f.name)
 shutil.copy(sdk.C3D / "c3d.js", out / "c3d.js")
+shutil.copy(sdk.C3D / "orbit.js", out / "orbit.js")
 sdk.build("--src", here / "core.cpp", "--out", out / "c3d.bin", "--keep-elf", work / "c3d.elf")
+sdk.build("--src", here / "farol.cpp", "--out", out / "farol.bin", "--keep-elf", work / "farol.elf")
 # Os cenarios passam do teto de arquivo da Loja: o pacote vai direto para o SD.
 lint = subprocess.run(["node", sdk.SDK / "tools" / "app_lint" / "lint.js", out], capture_output=True, text=True).stdout
 left = [l for l in lint.splitlines() if "erro[" in l and "(max " not in l]

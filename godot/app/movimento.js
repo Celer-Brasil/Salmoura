@@ -1,11 +1,12 @@
 // O eixo direito da camera no piso e (rx, ry). Para cima e (-ry, rx).
-// O referencial so troca ao soltar ou redirecionar o comando depois de um corte.
+// Conserva o rumo do gesto ao cruzar um corte. So suaviza a retomada na nova camera.
 function create() {
     var basis = null, lastX = 0, lastY = 0, running = false;
+    var turning = false, wx = 0, wy = 0;
 
     function reset() {
         basis = null;
-        running = false;
+        turning = running = false;
     }
 
     function read(pad, x, y, digitalRadius) {
@@ -18,19 +19,47 @@ function create() {
         pad.on = true;
     }
 
-    function update(pad, view) {
+    function update(pad, view, ms) {
         if (!pad.on) { reset(); return; }
-        var x = pad.x / pad.radius, y = pad.y / pad.radius;
-        // 32 graus desde o corte: uma pequena oscilacao do dedo nao inverte a marcha.
-        if (!basis || x * lastX + y * lastY < 0.848) basis = view;
-        if (basis === view) { lastX = x; lastY = y; }
-        var right = basis.right;
-        pad.wx = right[0]*x + right[1]*y;
-        pad.wy = right[1]*x - right[0]*y;
+        var x = pad.x / pad.radius, y = pad.y / pad.radius, right = view.right;
+        if (!basis || (basis[0] === right[0] && basis[1] === right[1])) basis = right;
+        if (basis !== right) {
+            // Ajustes pequenos continuam no plano antigo. Uma diagonal ja indica
+            // outra intencao. Medir desde o corte, nao desde a amostra anterior.
+            if (x*lastX + y*lastY < .75) {
+                basis = right;
+                turning = true;
+            }
+        }
+        if (basis === right) { lastX = x; lastY = y; }
+        var tx = basis[0]*x + basis[1]*y, ty = basis[1]*x - basis[0]*y;
+        if (turning) {
+            // Menor arco, no maximo 120 ms para meia-volta. Nunca interpola
+            // vetores opostos atraves do zero nem atrasa um gesto novo.
+            var angle = Math.atan2(wx*ty - wy*tx, wx*tx + wy*ty);
+            var limit = Math.PI * ms / 120;
+            if (Math.abs(angle) <= limit) turning = false;
+            else {
+                var a = angle < 0 ? -limit : limit, c = Math.cos(a), s = Math.sin(a);
+                tx = wx*c - wy*s; ty = wx*s + wy*c;
+            }
+        }
+        pad.wx = wx = tx;
+        pad.wy = wy = ty;
+        pad.guided = basis !== right || turning;
         running = pad.radius >= (running ? 0.77 : 0.87);
         pad.run = running;
     }
-    return { read: read, update: update, reset: reset };
+    // Ao atravessar uma porta com o direcional mantido, continuar para
+    // dentro da nova sala, mesmo se a camera estiver voltada para a entrada.
+    function arrive(pad, yaw) {
+        if (!pad.on) return;
+        lastX = pad.x / pad.radius; lastY = pad.y / pad.radius;
+        var angle = yaw + Math.atan2(lastY,lastX);
+        basis = [Math.cos(angle), Math.sin(angle)];
+        wx = Math.cos(yaw); wy = Math.sin(yaw);
+    }
+    return { read: read, update: update, reset: reset, arrive: arrive };
 }
 module.exports = { create: create };
 

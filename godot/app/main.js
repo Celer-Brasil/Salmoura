@@ -6,8 +6,10 @@
     var movement = require("movimento").create();
     var INK = 0x0863, PANEL = 0x10c5, LINE = 0x3a4a, TEXT = 0xe71b, DIM = 0x8c92, SALT = 0xb71b, AMBER = 0xfd8a, RED = 0xd1c5;
     var X = 160, Y = 36, W = 704, H = 528;
-    var g, hero, gun, foes, props, flash, state, mode, pad, held = {}, padWas = 0, shown = {}, message = null, after = null;
+    var g, mare, orbit, hero, gun, foes, props, flash, state, mode, pad, held = {}, padWas = 0, shown = {}, message = null, after = null;
+    var title = require("abertura")(S);
     var ITEMS = {
+        farol: ["Ilhéu Raso", "Lembrança da noite em que o farol voltou a girar.", "farol"],
         sinalizador: ["Sinalizador", "Pistola de sinais. Queima sal como papel.", "sinalizador"],
         cartuchos: ["Cartuchos", "Munição do sinalizador.", "cartuchos"],
         cantil: ["Cantil de água doce", "Lava o sal da pele. Toque em USAR para se recuperar.", "cantil"],
@@ -115,7 +117,9 @@
         if (id === "bag" || id === "quit") {
             S.fillSmoothRoundRect(x-59,y-48,118,96,18,RIM); S.fillSmoothRoundRect(x-57,y-46,114,92,16,bg);
         } else {
-            S.fillSmoothCircle(x,y,r,on || hot ? AMBER : SEA); S.fillSmoothCircle(x,y,r-3,INK);
+            S.drawCircle(x,y,r,on || hot ? AMBER : SEA);
+            S.drawCircle(x,y,r-1,on || hot ? AMBER : SEA);
+            S.drawCircle(x,y,r-2,on || hot ? AMBER : SEA);
             S.fillSmoothCircle(x,y,r-7,bg);
         }
         if (label === "SEM ALVO") {
@@ -194,6 +198,14 @@
             text(gait,80,552,pad.on ? AMBER : DIM,1,5);
         }
         var kx = Math.round(pad.x*6)*6, ky = Math.round(pad.y*6)*6, k = kx + 100*ky + (pad.on ? 1 : 0);
+        // Indica o rumo efetivo no novo plano sem deslocar o ponto do dedo.
+        var guideX = 0, guideY = 0;
+        if (pad.guided && !message) {
+            var r = g.data.views[g.current].right;
+            guideX = Math.round(10*(pad.wx*r[0]+pad.wy*r[1]));
+            guideY = Math.round(10*(pad.wx*r[1]-pad.wy*r[0]));
+            k += (guideX + 24*guideY)*10000;
+        }
         if (shown.stick !== k) {
             shown.stick = k; x = STICK.x; y = STICK.y;
             S.fillSmoothCircle(x,y,69,pad.on ? SEA : RIM); S.fillSmoothCircle(x,y,66,PANEL);
@@ -204,9 +216,16 @@
             S.fillSmoothCircle(x+kx,y+ky,29,pad.on ? AMBER : SEA);
             S.fillSmoothCircle(x+kx,y+ky,24,pad.on ? 0xc362 : 0x1aaf);
             S.fillCircle(x+kx,y+ky,6,pad.on ? TEXT : SALT);
+            if (guideX || guideY) {
+                var gx = x+guideX*5, gy = y+guideY*5;
+                S.fillTriangle(gx+guideX,gy+guideY,gx-guideY,gy+guideX,gx+guideY,gy-guideX,AMBER);
+            }
         }
+        // O recuo interrompe o disparo, mas nao deve piscar SEM ALVO a cada golpe.
+        if (pad.aim && gun && hero.busy==="dor" && pad.locked===undefined) pad.locked=!!closest();
         var label = message ? "LER" : pad.aim && gun ? (pad.locked ? "ATIRAR" : "SEM ALVO") : interact(true) || "AÇÃO";
-        if (shown.action !== pad.action || shown.label !== label) { shown.action = pad.action; shown.label = label; key("action", pad.action, label); }
+        var pressed = label!=="SEM ALVO" && pad.action;
+        if (shown.action !== pressed || shown.label !== label) { shown.action = pressed; shown.label = label; key("action", pressed, label); }
         if (shown.aim !== pad.aim) { shown.aim = pad.aim; key("aim", pad.aim); }
         var guide = path.length ? "Rota   /   " + rooms[path[0]] + (path.length>1 ? "   >   " + rooms[state.route] : "") : "";
         if (pad.destination && path.length && pad.exit !== path[0]) pad.destination += "    |    Rota > " + rooms[path[0]];
@@ -222,15 +241,18 @@
         }
     }
     var warning = "", latched = false, aimAt = 0, fireUntil = 0, navX = 0, navY = 0;
-    pad = { x: 0, y: 0, on: false, action: false, aim: false, hitAction: false, hitBag: false, hitQuit: false, tap: null };
+    var fingers = [];
+    pad = {};
     // Cada dedo pertence ao controle em que desceu, ate levantar.
     function input() {
         var t = S.getTouches(), now = {}, was = pad, i, p, own, k;
+        fingers.length=0;
         pad = { x: 0, y: 0, on: false, action: false, aim: false, hitAction: false, hitBag: false, hitQuit: false, tap: null };
         for (i = 0; i < t.length; i++) {
             p = t[i]; own = held[p.id];
             if (!own) {
                 pad.tap = p; own = "nada";
+                if (mode === "itens" && p.x>=BAG.x && p.x<BAG.x+BAG.w && p.y>=BAG.y && p.y<BAG.y+BAG.h) own="inspect";
                 if (mode === "jogo" && p.x < X && p.y >= 376) own = "stick";
                 if (mode === "jogo" && p.x < X && p.y >= 192 && p.y <= 368) pad.map = true;
                 if (mode === "jogo" && p.x >= 874 && p.y >= 188 && p.y <= 279) pad.dodge = true;
@@ -240,6 +262,7 @@
                 if (own === "quit") pad.hitQuit = true;
             }
             now[p.id] = own;
+            if (own==="inspect") fingers.push(p);
             if (own === "stick") movement.read(pad, (p.x - STICK.x)/59, (p.y - STICK.y)/59);
             if (own === "action") pad.action = true;
             if (own === "aim") pad.aim = pad.touchAim = true;
@@ -270,8 +293,6 @@
             }
         }
         pad.hitAction = pad.action && !was.action;
-        if (mode === "jogo" && !message) movement.update(pad, g.data.views[g.current]);
-        else movement.reset();
     }
 
     // ---- salas
@@ -291,7 +312,9 @@
         warning = ""; fireUntil = 0; latched = false; movement.reset();
         g.clear(); signs = [];
         state.room = name; state.x = x; state.y = y; state.yaw = yaw;
-        g.room(name); state.tower.seen[name] = 1;
+        var wet = name==="bombas" && !state.tower.tanques;
+        g.room(wet ? "alagada" : name);
+        g.data.name=name; state.tower.seen[name] = 1;
         arrival = state.route === name ? state.time + 1600 : 0;
         evaded = 0;
         updatePath();
@@ -299,6 +322,7 @@
         g.ambient(g.data.ambient + 0x202329);
         hero = g.spawn("dalva", { x: x, y: y, yaw: yaw, clip: "parada", shadow: 0.36 });
         gun = null; arm();
+        mare.room(wet,hero);
         foes = []; props = []; flash = null;
         var i, f, p, tide=state.tower.luz && T.surge[name], roster=g.data.foes;
         // Na visita a equipe ja limpou o terreo. A mare de retorno ainda aparece.
@@ -354,7 +378,8 @@
     }
     function pass(d) {
         sfx(SOUND.door); fadeTo(1, 0, 260);
-        enter(d.to, d.spawn[0], d.spawn[1], d.spawn[2]); save();
+        enter(d.to, d.spawn[0], d.spawn[1], d.spawn[2]);
+        movement.arrive(pad, d.spawn[2]*RAD); save();
         S.delay(260); fadeTo(0, 1, 320); lastTime = S.millis();
     }
 
@@ -401,7 +426,13 @@
         if (spec[4]) give(spec[4]);
         if (id==="socorro") { give("cartuchos",8); give("cantil"); }
         if (id==="portao") mark("bote",[4.2,2.44,1.15]);
-        if (id==="tanques") drop("volante");
+        if (id==="tanques") {
+            drop("volante"); mare.drain();
+            // A troca de fundo preserva os atores e a camera no meio do corte.
+            var view=g.current;
+            g.room("bombas"); g.ambient(g.data.ambient + 0x202329);
+            frameRoom(view);
+        }
         unmark(id); save(); sfx(SOUND.take); say(spec[3]);
     }
     function explore(id,check) {
@@ -508,7 +539,7 @@
             state.tower.otica=1; props.lever.tilt(40); save(); sfx(SOUND.power);
             say("O feixe sobe, mas a lente não gira. A escada de caracol está livre. Veja o mapa em ITENS."); return;
         }
-        state.tower.luz=1; unmark("luz"); sfx(SOUND.power);
+        bagAt=0; state.tower.luz=1; unmark("luz"); sfx(SOUND.power);
         g.light(4,{at:[4.7,4.15,2.4],color:0xFFD794,power:6});
         give("cartuchos",16); save();
         say(["A luz varre o recife. Duas pessoas acenam num barco encalhado! Corpos de sal se arrastam para dentro da estação.",
@@ -613,71 +644,41 @@
     var titleAt = 0, saved, confirmNew = false;
     function screenTitle() {
         saved = load(); titleAt = 0; confirmNew = false;
-        var i, x, y, w;
-        S.fillScreen(INK);
-        // Gravura do Ilheu Raso. Raios recortados no ceu e reflexos no canal.
-        var hues = [0x0843, 0x0864, 0x0885, 0x10c6, 0x1107, 0x1148, 0x198a, 0x21eb, 0x322b, 0x42ac, 0x632d, 0x93ad];
-        for (i = 0; i < hues.length; i++) S.fillRect(0, 32 * i, 1024, 32, hues[i]);
-        for (i = 0; i < 68; i++) S.fillRect((i*113 + 19) % 1020, (i*i*23 + 7) % 242, 2, 2, DIM);
-        S.fillCircle(733, 140, 76, 0xff1a); S.fillCircle(712, 127, 72, 0x10c6);
-        S.fillTriangle(819, 161, 0, 24, 0, 99, 0x320a);
-        S.fillTriangle(819, 161, 1023, 171, 1023, 202, 0x5b2b);
-        for (i = 0; i < 32; i++) {
-            x = (i * 103 + 21) % 1024; y = 386 + i * 6;
-            S.drawLine(x, y, Math.min(1023, x + 36 + (i * 37 % 133)), y, LINE);
-            w = 9 + (i * 13 % 53); x = 721 + (i * 43 % 75);
-            S.fillRect(x - w, y, 2*w, 2, i % 3 ? 0x83ac : AMBER);
-        }
-        for (i = 0; i < 11; i++) {
-            x = 545 + i * 48; y = 339 + (i*31 % 45);
-            S.fillTriangle(x-68, 384, x, y, x+80, 384, 0x1106);
-        }
-        S.fillTriangle(785, 355, 805, 185, 837, 185, TEXT);
-        S.fillTriangle(785, 355, 837, 185, 855, 355, DIM);
-        S.fillTriangle(797, 248, 842, 248, 845, 277, 0xa9c4);
-        S.fillTriangle(797, 248, 845, 277, 793, 277, 0xe305);
-        S.fillRect(801, 146, 38, 38, INK); S.fillRect(806, 150, 28, 24, AMBER);
-        S.fillCircle(820, 162, 9, 0xfffc); S.fillRect(789, 179, 62, 9, INK);
-        S.fillTriangle(792, 146, 820, 126, 848, 146, INK); S.fillRect(819, 109, 2, 25, INK);
-        S.fillRect(813, 209, 10, 19, INK); S.fillRect(810, 305, 15, 40, INK);
-        S.fillRect(852, 303, 86, 54, 0x08a5); S.fillTriangle(840, 305, 896, 271, 953, 305, INK);
-        S.fillRect(896, 317, 17, 13, AMBER);
-        S.fillTriangle(614, 398, 809, 331, 1023, 398, INK); S.fillTriangle(807, 331, 1023, 359, 1023, 398, INK);
-        text("ILHÉU RASO     /     INVERNO DE 1963", 67, 134, SALT, 1, 4);
-        text("SALMOURA", 63, 214, INK, 4, 4); text("SALMOURA", 60, 209, 0xff98, 4, 4);
-        S.fillRect(68, 273, 70, 5, AMBER); text("ESTAÇÃO DE MARÉS", 154, 275, TEXT, 1, 4);
-        S.fillSmoothRoundRect(26,24,127,52,12,INK);
-        stroke(42,50,54,40,3,SALT); stroke(42,50,54,60,3,SALT); text("SAIR", 101, 50, SALT, 1, 5);
-        titleButtons();
+        if (g) { g.close(); g=null; mare=null; }
+        title.open();
+        titleButtons(); lastTime=S.millis();
     }
     function titleButtons() {
-        S.fillRect(56, 399, 550, 184, INK);
+        S.fillScreen(1);
+        S.fillSmoothRoundRect(26,24,127,52,12,INK);
+        stroke(42,50,54,40,3,SALT); stroke(42,50,54,60,3,SALT); text("SAIR",101,50,SALT,1,5);
+        text("ILHÉU RASO  /  INVERNO DE 1963",47,116,INK,1,4);
+        text("ILHÉU RASO  /  INVERNO DE 1963",45,114,SALT,1,4);
+        text("SALMOURA",43,179,INK,3,4); text("SALMOURA",40,174,0xff98,3,4);
+        S.fillRect(46,228,65,5,AMBER);
+        text("ESTAÇÃO DE MARÉS",126,233,INK,1,4);
+        text("ESTAÇÃO DE MARÉS",124,231,TEXT,1,4);
         if (confirmNew) {
-            S.fillRect(623, 407, 264, 136, INK);
-            text("Substituir a partida salva?", 70, 427, TEXT, 1, 4);
-            button(68, 464, 241, "VOLTAR", !titleAt); button(332, 464, 246, "RECOMEÇAR", !!titleAt);
+            S.fillRoundRect(38,395,536,143,15,INK);
+            text("Substituir a partida salva?",60,428,TEXT,1,4);
+            button(52,464,240,"VOLTAR",!titleAt); button(316,464,244,"RECOMEÇAR",!!titleAt);
         } else {
-            button(68, 412, 268, saved ? "CONTINUAR" : "NOVO JOGO", !titleAt);
-            if (saved) button(68, 484, 268, "NOVO JOGO", !!titleAt);
-            if (!saved) text("Uma história de Dalva Reis", 70, 508, SALT, 1, 4);
-            button(630, 412, 250, "VISITAR TORRE", false);
-            button(630, 484, 250, "TREINO", false);
-            if (saved) {
-                S.fillRect(359,424,3,99,SEA);
-                text("ÚLTIMO SAVE", 384, 438, DIM, 1, 4);
-                text(rooms[saved.room], 384, 474, SALT, 1, 4);
-                text("Vigor  " + saved.life, 384, 511, TEXT, 1, 4);
-            }
+            button(46,412,244,saved ? "CONTINUAR" : "NOVO JOGO",!titleAt);
+            if (saved) button(46,484,244,"NOVO JOGO",!!titleAt);
+            button(303,412,232,"VISITAR TORRE",false);
+            button(303,484,232,"TREINO",false);
+            var legend = saved ? "SAVE   /   "+rooms[saved.room]+"   /   Vigor "+saved.life : "Uma história de Dalva Reis";
+            text(legend,49,567,INK,1,4); text(legend,47,565,TEXT,1,4);
         }
-        S.present();
+        title.menu();
     }
     function titleInput() {
         if (pad.hitQuit || hit(26,24,127,52)) return false;
         if (saved && (pad.dx || pad.dy)) { titleAt = 1 - titleAt; titleButtons(); }
         if (confirmNew) {
-            if (pad.back || hit(68, 464, 241, 54) || (pad.hitAction && !titleAt)) { confirmNew = false; titleAt = 0; titleButtons(); }
-            else if (hit(332, 464, 246, 54) || (pad.hitAction && titleAt)) begin(fresh());
-        } else if (hit(630,412,250,54) || pad.hitBag) {
+            if (pad.back || hit(52,464,240,54) || (pad.hitAction && !titleAt)) { confirmNew = false; titleAt = 0; titleButtons(); }
+            else if (hit(316,464,244,54) || (pad.hitAction && titleAt)) begin(fresh());
+        } else if (hit(303,412,232,54) || pad.hitBag) {
             var visit=fresh();
             visit.visit=true; visit.power=visit.unlocked=visit.opened=true;
             visit.tower={seen:{maquinas:1},otica:1}; visit.took={start:1,0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1};
@@ -685,15 +686,15 @@
             visit.bag=["sinalizador","cantil","bilhete"]; visit.ammo=32;
             begin(visit);
             say("Visita sem salvar. Toque no minimapa e marque uma sala. Siga as setas turquesa. SAIR volta ao título.");
-        } else if (hit(630, 484, 250, 54) || pad.reset) {
+        } else if (hit(303,484,232,54) || pad.reset) {
             var demo = fresh();
             demo.practice = true; demo.took.start = 1; demo.bag = ["sinalizador", "cantil"];
             demo.ammo = 24; demo.room = "corredor"; demo.x = 3.1; demo.y = 1.25; demo.yaw = 0;
             begin(demo);
             say("Treino sem salvar. Use MIRA e ATIRAR. Quando a criatura atacar, toque em ESQUIVA. Mova o direcional para escolher o lado.");
-        } else if (hit(68, 412, 268, 54) || (pad.hitAction && !titleAt)) begin(saved || fresh());
-        else if (saved && (hit(68, 484, 268, 54) || (pad.hitAction && titleAt))) { confirmNew = true; titleAt = 0; titleButtons(); }
-        S.delay(20); return true;
+        } else if (hit(46,412,244,54) || (pad.hitAction && !titleAt)) begin(saved || fresh());
+        else if (saved && (hit(46,484,244,54) || (pad.hitAction && titleAt))) { confirmNew = true; titleAt = 0; titleButtons(); }
+        return true;
     }
     function screenBoard() {
         sheet("QUADRO DE MARÉS");
@@ -727,11 +728,12 @@
         button(412, 440, 200, "CONTINUAR", true); S.present();
     }
     // Inventario: a peca escolhida gira em 3D num alvo menor.
-    var bagAt = 0, bagItem = null, BAG = { x: 560, y: 120, w: 384, h: 288 }, spin = 0;
+    var bagAt = 0, bagItem = null, sea = null, BAG = { x: 560, y: 120, w: 384, h: 288 }, spin = 0;
     function bagList() {
         var l=[];
         for(var i=0;i<state.bag.length;i++) if(l.indexOf(state.bag[i])<0) l.push(state.bag[i]);
         if (state.ammo>0) l.push("cartuchos");
+        if (state.tower.luz) l.unshift("farol");
         return l;
     }
     function amount(item) {
@@ -739,13 +741,41 @@
         for(var i=0;i<state.bag.length;i++) if(state.bag[i]===item) n++;
         return n>1 ? " x"+n : "";
     }
+    // A pista tem o proprio espaco, sem o rodape nem os gestos da miniatura.
+    function letter(large) {
+        var x = large ? 56 : 532, w = large ? 912 : 432, y = 110;
+        var lines = wrap(ITEMS.bilhete[1], 25);
+        var i, left = x + (large ? 54 : 34), step = large ? 54 : 38;
+        S.fillRoundRect(x+5,y+5,w,382,9,0x4983);
+        S.fillRoundRect(x,y,w,382,9,0xff13);
+        S.fillRect(left-13,y+12,2,358,0xcaa7);
+        for (i=0;i<lines.length;i++) {
+            var top = y + 26 + i*step;
+            S.fillRect(left-8,top+step-6,w-(left-x)-12,1,0xb551);
+            text(lines[i],left,top,INK,large ? 2 : 1);
+        }
+        text("Anselmo",x+w-26,y+350,0x7265,1,6);
+        if (large) { button(388,520,248,"VOLTAR",true); S.present(); }
+        else button(80,520,200,"LER",true);
+    }
+    function bagStep(n) { return n <= 7 ? 56 : Math.floor(402/n); }
+    function clearPreview() {
+        if (sea) { sea.remove(); sea = null; g.light(3,g.data.lights[3]); }
+        if (bagItem) { bagItem.remove(); bagItem = null; }
+    }
+    function disturb(x,y) {
+        var point = g.plane(x,y,0);
+        if (point) sea.ripple(point.x,point.y,.12);
+    }
     function screenBag() {
         var l = bagList(), i;
         bagAt = clamp(bagAt, 0, Math.max(0, l.length - 1));
+        var row = bagStep(l.length);
         sheet("PERTENCES");
+        mare.aim(hero,false);
         for (i = 0; i < l.length; i++) {
-            S.fillRoundRect(80, 110 + i * 56, 420, 48, 6, i === bagAt ? 0x2a49 : PANEL);
-            var yy = 134 + i*56, color = i === bagAt ? AMBER : SEA;
+            S.fillRoundRect(80, 110 + i * row, 420, row-8, 6, i === bagAt ? 0x2a49 : PANEL);
+            var yy = 106 + i*row + Math.floor(row/2), color = i === bagAt ? AMBER : SEA;
             if (l[i] === "sinalizador") icon("shot", 113, yy, color, PANEL);
             else if (l[i] === "cantil") {
                 S.fillTriangle(104,yy,122,yy,113,yy-15,color); S.fillCircle(113,yy+3,9,color);
@@ -761,27 +791,44 @@
                 S.drawRoundRect(103,yy-13,20,26,3,color);
                 for (var k = -1; k <= 1; k++) S.fillRect(107,yy+6*k,12,2,color);
             }
-            text(ITEMS[l[i]][0] + (l[i] === "cartuchos" ? "  x" + state.ammo : amount(l[i])), 151, 134 + i * 56, i === bagAt ? AMBER : TEXT, 1, 4);
+            text(ITEMS[l[i]][0] + (l[i] === "cartuchos" ? "  x" + state.ammo : amount(l[i])), 151, yy, i === bagAt ? AMBER : TEXT, 1, 4);
         }
         if (!l.length) text("Bolsos vazios.", 104, 134, DIM, 1, 4);
-        if (bagItem) { bagItem.remove(); bagItem = null; }
-        if (l.length) {
-            var t = wrap(ITEMS[l[bagAt]][1], 29);
+        clearPreview();
+        if (l[bagAt] === "bilhete") letter(false);
+        else if (l.length) {
+            var t = wrap(ITEMS[l[bagAt]][1], 25);
             for (i = 0; i < t.length; i++) text(t[i], 560, 420 + i * 28, TEXT);
             bagItem = g.spawn(ITEMS[l[bagAt]][2], { slot: 20, x: 0, y: 0, z: 0 });
-            if (l[bagAt] === "sinalizador") bagItem.tilt(-65).lift(.07);
+            if (l[bagAt] === "farol") {
+                bagItem.reflectionMesh("espelho").play("facho",{mode:"repeat",fade:0});
+                sea = g.spawn("mar",{slot:22,scale:4}).shader("water",
+                    {color:0x071b35,accent:0x188992,height:.055,frequency:1.3,foam:.65}).reflection(.8);
+                g.light(3,{type:"directional",direction:[.5,1,-1],color:0xffe2c2,power:1.35});
+            }
+            if (l[bagAt] === "sinalizador") bagItem.move(-.12,0).tilt(-65).lift(.07);
             S.drawRoundRect(550,110,404,308,8,RIM);
-            g.sky(0x0a1720, 0x224553); g.camera([0, -0.75, 0.19], [0, 0, -0.01], 1.25); g.light(5, { at: [-1.2, -1.6, 1.8], color: 0xfff2dc, power: 6 }); g.only(bagItem);
+            if (sea) g.sky(0x101d42,0xffad74); else g.sky(0x0a1720, 0x224553);
+            orbit = require("orbit")({w:BAG.w,h:BAG.h,camera:g.camera}, sea ? {
+                yaw:-90, pitch:10, distance:8.4, minDistance:5, maxDistance:18, minPitch:3,
+                target:[0,0,1.1], focal:1.25, autoRotate:14, onHold:disturb
+            } : {
+                yaw:-90, pitch:14, distance:.79, minDistance:.64, maxDistance:1.4,
+                target:[0,0,-.01], focal:1.25, autoRotate:26
+            });
+            text("Arraste para girar",866,536,SALT,1,5);
+            text(sea ? "Segure no mar" : "Pinça para zoom",866,565,DIM,1,5);
+            g.light(5, { at: [-1.2, -1.6, 1.8], color: 0xfff2dc, power: 6 }); g.only(sea ? [bagItem,sea] : bagItem);
             if (l[bagAt] === "cantil") {
                 if (state.life < 100) button(80, 520, 200, "USAR", true);
                 else text("Vigor cheio", 180, 547, SALT, 1, 5);
             }
         }
         if (!state.practice) button(520, 524, 200, "MAPA");
-        button(300, 520, 200, "VOLTAR", !l.length || l[bagAt] !== "cantil"); S.present();
+        button(300, 520, 200, "VOLTAR", l[bagAt] !== "cantil" && l[bagAt] !== "bilhete"); S.present();
     }
     function closeBag() {
-        if (bagItem) { bagItem.remove(); bagItem = null; }
+        clearPreview();
         g.only(null); g.light(5, g.data.lights[5]); g.current = -1;
         // Preserva o lado do corte nas zonas onde duas cameras se sobrepoem.
         frameRoom(menuView); resume();
@@ -799,7 +846,7 @@
             if (dodge.start(state.time,dir)) {
                 hero.move(hero.x,hero.y,dir/RAD);
                 hero.play("esquiva",{restart:true,fade:45});
-                fireUntil=0; sfx(SOUND.step);
+                fireUntil=0; sfx(SOUND.step); mare.step(hero);
             }
         }
         if (dodge.move(dt*1000,advance)) return;
@@ -834,7 +881,7 @@
         fireUntil = 0;
         hero.move(hero.x, hero.y, yaw);
         hero.play(clip);
-        if (speed && g.now - stepAt > (clip === "corre" ? 330 : 500)) { stepAt = g.now; sfx(SOUND.step); }
+        if (speed && g.now - stepAt > (clip === "corre" ? 330 : 500)) { stepAt = g.now; sfx(SOUND.step); mare.step(hero); }
         if (pad.hitAction) interact(false);
     }
     function advance(moveX, moveY) {
@@ -936,12 +983,19 @@
         else walk(dt);
         if (mode !== "jogo") return;
         for (i = 0; i < foes.length; i++) hunt(foes[i], dt);
+        mare.wake(hero);
+        mare.aim(hero,!!(pad.aim && gun && !hero.busy && !dodge.active()));
         spin = (spin + 150 * dt) % 360;
         for (i = 0; i < props.length; i++) props[i].star.move(props[i].x, props[i].y, spin);
         if (flash && g.now > flash.until) { flash.remove(); flash = null; g.light(5, g.data.lights[5]); }
         frameRoom();
     }
     function begin(s) {
+        if (!g) {
+            title.close();
+            g = C3D.open({ dir: S.appDir(), pack: "models", kb: 2688, x: X, y: Y, w: W, h: H, gain: 0.66 });
+            mare = require("mare")(g);
+        }
         state = s; dodge = require("movimento").createDodge();
         if (!state.tower) state.tower={seen:{}};
         mode = "jogo"; S.fillScreen(INK); g.fade(0); g.crop(H);
@@ -953,7 +1007,10 @@
         input();
         var now = S.millis(), ms = clamp(now - lastTime, 1, 100);
         lastTime = now;
+        if (mode === "jogo" && !message) movement.update(pad, g.data.views[g.current], ms);
+        else movement.reset();
         if (mode === "titulo") {
+            title.frame(ms,pad.tap);
             return titleInput();
         } else if (mode === "torre") {
             var result=desk.input(puzzle,pad);
@@ -988,17 +1045,28 @@
             if (pad.hitBag && !hero.busy && !dodge.active()) { menuView = g.current; sfx(SOUND.ui); mode = "itens"; screenBag(); return true; }
             tick(ms);
             if (mode === "jogo") { frameHud(false); if (!g.frame(ms)) throw new Error("O painel recusou o quadro 3D"); }
+        } else if (mode === "bilhete") {
+            if (pad.back || pad.hitBag || pad.hitAction || hit(388,520,248,54)) {
+                mode = "itens"; screenBag();
+            } else S.delay(20);
         } else if (mode === "itens") {
-            var l = bagList(), i;
+            var l = bagList(), i, row = bagStep(l.length);
             if (!state.practice && (pad.reset || hit(520,524,200,54))) {
-                if (bagItem) { bagItem.remove(); bagItem=null; }
+                clearPreview();
                 openMap(true); return true;
             }
             if (pad.dy && l.length) { bagAt = (bagAt + pad.dy + l.length) % l.length; screenBag(); }
             if (hit(300, 520, 200, 54) || pad.hitBag || pad.back) { closeBag(); return true; }
+            if (l[bagAt] === "bilhete" && (pad.hitAction || hit(80,520,200,54) ||
+                hit(532,110,432,382) || hit(80,110+bagAt*row,420,row-8))) {
+                sfx(SOUND.ui); mode = "bilhete"; sheet("BILHETE DO ANSELMO"); letter(true); return true;
+            }
             if (l[bagAt] === "cantil" && (hit(80, 520, 200, 54) || pad.hitAction) && state.life < 100) { state.life = 100; drop("cantil"); sfx(SOUND.drink); screenBag(); }
-            for (i = 0; i < l.length; i++) if (hit(80, 110 + i * 56, 420, 48)) { bagAt = i; sfx(SOUND.ui); screenBag(); }
-            if (bagItem) { spin = (spin + ms * 0.06) % 360; bagItem.move(0, 0, spin); g.frame(ms, BAG); } else S.delay(20);
+            for (i = 0; i < l.length; i++) if (hit(80, 110 + i * row, 420, row-8)) { bagAt = i; sfx(SOUND.ui); screenBag(); }
+            if (bagItem) {
+                orbit.update(fingers,ms);
+                if (!g.frame(ms,BAG)) throw new Error("O painel recusou o item");
+            } else S.delay(20);
         } else if (mode === "quadro") {
             if (pad.tap || pad.hitAction || pad.back) resume(); else S.delay(20);
         } else if (mode === "segredo") {
@@ -1026,7 +1094,8 @@
         if (!S.setNativeCanvas(true) || S.screenWidth() !== 1024 || S.screenHeight() !== 600) throw new Error("Requer painel de 1024 x 600");
         S.fillScreen(INK); text("Carregando...", 512, 300, DIM, 1, 5); S.present();
         // PSRAM contigua: motor + modelos + maior sala. test.js confere o limite.
-        g = C3D.open({ dir: S.appDir(), pack: "models", kb: 2688, x: X, y: Y, w: W, h: H, gain: 0.66 });
+        var files = require("models").rooms;
+        files.alagada = files.bombas;
         S.keepAwake(true);
         mode = "titulo"; screenTitle(); since = S.millis();
         while (step()) {
@@ -1042,6 +1111,7 @@
         S.print("SALMOURA " + (e.stack || e));
         S.fillScreen(INK); text(String(e.message || e), 40, 100, TEXT); S.present(); S.delay(4000);
     } finally {
+        title.close();
         if (g) g.close();
         S.keepAwake(false);
     }

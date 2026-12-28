@@ -210,19 +210,26 @@ def corredor(k):
     ceil = k.material(0x4C524C, "gasto")
     k.box((-.2, -.2, -.2), (12.2, 2.6, 0), floor, bevel=0); k.box((9.4, 2.6, -.2), (12.2, 8.2, 0), floor, bevel=0)
     k.box((-.2, -.2, 2.7), (12.2, 2.6, 2.9), ceil, bevel=0); k.box((9.4, 2.6, 2.7), (12.2, 8.2, 2.9), ceil, bevel=0)
-    for lo, hi in (((-.2, -.2), (12.2, 0)), ((-.2, 0), (0, 2.6)), ((0, 2.4), (9.6, 2.6)), ((9.4, 2.6), (9.6, 8.2)), ((12, 0), (12.2, 8.2)), ((9.6, 8), (12, 8.2))):
+    # Corte lateral ao sul. O parapeito conserva a colisao da parede inteira.
+    k.box((-.2, -.2, 0), (12.2, 0, .085), low, True, 0)
+    dark = k.material(0x11181D, "gasto")
+    k.box((-.2,-6,-.2),(12.2,-.2,0),dark,bevel=0)
+    k.box((-.2,-6,2.7),(12.2,-.2,2.9),ceil,bevel=0)
+    for x in (-.2,12):
+        k.box((x,-6,0),(x+.2,0,2.7),wall,bevel=0)
+    for lo, hi in (((-.2, 0), (0, 2.6)), ((0, 2.4), (9.6, 2.6)), ((9.4, 2.6), (9.6, 8.2)), ((12, 0), (12.2, 8.2)), ((9.6, 8), (12, 8.2))):
         k.box((*lo, 0), (*hi, 2.7), wall, True, 0)
     rail = k.material(0x54483A, "tabua")
-    for lo, hi in (((0, 0), (12, .025)), ((0, 2.375), (4.4, 2.4)), ((5.6, 2.375), (9.6, 2.4)), ((9.575, 2.4), (9.6, 8)), ((11.975, 0), (12, 8))):
+    for lo, hi in (((0, 2.375), (4.4, 2.4)), ((5.6, 2.375), (9.6, 2.4)), ((9.575, 2.4), (9.6, 8)), ((11.975, 0), (12, 8))):
         k.box((*lo, 0), (*hi, 1.02), low, bevel=0)
         k.box((lo[0] - .015, lo[1] - .015, 1.02), (hi[0] + .015, hi[1] + .015, 1.09), rail)
     pipe, rust = k.material(0x5C6A66, "gasto", .4, .8, 0x4A2E20), k.material(0x7A4630, "gasto", .55, .7)
-    for z, r, m in ((2.5, .06, pipe), (2.34, .035, rust)):
+    for z, r, m in ((2.61, .06, pipe), (2.50, .035, rust)):
         k.rod((0, .1, z), (11.88, .1, z), r, m); k.rod((11.88, .1, z), (11.88, 8, z), r, m)
     for x in range(1, 12, 2):
-        k.box((x, .0, 2.24), (x + .05, .2, 2.6), rust)
-    k.rod((3.0, .1, 0), (3.0, .1, 2.5), .05, rust); k.ring((3.0, .2, 1.35), .13, .018, k.material(0x9C3A2A, "gasto", .4, .5), (90, 0, 0))
-    window(k, 7.1, 0, "s", 1.1); window(k, 12, 4.4, "e", 1.1)
+        k.box((x, .0, 2.45), (x + .05, .2, 2.69), rust)
+    k.rod((3.0, 2.30, 0), (3.0, 2.30, 2.5), .05, rust); k.ring((3.0, 2.20, 1.35), .13, .018, k.material(0x9C3A2A, "gasto", .4, .5), (90, 0, 0))
+    window(k, 8.55, 2.4, "n", 1.1); window(k, 12, 4.4, "e", 1.1)
     door(k, 0, 1.2, "w"); door(k, 5.0, 2.4, "n", 0x3E5648); door(k, 10.8, 8, "n", 0x5A6A66, True)
     bench = k.material(0x6A5238, "tabua")
     k.box((1.2, 1.98, .42), (2.7, 2.34, .48), bench); k.solid(1.2, 1.98, 2.7, 2.4)
@@ -239,11 +246,12 @@ def corredor(k):
         k.box((6.32, 2.335, 1.34 + i * .115), (6.32 + (.8, .62, .74, .5, .7)[i], 2.342, 1.37 + i * .115), k.material(0x3C4A5C))
     crate(k, 9.98, 6.9, .6, 6); crate(k, 10.0, 6.25, .5, -10)
     salt(k, 11, (3.3, .1, 5.2, .5), 9, .28); salt(k, 12, (11.4, 5.2, 11.9, 7.0), 10, .42); salt(k, 13, (9.7, .1, 10.8, .4), 6, .3)
-    k.cable([(4.4, .1, 2.45), (4.6, .4, 2.0), (4.9, .5, 1.75), (5.1, .4, 2.1), (5.4, .1, 2.45)], .012, k.material(0x141414))
+    k.cable([(3, .1, 2.5), (3.2, .4, 2.1), (3.5, .5, 1.98), (3.7, .4, 2.1), (4, .1, 2.5)], .012, k.material(0x141414))
     bulb(k, 2.6, .58, 2.43, 95); bulb(k, 9.0, 1.72, 2.43, 80, 0xFFBE78); bulb(k, 10.24, 5.6, 2.42, 80, 0xD8E8C8)
-    k.view("entrada", (.16, .7, 2.5), (5.2, 1.85, .52), [(2.22, 0, 6, 2.4), (8.84, 0, 12, 2.4)], .56)
-    k.view("curva", (11.82, .46, 2.58), (6.3, 1.54, .79), [(5.4, 0, 9.2, 2.4), (0, 0, 2.38, 2.4)], .64)
-    k.view("escotilha", (11.24, .16, 2.56), (10.66, 5.2, .42), [(9.6, 2.16, 12, 8)], .565)
+    # Mesmos eixos do galpao ate a escotilha. O alojamento aparece nos dois planos.
+    k.view("entrada", (3.27,-5.2,2.64), (3.27,1.2,.99), (0,0,6.66,2.4), .755)
+    k.view("curva", (8.80,-5.2,2.64), (8.80,1.2,.99), (5.85,0,12,2.4), .755)
+    k.view("escotilha", (10.8,.16,2.56), (10.8,5.2,.42), (9.6,2.16,12,8), .565)
     k.meta = {"size": [12, 8], "doors": [{"at": [.25, 1.2], "to": "galpao", "spawn": [8.3, 4.9, 180]}, {"at": [5.0, 2.15], "to": "alojamento", "spawn": [3.0, .7, 90]},
               {"at": [10.8, 7.75], "to": "maquinas", "spawn": [4.0, .75, 90], "lock": "chave"}],
               "spots": {"quadro": [6.75, 2.1, 1.6], "comoda": [8.15, 1.6, .98]}, "foes": [[7.6, 1.2, 180], [10.8, 5.6, -90]]}
@@ -590,3 +598,28 @@ def tower(k, name):
 
 for wing in WINGS:
     ROOMS[wing] = lambda k, name=wing: tower(k,name)
+
+
+def inundada(k):
+    """Mesma sala e cameras. A camada de salmoura cobre o pe dos tanques."""
+    tower(k, "bombas")
+    water = k.material(0x12758a, "liso", .115, .38)
+    tree = water.node_tree
+    bsdf = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["IOR"].default_value = 1.333
+    bsdf.inputs["Transmission Weight"].default_value = .28
+    coords = tree.nodes.new("ShaderNodeTexCoord")
+    noise = tree.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 3.8
+    noise.inputs["Detail"].default_value = 2.2
+    bump = tree.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = .38
+    bump.inputs["Distance"].default_value = .036
+    tree.links.new(coords.outputs["Object"], noise.inputs["Vector"])
+    tree.links.new(noise.outputs["Fac"], bump.inputs["Height"])
+    tree.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    k.box((0,0,.003),(9.4,6.6,.055),water,bevel=0)
+    k.panel((3.1,.6,1.6),(4,3.1,0),2.1,.25,50,0x39dfea)
+
+
+ROOMS["alagada"] = inundada

@@ -1,11 +1,11 @@
 """Clipes dos personagens de art/ e objetos de Salmoura."""
 import math, pathlib, sys
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools"))
-import sdk
+from motor import sdk
 sys.path.insert(0, str(sdk.C3D))
 from modelkit import Mesh, GLOW, DOUBLE
 
 from gltf import load_mesh
+import ilheu
 
 ART = pathlib.Path(__file__).with_name("art")
 S = lambda t, k=1, p=0: math.sin(2 * math.pi * (k * t + p))
@@ -206,6 +206,14 @@ def launcher(m, b):
     # Sinalizador de sinais, na mao direita: cano para baixo no osso (-Z).
     m.loft(b, [(-.02, .02, 0, .030, .030), (-.24, .02, 0, .027, .027), (-.27, .02, 0, .034, .034)], [0xB4522E, 0x3A3A3C], 8)
     m.box(b, (-.075, -.016, -.075), (.02, .016, -.03), 0x4A3222)
+    # Cinta, boca, guarda-mato e talas visiveis na inspecao.
+    m.loft(b, [(-.124,.02,0,.031,.031),(-.145,.02,0,.031,.031)], [0xf5b443], 8)
+    m.loft(b, [(-.269,.02,0,.024,.024),(-.272,.02,0,.024,.024)], [0x161820], 8)
+    m.box(b, (-.047,-.006,-.133), (-.039,.006,-.075), 0x422d28)
+    m.box(b, (-.047,-.006,-.133), (.004,.006,-.125), 0x422d28)
+    m.box(b, (-.031,-.004,-.098), (.002,.004,-.09), 0xfcad47)
+    for y in (-.018,.018):
+        m.box(b, (-.067,y-.003,-.067), (-.009,y+.003,-.038), 0x99431c)
     m.box(b, (.045, -.006, -.25), (.062, .006, -.235), 0x202022)
 
 
@@ -291,4 +299,4 @@ def everything():
         ("sinalizador", launcher), ("chave", key), ("fusivel", fuse), ("cantil", flask), ("cartuchos", flares),
         ("cobre", lambda m,b: key(m,b,0xE86932)), ("ferro", lambda m,b: key(m,b,0xA5C4DA)),
         ("vidro", lambda m,b: key(m,b,0x48EED6)), ("torre", lambda m,b: key(m,b,0xFAE7CB)),
-        ("rota", lambda m,b: exit_sign(m,b,0x48FFE0)), ("saida", exit_sign), ("volante", wheel), ("bilhete", note), ("brilho", spark), ("clarao", flare), ("alavanca", lever))}}
+        ("rota", lambda m,b: exit_sign(m,b,0x48FFE0)), ("saida", exit_sign), ("volante", wheel), ("bilhete", note), ("brilho", spark), ("clarao", flare), ("alavanca", lever))}, **ilheu.meshes()}
