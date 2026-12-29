@@ -9,6 +9,19 @@ para o ensaio. Para experimentar um desafio diretamente, use **F6** em
 `user://campanha.json`, na pasta de usuário Celer/SalmouraGodot. O ensaio,
 o treino e a visita não gravam nesse arquivo.
 
+## Índice
+
+| Quero… | Seções |
+|---|---|
+| Jogar e configurar a entrada | [Controles](#jogar) · [Remapeamento](#personalizar-os-controles) · [Retomar a campanha](#retomar-a-campanha) |
+| Encontrar ou editar uma sala | [Navegador](#navegador-de-salas) · [Cenário](#criar-peças-de-cenário) · [Interação 3D](#editar-uma-interação-na-vista-3d) |
+| Ajustar personagens | [Animações](#ensaiar-e-editar-animações) · [Encontros](#ajustar-um-encontro-em-3d) · [Navegação](#navegação-das-criaturas) · [Rondas](#desenhar-uma-ronda) |
+| Trabalhar a atmosfera | [Luz e maresia](#luz-e-maresia) · [Sombras](#sombras-e-estojos) · [Som](#editar-e-ouvir-os-efeitos) |
+| Criar um desafio | [Pranchas](#montar-e-ensaiar-desafios) · [Menus e inventário](#menus-e-inventário) · [Mapa](#mapa-e-validação) |
+| Entender a campanha com spoilers | [Ressaca](#ressaca) · [Linha de Vida](#linha-de-vida) · [Vigília](#vigília-do-farol) · [Progressão](#editar-a-campanha) |
+| Compilar e validar | [Linux](#compilar-e-jogar-no-linux) · [S31 pelo ZIP portátil](#compilar-para-a-guition-s31-a-partir-do-zip) · [S31 pelos fontes](#compilar-a-partir-dos-repositórios) · [Testes](#compilar-e-testar-nos-repositórios) |
+| Usar a Guition | [Pelo editor](#executar-na-s31-pelo-editor) · [Ensaio de cena](#ensaiar-a-cena-atual-na-s31) · [Pelo terminal](#executar-o-jogo-pelo-terminal) |
+
 ## Navegador de salas
 
 Abra **Projeto → Ferramentas → Salmoura - Navegador de salas**.
