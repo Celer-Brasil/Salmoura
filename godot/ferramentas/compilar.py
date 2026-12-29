@@ -144,7 +144,7 @@ def screens(out, data):
     addon = PROJECT / "addons/c3d_fixed"
     ui = PROJECT / "interface"
     gd = (addon / "canvas.gd").read_text() + "\n" + (ui / "folhas.gd").read_text()
-    methods = ("caixa disco traco texto legenda triangulo dentro linhas fundo botao sombra capa alvo_menu navegar "
+    methods = ("caixa disco traco texto legenda triangulo dentro linhas fundo botao sombra campanha capa alvo_menu navegar "
                "icone carta passo linha miniatura acao_item pertences leitura pistas quadro resultado mapa exibir")
     code = compile_methods(gd, methods.split(), {k:k for k in "comandos r c pal".split()}, {}, scalar=True)
     code += "\n" + (C3D / "platforms/godot/canvas.js").read_text()

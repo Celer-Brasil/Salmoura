@@ -104,6 +104,16 @@ func _initialize() -> void:
 	var tabela = preload("res://jogo/torre.tres").dados()
 	assert(not perfil.configurar(tabela))
 	var s := {"salvo":false,"indice":0,"confirmar":false,"sala":"GALPÃO","vida":45,"aviso":"","caixa":telas.Confirmacao}
+	arte.r = telas.Menu
+	var novo: Array = telas.Menu.Novo
+	assert(arte.alvo_menu(s,novo[0]+1,novo[1]+1)==0)
+	s.salvo = true
+	assert(arte.alvo_menu(s,novo[0]+1,novo[1]+1)==1)
+	s.salvo = false
+	var original: Array = telas.Menu.Jogar
+	telas.Menu.Jogar = [original[0]+10,original[1],original[2],original[3]]
+	assert(arte.alvo_menu(s,novo[0]+1,novo[1]+1)==-1)
+	telas.Menu.Jogar = original
 	for caso in 3:
 		s.salvo = caso!=0
 		s.confirmar = caso==2

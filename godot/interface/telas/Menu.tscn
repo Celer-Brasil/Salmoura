@@ -16,9 +16,9 @@ offset_bottom = 252.0
 mouse_filter = 2
 
 [node name="Sair" type="Control" parent="."]
-offset_left = 26.0
+offset_left = 46.0
 offset_top = 24.0
-offset_right = 153.0
+offset_right = 173.0
 offset_bottom = 76.0
 mouse_filter = 2
 
@@ -39,14 +39,14 @@ mouse_filter = 2
 [node name="Visita" type="Control" parent="."]
 offset_left = 303.0
 offset_top = 412.0
-offset_right = 535.0
+offset_right = 547.0
 offset_bottom = 466.0
 mouse_filter = 2
 
 [node name="Treino" type="Control" parent="."]
 offset_left = 303.0
 offset_top = 484.0
-offset_right = 535.0
+offset_right = 547.0
 offset_bottom = 538.0
 mouse_filter = 2
 

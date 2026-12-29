@@ -31,6 +31,32 @@ func botao(b: Array, rotulo: String, ativo: bool) -> void:
 	if rotulo=="CONTINUAR":
 		triangulo(x-5,y-11,x-5,y+11,x+10,y,cor)
 		centro += 12
+	elif rotulo=="NOVO JOGO" and b[3]>=96:
+		# Barco no horizonte. O casco aponta para o farol da abertura.
+		x = centro
+		y -= 22
+		traco(x-60,y+10,x-36,y+10,2,cor)
+		traco(x+36,y+10,x+60,y+10,2,cor)
+		triangulo(x-23,y-4,x+24,y-4,x+11,y+9,cor)
+		triangulo(x-23,y-4,x-14,y+9,x+11,y+9,cor)
+		caixa(x-11,y-16,20,12,2,cor)
+		caixa(x-7,y-13,5,5,0,base)
+		caixa(x+1,y-13,5,5,0,base)
+		traco(x-6,y-16,x-6,y-25,2,cor)
+		triangulo(x-6,y-25,x-6,y-19,x-17,y-22,cor)
+		for j in range(5):
+			traco(x-26+j*11,y+15,x-21+j*11,y+13,2,cor)
+			traco(x-21+j*11,y+13,x-15+j*11,y+15,2,cor)
+		y += 46
+	elif rotulo=="VISITAR TORRE":
+		traco(x-8,y+12,x+8,y+12,3,cor)
+		caixa(x-5,y-4,11,16,1,cor)
+		caixa(x-4,y-10,9,4,0,cor)
+		triangulo(x-7,y-12,x+7,y-12,x,y-17,cor)
+		traco(x-5,y+3,x+5,y,3,base)
+		traco(x-14,y-7,x-9,y-8,2,cor)
+		traco(x+9,y-8,x+14,y-7,2,cor)
+		centro += 16
 	elif rotulo=="NOVO JOGO":
 		traco(x-9,y,x+9,y,4,cor)
 		traco(x,y-9,x,y+9,4,cor)
@@ -56,6 +82,17 @@ func sombra(x: int, y: int, s: String, tam: int, cor: int) -> void:
 	legenda(x,y,s,tam,cor)
 
 
+# Respeitar um menu reorganizado no editor. Unir so os dois botoes
+# empilhados da mesma coluna, quando nao existe uma partida para retomar.
+func campanha(s: Dictionary) -> Array:
+	var a: Array = r.Jogar
+	var b: Array = r.Novo
+	var distancia: int = b[1]-a[1]-a[3]
+	if not s.salvo and a[0]==b[0] and a[2]==b[2] and distancia>=0 and distancia<=24:
+		return [a[0],a[1],a[2],b[1]+b[3]-a[1]]
+	return a
+
+
 func capa(s: Dictionary) -> void:
 	var x: int = r.Marca[0]
 	var y: int = r.Marca[1]
@@ -71,14 +108,20 @@ func capa(s: Dictionary) -> void:
 		botao(b.Cancelar,"VOLTAR",s.indice==0)
 		botao(b.Substituir,"RECOMEÇAR",s.indice==1)
 		return
-	botao(r.Jogar,"CONTINUAR" if s.salvo else "NOVO JOGO",s.indice==0)
+	botao(campanha(s),"CONTINUAR" if s.salvo else "NOVO JOGO",s.indice==0)
 	if s.salvo:
 		botao(r.Novo,"NOVO JOGO",s.indice==1)
 	botao(r.Visita,"VISITAR TORRE",s.indice==2)
 	botao(r.Treino,"TREINO",s.indice==3)
 	var rodape: String = c.autoria
-	if s.salvo:
-		rodape = "SAVE   /   "+s.sala+"   /   Vigor "+str(int(s.vida))
+	if s.indice==2:
+		rodape = "Explore a torre sem alterar a campanha."
+	elif s.indice==3:
+		rodape = "Pratique a mira e a esquiva sem salvar."
+	elif s.salvo and s.indice==1:
+		rodape = "Recomece a história de Dalva."
+	elif s.salvo:
+		rodape = s.sala+"   /   Vigor "+str(int(s.vida))+"%"
 	sombra(r.Rodape[0],r.Rodape[1]+(r.Rodape[3]>>1),s.aviso if s.aviso else rodape,1,pal.papel)
 
 
@@ -89,7 +132,7 @@ func alvo_menu(s: Dictionary, x: int, y: int) -> int:
 		if dentro(s.caixa.Cancelar,x,y):
 			return 0
 		return 1 if dentro(s.caixa.Substituir,x,y) else -1
-	if dentro(r.Jogar,x,y):
+	if dentro(campanha(s),x,y):
 		return 0
 	if s.salvo and dentro(r.Novo,x,y):
 		return 1
