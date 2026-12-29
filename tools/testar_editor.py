@@ -62,6 +62,8 @@ func _prova() -> void:
 	assert(EditorInterface.get_edited_scene_root().scene_file_path == "res://salas/galpao.tscn")
 	if not OS.has_environment("SALMOURA_CAPTURA"):
 		janela.abrir()
+		# O processo iniciado pelo botao nao herda --headless do editor.
+		ProjectSettings.set_setting("editor/run/main_run_args", "--headless")
 		janela.ensaio.pressed.emit()
 		for i in 45:
 			await get_tree().process_frame
