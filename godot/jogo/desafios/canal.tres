@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "RECEPTOR DE RÁDIO"
+instrucao = "Conte os sinais curtos de cada grupo."
+codigo = "352"
+resposta = "O rádio estala. 'Dalva, não siga a minha voz. Siga a luz.' Uma chave verde cai do receptor. Placa do rádio, {lacre3}."
+premio = "vidro"

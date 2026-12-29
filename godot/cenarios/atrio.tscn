@@ -1,0 +1,2811 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/finish.gd" id="1_gi7rx"]
+[ext_resource type="Script" path="res://addons/c3d_fixed/piece.gd" id="2_ih5km"]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/area_light.gd" id="area"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vvb0y"]
+resource_name = "Azulejo 52605e"
+cull_mode = 2
+albedo_color = Color(0.32156864, 0.3764706, 0.36862746, 1)
+roughness = 0.46
+script = ExtResource("1_gi7rx")
+acabamento = "azulejo"
+
+[sub_resource type="BoxMesh" id="BoxMesh_bi5aw"]
+size = Vector3(9.8, 0.2, 7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_huiwj"]
+resource_name = "Tabua 292e35"
+cull_mode = 2
+albedo_color = Color(0.16078432, 0.18039216, 0.20784314, 1)
+roughness = 0.6
+script = ExtResource("1_gi7rx")
+acabamento = "tabua"
+
+[sub_resource type="BoxMesh" id="BoxMesh_c5v46"]
+size = Vector3(9.8, 0.20000029, 7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i48gc"]
+resource_name = "Tijolo 627c76"
+cull_mode = 2
+albedo_color = Color(0.38431373, 0.4862745, 0.4627451, 1)
+roughness = 0.6
+script = ExtResource("1_gi7rx")
+acabamento = "tijolo"
+escala = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_0ac84"]
+size = Vector3(9.8, 4.6, 0.20000029)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vinbd"]
+size = Vector3(9.8, 4.6, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o6baj"]
+size = Vector3(0.2, 4.6, 7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l411h"]
+size = Vector3(0.20000076, 4.6, 7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_varg4"]
+resource_name = "Gasto 5e625c"
+cull_mode = 2
+albedo_color = Color(0.36862746, 0.38431373, 0.36078432, 1)
+metallic = 0.7
+roughness = 0.5
+script = ExtResource("1_gi7rx")
+acabamento = "gasto"
+sombra_personalizada = true
+sombra = Color(0.22745098, 0.16470589, 0.1254902, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f8xqr"]
+size = Vector3(0.099999905, 2.16, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8oydu"]
+size = Vector3(0.10000038, 2.16, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8axr5"]
+size = Vector3(1.1200004, 0.120000124, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jy683"]
+resource_name = "Gasto 88442d"
+cull_mode = 2
+albedo_color = Color(0.53333336, 0.26666668, 0.1764706, 1)
+metallic = 0.6
+roughness = 0.55
+script = ExtResource("1_gi7rx")
+acabamento = "gasto"
+
+[sub_resource type="BoxMesh" id="BoxMesh_b5oc2"]
+size = Vector3(0.9200001, 2.06, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_heglx"]
+resource_name = "Liso b08a3a"
+cull_mode = 2
+albedo_color = Color(0.6901961, 0.5411765, 0.22745098, 1)
+metallic = 1.0
+roughness = 0.3
+script = ExtResource("1_gi7rx")
+
+[sub_resource type="TorusMesh" id="TorusMesh_7sasn"]
+inner_radius = 0.153
+outer_radius = 0.187
+rings = 32
+ring_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6hc3w"]
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.33999968
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ku1p8"]
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.34
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qdmqr"]
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.34
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gygky"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.12
+radial_segments = 20
+rings = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_b4rt1"]
+size = Vector3(0.7999997, 0.06999999, 0.025000002)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r6ua1"]
+size = Vector3(0.7999997, 0.07000005, 0.025000002)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4h3ue"]
+resource_name = "Liso ffae53"
+cull_mode = 2
+albedo_color = Color(1, 0.68235296, 0.3254902, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(1, 0.68235296, 0.3254902, 1)
+emission_energy_multiplier = 2.0
+script = ExtResource("1_gi7rx")
+
+[sub_resource type="SphereMesh" id="SphereMesh_eo1fr"]
+radius = 0.08
+height = 0.16
+radial_segments = 24
+rings = 13
+
+[sub_resource type="BoxMesh" id="BoxMesh_hw7w1"]
+size = Vector3(0.099999905, 2.16, 0.099999905)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3b018"]
+size = Vector3(0.10000038, 2.16, 0.099999905)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yk0ny"]
+size = Vector3(1.1200004, 0.120000124, 0.099999905)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k4tp3"]
+resource_name = "Gasto 294e50"
+cull_mode = 2
+albedo_color = Color(0.16078432, 0.30588236, 0.3137255, 1)
+metallic = 0.6
+roughness = 0.55
+script = ExtResource("1_gi7rx")
+acabamento = "gasto"
+
+[sub_resource type="BoxMesh" id="BoxMesh_1wt56"]
+size = Vector3(0.9200001, 2.06, 0.049999714)
+
+[sub_resource type="TorusMesh" id="TorusMesh_0a61e"]
+inner_radius = 0.153
+outer_radius = 0.187
+rings = 32
+ring_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_s861c"]
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.33999968
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_q6j3b"]
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.34
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8vmp4"]
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.34
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_svg4q"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.119999886
+radial_segments = 20
+rings = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ddpwj"]
+size = Vector3(0.7999997, 0.06999999, 0.025000095)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rtuxf"]
+size = Vector3(0.7999997, 0.07000005, 0.025000095)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a1cvf"]
+resource_name = "Liso 72dbff"
+cull_mode = 2
+albedo_color = Color(0.44705883, 0.85882354, 1, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.44705883, 0.85882354, 1, 1)
+emission_energy_multiplier = 1.6
+script = ExtResource("1_gi7rx")
+
+[sub_resource type="SphereMesh" id="SphereMesh_xgh83"]
+radius = 0.08
+height = 0.16
+radial_segments = 24
+rings = 13
+
+[sub_resource type="BoxMesh" id="BoxMesh_wnrxm"]
+size = Vector3(0.1, 2.16, 0.099999905)
+
+[sub_resource type="BoxMesh" id="BoxMesh_be00n"]
+size = Vector3(0.1, 2.16, 0.099999905)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s1me4"]
+size = Vector3(0.1, 0.120000124, 1.1199999)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iyg5o"]
+resource_name = "Tabua 294e50"
+cull_mode = 2
+albedo_color = Color(0.16078432, 0.30588236, 0.3137255, 1)
+roughness = 0.55
+script = ExtResource("1_gi7rx")
+acabamento = "tabua"
+
+[sub_resource type="BoxMesh" id="BoxMesh_k054e"]
+size = Vector3(0.05, 2.06, 0.9200001)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vkqmc"]
+resource_name = "Tabua 3e3022"
+cull_mode = 2
+albedo_color = Color(0.24313726, 0.1882353, 0.13333334, 1)
+roughness = 0.6
+script = ExtResource("1_gi7rx")
+acabamento = "tabua"
+
+[sub_resource type="BoxMesh" id="BoxMesh_dkfo5"]
+size = Vector3(0.015999999, 0.68000007, 0.72)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sjnf6"]
+size = Vector3(0.015999999, 0.76, 0.72)
+
+[sub_resource type="BoxMesh" id="BoxMesh_klqpe"]
+size = Vector3(0.06, 0.07000005, 0.08000016)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1o4m0"]
+radius = 0.08
+height = 0.16
+radial_segments = 24
+rings = 13
+
+[sub_resource type="BoxMesh" id="BoxMesh_gl70d"]
+size = Vector3(0.09999943, 2.16, 0.099999905)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5ueed"]
+size = Vector3(0.09999943, 2.16, 0.099999905)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wkp03"]
+size = Vector3(0.09999943, 0.120000124, 1.1199999)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w8pxs"]
+resource_name = "Tabua 88442d"
+cull_mode = 2
+albedo_color = Color(0.53333336, 0.26666668, 0.1764706, 1)
+roughness = 0.55
+script = ExtResource("1_gi7rx")
+acabamento = "tabua"
+
+[sub_resource type="BoxMesh" id="BoxMesh_pd6fs"]
+size = Vector3(0.049999237, 2.06, 0.9200001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ieccv"]
+size = Vector3(0.016000748, 0.68000007, 0.72)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wnkqr"]
+size = Vector3(0.016000748, 0.76, 0.72)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ptd16"]
+size = Vector3(0.06000042, 0.07000005, 0.08000016)
+
+[sub_resource type="SphereMesh" id="SphereMesh_182pe"]
+radius = 0.08
+height = 0.16
+radial_segments = 24
+rings = 13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_thcqt"]
+resource_name = "Gasto 344148"
+cull_mode = 2
+albedo_color = Color(0.20392157, 0.25490198, 0.28235295, 1)
+metallic = 0.7
+roughness = 0.4
+script = ExtResource("1_gi7rx")
+acabamento = "gasto"
+
+[sub_resource type="BoxMesh" id="BoxMesh_3rbb6"]
+size = Vector3(0.18, 4.6, 0.17999999)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hd3j4"]
+resource_name = "Gasto c89142"
+cull_mode = 2
+albedo_color = Color(0.78431374, 0.5686275, 0.25882354, 1)
+metallic = 0.65
+roughness = 0.34
+script = ExtResource("1_gi7rx")
+acabamento = "gasto"
+
+[sub_resource type="BoxMesh" id="BoxMesh_ccm5d"]
+size = Vector3(0.23, 0.08000001, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4bpay"]
+size = Vector3(0.23, 0.08000016, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n6bgr"]
+size = Vector3(0.23, 0.08000016, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i3rmy"]
+size = Vector3(0.18, 4.6, 0.1800003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_om70f"]
+size = Vector3(0.23, 0.08000001, 0.22000027)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uojdr"]
+size = Vector3(0.23, 0.08000016, 0.22000027)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lpw74"]
+size = Vector3(0.23, 0.08000016, 0.22000027)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o881m"]
+size = Vector3(0.18000007, 4.6, 0.17999999)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bequb"]
+size = Vector3(0.22999978, 0.08000001, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m0tb3"]
+size = Vector3(0.22999978, 0.08000016, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_acux1"]
+size = Vector3(0.22999978, 0.08000016, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ewvb2"]
+size = Vector3(0.18000007, 4.6, 0.1800003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_exe0s"]
+size = Vector3(0.22999978, 0.08000001, 0.22000027)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r6k2f"]
+size = Vector3(0.22999978, 0.08000016, 0.22000027)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ayjhx"]
+size = Vector3(0.22999978, 0.08000016, 0.22000027)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jhtbu"]
+size = Vector3(0.1800003, 4.6, 0.17999999)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xbrkl"]
+size = Vector3(0.23000002, 0.08000001, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6w6tu"]
+size = Vector3(0.23000002, 0.08000016, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6pw0c"]
+size = Vector3(0.23000002, 0.08000016, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_us3sm"]
+size = Vector3(0.1800003, 4.6, 0.1800003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xedsc"]
+size = Vector3(0.23000002, 0.08000001, 0.22000027)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fmeki"]
+size = Vector3(0.23000002, 0.08000016, 0.22000027)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rgpwh"]
+size = Vector3(0.23000002, 0.08000016, 0.22000027)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x1e46"]
+size = Vector3(0.1800003, 4.6, 0.17999999)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lwa0o"]
+size = Vector3(0.22999954, 0.08000001, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u8hrl"]
+size = Vector3(0.22999954, 0.08000016, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d4jl3"]
+size = Vector3(0.22999954, 0.08000016, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u5ru8"]
+size = Vector3(0.1800003, 4.6, 0.1800003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3w2d7"]
+size = Vector3(0.22999954, 0.08000001, 0.22000027)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f3cne"]
+size = Vector3(0.22999954, 0.08000016, 0.22000027)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jxfky"]
+size = Vector3(0.22999954, 0.08000016, 0.22000027)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3tv1b"]
+top_radius = 0.052
+bottom_radius = 0.052
+height = 9.4
+radial_segments = 20
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_364h4"]
+resource_name = "Tabua 70452c"
+cull_mode = 2
+albedo_color = Color(0.4392157, 0.27058825, 0.17254902, 1)
+roughness = 0.5
+script = ExtResource("1_gi7rx")
+acabamento = "tabua"
+
+[sub_resource type="BoxMesh" id="BoxMesh_f8jq6"]
+size = Vector3(9.4, 0.24000025, 0.080000006)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_frsse"]
+top_radius = 0.052
+bottom_radius = 0.052
+height = 9.4
+radial_segments = 20
+rings = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_kialm"]
+size = Vector3(9.4, 0.24000025, 0.0800004)
+
+[sub_resource type="TorusMesh" id="TorusMesh_hbu4k"]
+inner_radius = 1.633
+outer_radius = 1.667
+rings = 32
+ring_segments = 10
+
+[sub_resource type="TorusMesh" id="TorusMesh_kmyiv"]
+inner_radius = 1.3855
+outer_radius = 1.4195
+rings = 32
+ring_segments = 10
+
+[sub_resource type="TorusMesh" id="TorusMesh_728la"]
+inner_radius = 0.511
+outer_radius = 0.545
+rings = 32
+ring_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8yrjo"]
+resource_name = "Gasto edd4a0"
+cull_mode = 2
+albedo_color = Color(0.92941177, 0.83137256, 0.627451, 1)
+roughness = 0.75
+script = ExtResource("1_gi7rx")
+acabamento = "gasto"
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hhrhh"]
+top_radius = 0.004
+bottom_radius = 0.055
+height = 1.6500001
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r0wcx"]
+top_radius = 0.004
+bottom_radius = 0.055
+height = 1.6500003
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_banev"]
+top_radius = 0.004
+bottom_radius = 0.055
+height = 1.6499999
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4s2w4"]
+top_radius = 0.004
+bottom_radius = 0.055
+height = 1.6500001
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cb7tk"]
+top_radius = 0.004
+bottom_radius = 0.055
+height = 1.6499999
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xcbb4"]
+top_radius = 0.004
+bottom_radius = 0.055
+height = 1.6499999
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_entgj"]
+top_radius = 0.004
+bottom_radius = 0.055
+height = 1.65
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6lgv1"]
+top_radius = 0.004
+bottom_radius = 0.055
+height = 1.6500002
+radial_segments = 20
+rings = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_yjimq"]
+size = Vector3(1.8800001, 0.82, 0.82)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c43pj"]
+size = Vector3(2, 0.06999999, 0.90000004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_888wp"]
+size = Vector3(1.04, 0.01000005, 0.58)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yoloc"]
+size = Vector3(0.6, 0.004999995, 0.02000001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ho12s"]
+size = Vector3(0.64, 0.004999995, 0.02000001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1f1qa"]
+size = Vector3(0.67999995, 0.004999995, 0.02000001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jb5xn"]
+size = Vector3(0.7199999, 0.004999995, 0.01999998)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2gxl4"]
+size = Vector3(0.7599999, 0.004999995, 0.01999998)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ta3b6"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.23999995
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dtqxg"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.23999995
+radial_segments = 20
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fbj4m"]
+resource_name = "Gasto 627c76"
+cull_mode = 2
+albedo_color = Color(0.38431373, 0.4862745, 0.4627451, 1)
+metallic = 0.38
+roughness = 0.4
+script = ExtResource("1_gi7rx")
+acabamento = "gasto"
+
+[sub_resource type="BoxMesh" id="BoxMesh_6irnr"]
+size = Vector3(1.8799996, 0.82, 0.8199997)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bw3hf"]
+size = Vector3(2, 0.06999999, 0.9000001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sjbrn"]
+size = Vector3(1.4200001, 0.75, 0.72000027)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aypyg"]
+size = Vector3(1.2800002, 0.59999996, 0.12000036)
+
+[sub_resource type="TorusMesh" id="TorusMesh_hoeih"]
+inner_radius = 0.178
+outer_radius = 0.242
+rings = 32
+ring_segments = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_2u3uj"]
+radius = 0.018
+height = 0.036
+radial_segments = 24
+rings = 13
+
+[sub_resource type="SphereMesh" id="SphereMesh_gf4yy"]
+radius = 0.018
+height = 0.036
+radial_segments = 24
+rings = 13
+
+[sub_resource type="SphereMesh" id="SphereMesh_tc7te"]
+radius = 0.018
+height = 0.036
+radial_segments = 24
+rings = 13
+
+[sub_resource type="SphereMesh" id="SphereMesh_uplsy"]
+radius = 0.018
+height = 0.036
+radial_segments = 24
+rings = 13
+
+[sub_resource type="SphereMesh" id="SphereMesh_l8ye3"]
+radius = 0.018
+height = 0.036
+radial_segments = 24
+rings = 13
+
+[sub_resource type="SphereMesh" id="SphereMesh_saxli"]
+radius = 0.018
+height = 0.036
+radial_segments = 24
+rings = 13
+
+[sub_resource type="SphereMesh" id="SphereMesh_i4urr"]
+radius = 0.018
+height = 0.036
+radial_segments = 24
+rings = 13
+
+[sub_resource type="SphereMesh" id="SphereMesh_r8rvq"]
+radius = 0.018
+height = 0.036
+radial_segments = 24
+rings = 13
+
+[sub_resource type="SphereMesh" id="SphereMesh_4sf0u"]
+radius = 0.018
+height = 0.036
+radial_segments = 24
+rings = 13
+
+[sub_resource type="SphereMesh" id="SphereMesh_xskxr"]
+radius = 0.018
+height = 0.036
+radial_segments = 24
+rings = 13
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_q0fem"]
+top_radius = 0.23
+bottom_radius = 0.39
+height = 1.1
+radial_segments = 8
+rings = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_f0j65"]
+radius = 0.35
+height = 0.7
+radial_segments = 24
+rings = 13
+
+[sub_resource type="TorusMesh" id="TorusMesh_5nvg6"]
+inner_radius = 0.366
+outer_radius = 0.414
+rings = 32
+ring_segments = 10
+
+[sub_resource type="TorusMesh" id="TorusMesh_t3foi"]
+inner_radius = 0.366
+outer_radius = 0.414
+rings = 32
+ring_segments = 10
+
+[sub_resource type="TorusMesh" id="TorusMesh_gd3lp"]
+inner_radius = 0.366
+outer_radius = 0.414
+rings = 32
+ring_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wsbeg"]
+top_radius = 0.23
+bottom_radius = 0.39
+height = 1.1
+radial_segments = 8
+rings = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_qvuph"]
+radius = 0.35
+height = 0.7
+radial_segments = 24
+rings = 13
+
+[sub_resource type="TorusMesh" id="TorusMesh_5cqu8"]
+inner_radius = 0.366
+outer_radius = 0.414
+rings = 32
+ring_segments = 10
+
+[sub_resource type="TorusMesh" id="TorusMesh_yk3uy"]
+inner_radius = 0.366
+outer_radius = 0.414
+rings = 32
+ring_segments = 10
+
+[sub_resource type="TorusMesh" id="TorusMesh_hicf2"]
+inner_radius = 0.366
+outer_radius = 0.414
+rings = 32
+ring_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0w0bd"]
+top_radius = 0.27
+bottom_radius = 0.27
+height = 0.13999987
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gk1x4"]
+top_radius = 0.2376
+bottom_radius = 0.2376
+height = 0.01999998
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dohqf"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.20069173
+radial_segments = 20
+rings = 0
+
+[sub_resource type="TorusMesh" id="TorusMesh_kpyul"]
+inner_radius = 0.2237
+outer_radius = 0.2677
+rings = 32
+ring_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_342xc"]
+top_radius = 0.27
+bottom_radius = 0.27
+height = 0.13999987
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r2vl3"]
+top_radius = 0.2376
+bottom_radius = 0.2376
+height = 0.01999998
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4g7b3"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.20069206
+radial_segments = 20
+rings = 0
+
+[sub_resource type="TorusMesh" id="TorusMesh_yn1b2"]
+inner_radius = 0.2237
+outer_radius = 0.2677
+rings = 32
+ring_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_upass"]
+top_radius = 0.27
+bottom_radius = 0.27
+height = 0.13999987
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pofoq"]
+top_radius = 0.2376
+bottom_radius = 0.2376
+height = 0.01999998
+radial_segments = 32
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7pved"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.20069206
+radial_segments = 20
+rings = 0
+
+[sub_resource type="TorusMesh" id="TorusMesh_wee32"]
+inner_radius = 0.2237
+outer_radius = 0.2677
+rings = 32
+ring_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_265sr"]
+resource_name = "Tabua 7a6242"
+cull_mode = 2
+albedo_color = Color(0.47843137, 0.38431373, 0.25882354, 1)
+roughness = 0.7
+script = ExtResource("1_gi7rx")
+acabamento = "tabua"
+
+[sub_resource type="BoxMesh" id="BoxMesh_2s4xo"]
+size = Vector3(0.77999973, 0.78, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6bs68"]
+resource_name = "Tabua 56422c"
+cull_mode = 2
+albedo_color = Color(0.3372549, 0.25882354, 0.17254902, 1)
+roughness = 0.7
+script = ExtResource("1_gi7rx")
+acabamento = "tabua"
+
+[sub_resource type="BoxMesh" id="BoxMesh_yhgur"]
+size = Vector3(0.80999994, 0.07, 0.030000001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s8r7j"]
+size = Vector3(0.80999994, 0.07, 0.029999971)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sdhy0"]
+size = Vector3(0.03000021, 0.07, 0.81)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hj3rp"]
+size = Vector3(0.029999733, 0.07, 0.81)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b7ujm"]
+size = Vector3(0.80999994, 0.06999999, 0.030000001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i3bq3"]
+size = Vector3(0.80999994, 0.06999999, 0.029999971)
+
+[sub_resource type="BoxMesh" id="BoxMesh_826bp"]
+size = Vector3(0.03000021, 0.06999999, 0.81)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fj5w0"]
+size = Vector3(0.029999733, 0.06999999, 0.81)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s66qg"]
+resource_name = "Gasto dde2da"
+cull_mode = 2
+albedo_color = Color(0.8666667, 0.8862745, 0.85490197, 1)
+roughness = 0.35
+script = ExtResource("1_gi7rx")
+acabamento = "gasto"
+escala = 6.0
+sombra_personalizada = true
+sombra = Color(0.56078434, 0.6117647, 0.59607846, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_osp7h"]
+top_radius = 0.0
+bottom_radius = 0.033559978
+height = 0.23006009
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2baa7"]
+top_radius = 0.0
+bottom_radius = 0.038622845
+height = 0.27384633
+radial_segments = 5
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dxrbh"]
+resource_name = "Gasto c9d2cc"
+cull_mode = 2
+albedo_color = Color(0.7882353, 0.8235294, 0.8, 1)
+roughness = 0.35
+script = ExtResource("1_gi7rx")
+acabamento = "gasto"
+escala = 6.0
+sombra_personalizada = true
+sombra = Color(0.56078434, 0.6117647, 0.59607846, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wkd11"]
+top_radius = 0.0
+bottom_radius = 0.06211027
+height = 0.43673754
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_c12xj"]
+top_radius = 0.0
+bottom_radius = 0.07691442
+height = 0.5373794
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_g3vv2"]
+top_radius = 0.0
+bottom_radius = 0.07302297
+height = 0.51276577
+radial_segments = 5
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nfsv4"]
+resource_name = "Gasto cf8d80"
+cull_mode = 2
+albedo_color = Color(0.8117647, 0.5529412, 0.5019608, 1)
+roughness = 0.35
+script = ExtResource("1_gi7rx")
+acabamento = "gasto"
+escala = 6.0
+sombra_personalizada = true
+sombra = Color(0.56078434, 0.6117647, 0.59607846, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ws03w"]
+top_radius = 0.0
+bottom_radius = 0.047410067
+height = 0.31983158
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ex67j"]
+top_radius = 0.0
+bottom_radius = 0.030182837
+height = 0.21030074
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jtkwd"]
+top_radius = 0.0
+bottom_radius = 0.024498882
+height = 0.18584576
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hled7"]
+top_radius = 0.0
+bottom_radius = 0.063776985
+height = 0.42264652
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bkebj"]
+top_radius = 0.0
+bottom_radius = 0.029901296
+height = 0.21085905
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ap1pl"]
+top_radius = 0.0
+bottom_radius = 0.04320277
+height = 0.29458347
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_txhfa"]
+top_radius = 0.0
+bottom_radius = 0.08043886
+height = 0.5328542
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pxiqu"]
+top_radius = 0.0
+bottom_radius = 0.040826973
+height = 0.2804201
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0sb6b"]
+top_radius = 0.0
+bottom_radius = 0.07215593
+height = 0.51148754
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_77h8t"]
+top_radius = 0.0
+bottom_radius = 0.07063562
+height = 0.46634012
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nkgdw"]
+top_radius = 0.0
+bottom_radius = 0.09249282
+height = 0.5997847
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ny0eo"]
+top_radius = 0.0
+bottom_radius = 0.05882407
+height = 0.3937709
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_35hdf"]
+top_radius = 0.0
+bottom_radius = 0.068331696
+height = 0.4490476
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bo0kn"]
+top_radius = 0.0
+bottom_radius = 0.06546038
+height = 0.4395412
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xepfx"]
+top_radius = 0.0
+bottom_radius = 0.088844106
+height = 0.58874166
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gyyju"]
+top_radius = 0.0
+bottom_radius = 0.07843178
+height = 0.54818714
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4keac"]
+top_radius = 0.0
+bottom_radius = 0.04089611
+height = 0.28987148
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bbyd3"]
+top_radius = 0.0
+bottom_radius = 0.04161373
+height = 0.29201075
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4a8cf"]
+top_radius = 0.0
+bottom_radius = 0.03939949
+height = 0.28429943
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2s00c"]
+top_radius = 0.0
+bottom_radius = 0.04250902
+height = 0.2967753
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hj6mw"]
+top_radius = 0.0
+bottom_radius = 0.045889653
+height = 0.31628874
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6j5rl"]
+top_radius = 0.0
+bottom_radius = 0.05939481
+height = 0.3924686
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ikpfp"]
+top_radius = 0.0
+bottom_radius = 0.06844857
+height = 0.4666081
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2ire0"]
+top_radius = 0.0
+bottom_radius = 0.083098285
+height = 0.5406163
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fmem5"]
+top_radius = 0.0
+bottom_radius = 0.09008829
+height = 0.60417074
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sqtif"]
+top_radius = 0.0
+bottom_radius = 0.047776006
+height = 0.32459784
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lnqwx"]
+top_radius = 0.0
+bottom_radius = 0.08025049
+height = 0.55049145
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_akq8u"]
+top_radius = 0.0
+bottom_radius = 0.04018349
+height = 0.29144934
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ig8kg"]
+top_radius = 0.0
+bottom_radius = 0.044258896
+height = 0.30101788
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rifw0"]
+top_radius = 0.0
+bottom_radius = 0.07714634
+height = 0.544811
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qtmsr"]
+top_radius = 0.0
+bottom_radius = 0.06090543
+height = 0.42917418
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tr2fe"]
+top_radius = 0.0
+bottom_radius = 0.041694473
+height = 0.2868858
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kngnm"]
+top_radius = 0.0
+bottom_radius = 0.061193775
+height = 0.40375996
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_efjc6"]
+top_radius = 0.0
+bottom_radius = 0.02334594
+height = 0.16746527
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_e57w7"]
+top_radius = 0.0
+bottom_radius = 0.076390035
+height = 0.5281778
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_om405"]
+top_radius = 0.0
+bottom_radius = 0.036509153
+height = 0.24950027
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0fciw"]
+top_radius = 0.0
+bottom_radius = 0.057830762
+height = 0.38194564
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x6l1m"]
+top_radius = 0.0
+bottom_radius = 0.03709758
+height = 0.26586148
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_a0kyq"]
+top_radius = 0.0
+bottom_radius = 0.06287056
+height = 0.44295913
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fk82u"]
+top_radius = 0.0
+bottom_radius = 0.028278198
+height = 0.20846292
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bhrx4"]
+top_radius = 0.0
+bottom_radius = 0.08350531
+height = 0.5563783
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_foypd"]
+top_radius = 0.0
+bottom_radius = 0.03259258
+height = 0.24074584
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_g1n2y"]
+top_radius = 0.0
+bottom_radius = 0.029351663
+height = 0.21944661
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3b1rg"]
+top_radius = 0.0
+bottom_radius = 0.016144346
+height = 0.12471905
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6u1qi"]
+top_radius = 0.0
+bottom_radius = 0.036074985
+height = 0.2576647
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_t6ykr"]
+top_radius = 0.0
+bottom_radius = 0.022540636
+height = 0.16124707
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sui35"]
+top_radius = 0.0
+bottom_radius = 0.03616111
+height = 0.24718606
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ds88s"]
+top_radius = 0.0
+bottom_radius = 0.014010233
+height = 0.11208305
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nx1no"]
+top_radius = 0.0
+bottom_radius = 0.030292924
+height = 0.21028358
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b4o06"]
+top_radius = 0.0
+bottom_radius = 0.02684374
+height = 0.20019227
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jfcr6"]
+top_radius = 0.0
+bottom_radius = 0.021085486
+height = 0.15266061
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ym1em"]
+top_radius = 0.0
+bottom_radius = 0.013960336
+height = 0.10935397
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4ho50"]
+top_radius = 0.0
+bottom_radius = 0.028284846
+height = 0.19945821
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lic4g"]
+top_radius = 0.0
+bottom_radius = 0.032323446
+height = 0.22859916
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ot8eq"]
+top_radius = 0.0
+bottom_radius = 0.017445361
+height = 0.12967992
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_k8iyl"]
+top_radius = 0.0
+bottom_radius = 0.028311657
+height = 0.20031212
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8gfwm"]
+top_radius = 0.0
+bottom_radius = 0.012031188
+height = 0.09959902
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wx0kw"]
+top_radius = 0.0
+bottom_radius = 0.036244124
+height = 0.26070324
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5s3qa"]
+top_radius = 0.0
+bottom_radius = 0.017416615
+height = 0.1352601
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vtu32"]
+top_radius = 0.0
+bottom_radius = 0.04128298
+height = 0.28165576
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0vppi"]
+top_radius = 0.0
+bottom_radius = 0.020954829
+height = 0.15994129
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ywtqt"]
+top_radius = 0.0
+bottom_radius = 0.021834137
+height = 0.15844604
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0pdua"]
+top_radius = 0.0
+bottom_radius = 0.025810616
+height = 0.18344411
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ejn45"]
+top_radius = 0.0
+bottom_radius = 0.042387914
+height = 0.28538013
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_43gon"]
+top_radius = 0.0
+bottom_radius = 0.025768887
+height = 0.18336801
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ofavw"]
+top_radius = 0.0
+bottom_radius = 0.01901878
+height = 0.13920957
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n3mqi"]
+top_radius = 0.0
+bottom_radius = 0.038303863
+height = 0.261541
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_snoe5"]
+top_radius = 0.0
+bottom_radius = 0.025574373
+height = 0.18105753
+radial_segments = 5
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pdmjt"]
+resource_name = "Liso 181818"
+cull_mode = 2
+albedo_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
+roughness = 0.6
+script = ExtResource("1_gi7rx")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7kbxd"]
+top_radius = 0.008
+bottom_radius = 0.008
+height = 1.3399999
+radial_segments = 20
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2i1ym"]
+resource_name = "Gasto 3e5a50"
+cull_mode = 2
+albedo_color = Color(0.24313726, 0.3529412, 0.3137255, 1)
+metallic = 0.6
+roughness = 0.4
+script = ExtResource("1_gi7rx")
+acabamento = "gasto"
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dsiy4"]
+top_radius = 0.035
+bottom_radius = 0.15
+height = 0.11000013
+radial_segments = 20
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hn7aw"]
+resource_name = "Liso ffd08d"
+cull_mode = 2
+albedo_color = Color(1, 0.8156863, 0.5529412, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(1, 0.8156863, 0.5529412, 1)
+emission_energy_multiplier = 22.0
+script = ExtResource("1_gi7rx")
+
+[sub_resource type="SphereMesh" id="SphereMesh_0y5bv"]
+radius = 0.045
+height = 0.09
+radial_segments = 24
+rings = 13
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gj5cm"]
+top_radius = 0.008
+bottom_radius = 0.008
+height = 1.3599999
+radial_segments = 20
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7x5m5"]
+top_radius = 0.035
+bottom_radius = 0.15
+height = 0.109999895
+radial_segments = 20
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mj0a2"]
+resource_name = "Liso ffc385"
+cull_mode = 2
+albedo_color = Color(1, 0.7647059, 0.52156866, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(1, 0.7647059, 0.52156866, 1)
+emission_energy_multiplier = 22.0
+script = ExtResource("1_gi7rx")
+
+[sub_resource type="SphereMesh" id="SphereMesh_r78ew"]
+radius = 0.045
+height = 0.09
+radial_segments = 24
+rings = 13
+
+[node name="atrio" type="Node3D" unique_id=116015419]
+
+[node name="Azulejo_caixa" type="MeshInstance3D" parent="." unique_id=330542494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7000003, -0.1, -3.3000002)
+material_override = SubResource("StandardMaterial3D_vvb0y")
+mesh = SubResource("BoxMesh_bi5aw")
+
+[node name="Tabua_caixa_001" type="MeshInstance3D" parent="." unique_id=125698798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7000003, 4.7, -3.3000002)
+material_override = SubResource("StandardMaterial3D_huiwj")
+mesh = SubResource("BoxMesh_c5v46")
+
+[node name="Tijolo_caixa_002" type="MeshInstance3D" parent="." unique_id=1711353419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7000003, 2.3, -6.7)
+material_override = SubResource("StandardMaterial3D_i48gc")
+mesh = SubResource("BoxMesh_0ac84")
+
+[node name="Tijolo_caixa_003" type="MeshInstance3D" parent="." unique_id=1627350401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7000003, 2.3, 0.1)
+visible = false
+material_override = SubResource("StandardMaterial3D_i48gc")
+mesh = SubResource("BoxMesh_vinbd")
+
+[node name="Tijolo_caixa_004" type="MeshInstance3D" parent="." unique_id=2098006619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 2.3, -3.3000002)
+material_override = SubResource("StandardMaterial3D_i48gc")
+mesh = SubResource("BoxMesh_o6baj")
+
+[node name="Tijolo_caixa_005" type="MeshInstance3D" parent="." unique_id=757463571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2.3, -3.3000002)
+material_override = SubResource("StandardMaterial3D_i48gc")
+mesh = SubResource("BoxMesh_l411h")
+
+[node name="Gasto_caixa_006" type="MeshInstance3D" parent="." unique_id=1232512279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1899996, 1.08, -0.05)
+visible = false
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_f8xqr")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_007" type="MeshInstance3D" parent="." unique_id=57358552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.21, 1.08, -0.05)
+visible = false
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_8oydu")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_008" type="MeshInstance3D" parent="." unique_id=1377807570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 2.12, -0.05)
+visible = false
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_8axr5")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_009" type="MeshInstance3D" parent="." unique_id=1111758836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 1.03, -0.025)
+visible = false
+material_override = SubResource("StandardMaterial3D_jy683")
+mesh = SubResource("BoxMesh_b5oc2")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Liso_Torus" type="MeshInstance3D" parent="." unique_id=1274010850]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 4.7, 1.15, -0.12)
+visible = false
+material_override = SubResource("StandardMaterial3D_heglx")
+mesh = SubResource("TorusMesh_7sasn")
+
+[node name="Liso_Cone" type="MeshInstance3D" parent="." unique_id=1910796670]
+transform = Transform3D(-1.6292068e-07, -1, 1.629207e-07, -1.19209275e-07, -1.6292068e-07, -1, 1, -1.629207e-07, -1.1920925e-07, 4.7, 1.15, -0.12)
+visible = false
+material_override = SubResource("StandardMaterial3D_heglx")
+mesh = SubResource("CylinderMesh_6hc3w")
+
+[node name="Liso_Cone_001" type="MeshInstance3D" parent="." unique_id=1287235509]
+transform = Transform3D(-1.6292068e-07, -0.50000024, 0.86602527, -1.6284291e-07, -0.86602527, -0.50000024, 1, -2.2248645e-07, 5.9671926e-08, 4.7, 1.15, -0.12)
+visible = false
+material_override = SubResource("StandardMaterial3D_heglx")
+mesh = SubResource("CylinderMesh_ku1p8")
+
+[node name="Liso_Cone_002" type="MeshInstance3D" parent="." unique_id=973954859]
+transform = Transform3D(-1.6292068e-07, 0.50000024, -0.86602527, 1.6284291e-07, -0.86602527, -0.50000024, -1, -2.2248645e-07, 5.9671926e-08, 4.7, 1.15, -0.12)
+visible = false
+material_override = SubResource("StandardMaterial3D_heglx")
+mesh = SubResource("CylinderMesh_qdmqr")
+
+[node name="Liso_Cone_003" type="MeshInstance3D" parent="." unique_id=787795167]
+transform = Transform3D(-1, -1.1399866e-14, -1.509958e-07, 1.509958e-07, -7.54979e-08, -1, 0, -1, 7.54979e-08, 4.7, 1.15, -0.06)
+visible = false
+material_override = SubResource("StandardMaterial3D_heglx")
+mesh = SubResource("CylinderMesh_gygky")
+
+[node name="Gasto_caixa_010" type="MeshInstance3D" parent="." unique_id=1208913842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0.385, -0.0625)
+visible = false
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_b4rt1")
+script = ExtResource("2_ih5km")
+chanfro = 0.00750000076368451
+
+[node name="Gasto_caixa_011" type="MeshInstance3D" parent="." unique_id=1979562279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 1.835, -0.0625)
+visible = false
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_r6ua1")
+script = ExtResource("2_ih5km")
+chanfro = 0.00750000076368451
+
+[node name="Liso_Sphere" type="MeshInstance3D" parent="." unique_id=1746609723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 2.36, -0.12)
+visible = false
+material_override = SubResource("StandardMaterial3D_4h3ue")
+mesh = SubResource("SphereMesh_eo1fr")
+
+[node name="Gasto_caixa_012" type="MeshInstance3D" parent="." unique_id=1795617277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1899996, 1.08, -6.55)
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_hw7w1")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_013" type="MeshInstance3D" parent="." unique_id=1181077295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.21, 1.08, -6.55)
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_3b018")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_014" type="MeshInstance3D" parent="." unique_id=1904805828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 2.12, -6.55)
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_yk0ny")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_015" type="MeshInstance3D" parent="." unique_id=455828125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 1.03, -6.575)
+material_override = SubResource("StandardMaterial3D_k4tp3")
+mesh = SubResource("BoxMesh_1wt56")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Liso_Torus_001" type="MeshInstance3D" parent="." unique_id=48825364]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 4.7, 1.15, -6.48)
+material_override = SubResource("StandardMaterial3D_heglx")
+mesh = SubResource("TorusMesh_0a61e")
+
+[node name="Liso_Cone_004" type="MeshInstance3D" parent="." unique_id=534182421]
+transform = Transform3D(-1.6292068e-07, -1, 1.629207e-07, -1.19209275e-07, -1.6292068e-07, -1, 1, -1.629207e-07, -1.1920925e-07, 4.7, 1.15, -6.48)
+material_override = SubResource("StandardMaterial3D_heglx")
+mesh = SubResource("CylinderMesh_s861c")
+
+[node name="Liso_Cone_005" type="MeshInstance3D" parent="." unique_id=1338874112]
+transform = Transform3D(-1.6292068e-07, -0.50000024, 0.86602527, -1.6284291e-07, -0.86602527, -0.50000024, 1, -2.2248645e-07, 5.9671926e-08, 4.7, 1.15, -6.48)
+material_override = SubResource("StandardMaterial3D_heglx")
+mesh = SubResource("CylinderMesh_q6j3b")
+
+[node name="Liso_Cone_006" type="MeshInstance3D" parent="." unique_id=722359288]
+transform = Transform3D(-1.6292068e-07, 0.50000024, -0.86602527, 1.6284291e-07, -0.86602527, -0.50000024, -1, -2.2248645e-07, 5.9671926e-08, 4.7, 1.15, -6.48)
+material_override = SubResource("StandardMaterial3D_heglx")
+mesh = SubResource("CylinderMesh_8vmp4")
+
+[node name="Liso_Cone_007" type="MeshInstance3D" parent="." unique_id=582776752]
+transform = Transform3D(1, 0, 0, 0, -1.6292068e-07, -1, 0, 1, -1.6292068e-07, 4.7, 1.15, -6.54)
+material_override = SubResource("StandardMaterial3D_heglx")
+mesh = SubResource("CylinderMesh_svg4q")
+
+[node name="Gasto_caixa_016" type="MeshInstance3D" parent="." unique_id=1545186760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0.385, -6.5375004)
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_ddpwj")
+script = ExtResource("2_ih5km")
+chanfro = 0.0075000287
+
+[node name="Gasto_caixa_017" type="MeshInstance3D" parent="." unique_id=1930061557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 1.835, -6.5375004)
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_rtuxf")
+script = ExtResource("2_ih5km")
+chanfro = 0.0075000287
+
+[node name="Liso_Sphere_001" type="MeshInstance3D" parent="." unique_id=292108540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 2.36, -6.48)
+material_override = SubResource("StandardMaterial3D_a1cvf")
+mesh = SubResource("SphereMesh_xgh83")
+
+[node name="Gasto_caixa_018" type="MeshInstance3D" parent="." unique_id=179419397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 1.08, -2.79)
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_wnrxm")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_019" type="MeshInstance3D" parent="." unique_id=182232809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 1.08, -3.81)
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_be00n")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_020" type="MeshInstance3D" parent="." unique_id=1153355111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 2.12, -3.3)
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_s1me4")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Tabua_caixa_021" type="MeshInstance3D" parent="." unique_id=1959640436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 1.03, -3.3)
+material_override = SubResource("StandardMaterial3D_iyg5o")
+mesh = SubResource("BoxMesh_k054e")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Tabua_caixa_022" type="MeshInstance3D" parent="." unique_id=1817573584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.058, 1.52, -3.3000002)
+material_override = SubResource("StandardMaterial3D_vkqmc")
+mesh = SubResource("BoxMesh_dkfo5")
+script = ExtResource("2_ih5km")
+chanfro = 0.00479999976232647
+
+[node name="Tabua_caixa_023" type="MeshInstance3D" parent="." unique_id=1597938059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.058, 0.6, -3.3000002)
+material_override = SubResource("StandardMaterial3D_vkqmc")
+mesh = SubResource("BoxMesh_sjnf6")
+script = ExtResource("2_ih5km")
+chanfro = 0.00479999976232647
+
+[node name="Liso_caixa_024" type="MeshInstance3D" parent="." unique_id=2064776286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 1.0550001, -3.6599998)
+material_override = SubResource("StandardMaterial3D_heglx")
+mesh = SubResource("BoxMesh_klqpe")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Liso_Sphere_002" type="MeshInstance3D" parent="." unique_id=670184520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 2.36, -3.3)
+material_override = SubResource("StandardMaterial3D_a1cvf")
+mesh = SubResource("SphereMesh_1o4m0")
+
+[node name="Gasto_caixa_025" type="MeshInstance3D" parent="." unique_id=570347914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.35, 1.08, -2.79)
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_gl70d")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_026" type="MeshInstance3D" parent="." unique_id=150887948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.35, 1.08, -3.81)
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_5ueed")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_027" type="MeshInstance3D" parent="." unique_id=1751842326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.35, 2.12, -3.3)
+material_override = SubResource("StandardMaterial3D_varg4")
+mesh = SubResource("BoxMesh_wkp03")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Tabua_caixa_028" type="MeshInstance3D" parent="." unique_id=697150516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.375, 1.03, -3.3)
+material_override = SubResource("StandardMaterial3D_w8pxs")
+mesh = SubResource("BoxMesh_pd6fs")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Tabua_caixa_029" type="MeshInstance3D" parent="." unique_id=1530003627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.342, 1.52, -3.3000002)
+material_override = SubResource("StandardMaterial3D_vkqmc")
+mesh = SubResource("BoxMesh_ieccv")
+script = ExtResource("2_ih5km")
+chanfro = 0.00480022421106696
+
+[node name="Tabua_caixa_030" type="MeshInstance3D" parent="." unique_id=1481698149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.342, 0.6, -3.3000002)
+material_override = SubResource("StandardMaterial3D_vkqmc")
+mesh = SubResource("BoxMesh_wnkqr")
+script = ExtResource("2_ih5km")
+chanfro = 0.00480022421106696
+
+[node name="Liso_caixa_031" type="MeshInstance3D" parent="." unique_id=2081032323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.32, 1.0550001, -3.6599998)
+material_override = SubResource("StandardMaterial3D_heglx")
+mesh = SubResource("BoxMesh_ptd16")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Liso_Sphere_003" type="MeshInstance3D" parent="." unique_id=1942608344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.28, 2.36, -3.3)
+material_override = SubResource("StandardMaterial3D_4h3ue")
+mesh = SubResource("SphereMesh_182pe")
+
+[node name="Gasto_caixa_032" type="MeshInstance3D" parent="." unique_id=2097605911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 2.3, -0.12)
+visible = false
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("BoxMesh_3rbb6")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_033" type="MeshInstance3D" parent="." unique_id=291986730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.29000002, -0.120000005)
+visible = false
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_ccm5d")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_034" type="MeshInstance3D" parent="." unique_id=902927844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 2.3899999, -0.120000005)
+visible = false
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_4bpay")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_035" type="MeshInstance3D" parent="." unique_id=552710508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 3.8400002, -0.120000005)
+visible = false
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_n6bgr")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_036" type="MeshInstance3D" parent="." unique_id=1295187060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 2.3, -6.48)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("BoxMesh_i3rmy")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_037" type="MeshInstance3D" parent="." unique_id=288601906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.29000002, -6.48)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_om70f")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_038" type="MeshInstance3D" parent="." unique_id=68337106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 2.3899999, -6.48)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_uojdr")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_039" type="MeshInstance3D" parent="." unique_id=227033914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 3.8400002, -6.48)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_lpw74")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_040" type="MeshInstance3D" parent="." unique_id=27290757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 2.3, -0.12)
+visible = false
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("BoxMesh_o881m")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_041" type="MeshInstance3D" parent="." unique_id=428469544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 0.29000002, -0.120000005)
+visible = false
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_bequb")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_042" type="MeshInstance3D" parent="." unique_id=814836764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 2.3899999, -0.120000005)
+visible = false
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_m0tb3")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_043" type="MeshInstance3D" parent="." unique_id=581745285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 3.8400002, -0.120000005)
+visible = false
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_acux1")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_044" type="MeshInstance3D" parent="." unique_id=138235653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 2.3, -6.48)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("BoxMesh_ewvb2")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_045" type="MeshInstance3D" parent="." unique_id=199025991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 0.29000002, -6.48)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_exe0s")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_046" type="MeshInstance3D" parent="." unique_id=1407503758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 2.3899999, -6.48)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_r6k2f")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_047" type="MeshInstance3D" parent="." unique_id=1335936045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 3.8400002, -6.48)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_ayjhx")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_048" type="MeshInstance3D" parent="." unique_id=553158435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.02, 2.3, -0.12)
+visible = false
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("BoxMesh_jhtbu")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_049" type="MeshInstance3D" parent="." unique_id=2006045319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0200005, 0.29000002, -0.120000005)
+visible = false
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_xbrkl")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_050" type="MeshInstance3D" parent="." unique_id=672157865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0200005, 2.3899999, -0.120000005)
+visible = false
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_6w6tu")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_051" type="MeshInstance3D" parent="." unique_id=709571142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0200005, 3.8400002, -0.120000005)
+visible = false
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_6pw0c")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_052" type="MeshInstance3D" parent="." unique_id=952449456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.02, 2.3, -6.48)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("BoxMesh_us3sm")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_053" type="MeshInstance3D" parent="." unique_id=297239070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0200005, 0.29000002, -6.48)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_xedsc")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_054" type="MeshInstance3D" parent="." unique_id=1718138136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0200005, 2.3899999, -6.48)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_fmeki")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_055" type="MeshInstance3D" parent="." unique_id=410528088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0200005, 3.8400002, -6.48)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_rgpwh")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_056" type="MeshInstance3D" parent="." unique_id=984858964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.24, 2.3, -0.12)
+visible = false
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("BoxMesh_x1e46")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_057" type="MeshInstance3D" parent="." unique_id=2008180518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.24, 0.29000002, -0.120000005)
+visible = false
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_lwa0o")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_058" type="MeshInstance3D" parent="." unique_id=1410530818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.24, 2.3899999, -0.120000005)
+visible = false
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_u8hrl")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_059" type="MeshInstance3D" parent="." unique_id=701571599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.24, 3.8400002, -0.120000005)
+visible = false
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_d4jl3")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_060" type="MeshInstance3D" parent="." unique_id=611516034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.24, 2.3, -6.48)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("BoxMesh_u5ru8")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_061" type="MeshInstance3D" parent="." unique_id=147851775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.24, 0.29000002, -6.48)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_3w2d7")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_062" type="MeshInstance3D" parent="." unique_id=700236470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.24, 2.3899999, -6.48)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_f3cne")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_063" type="MeshInstance3D" parent="." unique_id=84814599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.24, 3.8400002, -6.48)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_jxfky")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_Cone_008" type="MeshInstance3D" parent="." unique_id=655192963]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106857e-15, 4.7, 2.67, -0.11)
+visible = false
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("CylinderMesh_3tv1b")
+
+[node name="Tabua_caixa_064" type="MeshInstance3D" parent="." unique_id=1948986851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 4.2, -0.11)
+visible = false
+material_override = SubResource("StandardMaterial3D_364h4")
+mesh = SubResource("BoxMesh_f8jq6")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_Cone_009" type="MeshInstance3D" parent="." unique_id=1621754713]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106857e-15, 4.7, 2.67, -6.49)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("CylinderMesh_frsse")
+
+[node name="Tabua_caixa_065" type="MeshInstance3D" parent="." unique_id=428866643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 4.2, -6.49)
+material_override = SubResource("StandardMaterial3D_364h4")
+mesh = SubResource("BoxMesh_kialm")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_Torus_002" type="MeshInstance3D" parent="." unique_id=1801078181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0.018, -3.3)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("TorusMesh_hbu4k")
+
+[node name="Gasto_Torus_003" type="MeshInstance3D" parent="." unique_id=1385353222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0.018, -3.3)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("TorusMesh_kmyiv")
+
+[node name="Gasto_Torus_004" type="MeshInstance3D" parent="." unique_id=983754051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0.018, -3.3)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("TorusMesh_728la")
+
+[node name="Gasto_Cone_010" type="MeshInstance3D" parent="." unique_id=1348378482]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106857e-15, 5.5249996, 0.018, -3.3)
+material_override = SubResource("StandardMaterial3D_8yrjo")
+mesh = SubResource("CylinderMesh_hhrhh")
+
+[node name="Gasto_Cone_011" type="MeshInstance3D" parent="." unique_id=614378690]
+transform = Transform3D(-0.70710677, 0.70710677, -1.363196e-07, 1.4907363e-07, -4.371139e-08, -1, -0.70710677, -0.70710677, -7.450235e-08, 5.2833633, 0.018, -3.8833632)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("CylinderMesh_r0wcx")
+
+[node name="Gasto_Cone_012" type="MeshInstance3D" parent="." unique_id=2035653778]
+transform = Transform3D(-1, -1.1399866e-14, -1.509958e-07, 1.509958e-07, -7.54979e-08, -1, 0, -1, 7.54979e-08, 4.7, 0.018, -4.125)
+material_override = SubResource("StandardMaterial3D_8yrjo")
+mesh = SubResource("CylinderMesh_banev")
+
+[node name="Gasto_Cone_013" type="MeshInstance3D" parent="." unique_id=314078854]
+transform = Transform3D(-0.70710677, -0.70710677, -2.4158888e-08, 7.787722e-08, -4.371139e-08, -1, 0.70710677, -0.70710677, 8.5976126e-08, 4.1166368, 0.018, -3.8833632)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("CylinderMesh_4s2w4")
+
+[node name="Gasto_Cone_014" type="MeshInstance3D" parent="." unique_id=4276464]
+transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106857e-15, 3.875, 0.018, -3.3)
+material_override = SubResource("StandardMaterial3D_8yrjo")
+mesh = SubResource("CylinderMesh_cb7tk")
+
+[node name="Gasto_Cone_015" type="MeshInstance3D" parent="." unique_id=51773613]
+transform = Transform3D(0.7071068, -0.70710677, -7.450236e-08, -1.4907363e-07, -4.371139e-08, -1, 0.70710677, 0.7071068, -1.3631958e-07, 4.1166368, 0.018, -2.716637)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("CylinderMesh_xcbb4")
+
+[node name="Gasto_Cone_016" type="MeshInstance3D" parent="." unique_id=1398992811]
+transform = Transform3D(1, 0, 0, 0, -1.6292068e-07, -1, 0, 1, -1.6292068e-07, 4.7, 0.018, -2.475)
+material_override = SubResource("StandardMaterial3D_8yrjo")
+mesh = SubResource("CylinderMesh_entgj")
+
+[node name="Gasto_Cone_017" type="MeshInstance3D" parent="." unique_id=94677167]
+transform = Transform3D(0.70710653, 0.707107, -8.125209e-08, -7.1196425e-08, -4.371139e-08, -1, -0.707107, 0.70710653, 1.943488e-08, 5.2833633, 0.018, -2.716637)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("CylinderMesh_6lgv1")
+
+[node name="Tabua_caixa_066" type="MeshInstance3D" parent="." unique_id=1660619748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.41, -0.52)
+material_override = SubResource("StandardMaterial3D_364h4")
+mesh = SubResource("BoxMesh_yjimq")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_067" type="MeshInstance3D" parent="." unique_id=280420696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.855, -0.52000004)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("BoxMesh_c43pj")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_068" type="MeshInstance3D" parent="." unique_id=1447478373]
+transform = Transform3D(0.9945219, 0, -0.104528464, 0, 1, 0, 0.104528464, 0, 0.9945219, 2, 0.905, -0.52)
+material_override = SubResource("StandardMaterial3D_8yrjo")
+mesh = SubResource("BoxMesh_888wp")
+script = ExtResource("2_ih5km")
+chanfro = 0.00300001492723822
+
+[node name="Gasto_caixa_069" type="MeshInstance3D" parent="." unique_id=2103980537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8800001, 0.9175, -0.35000002)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("BoxMesh_yoloc")
+script = ExtResource("2_ih5km")
+chanfro = 0.00149999861605465
+
+[node name="Gasto_caixa_070" type="MeshInstance3D" parent="." unique_id=99955936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9000001, 0.9175, -0.42000002)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("BoxMesh_ho12s")
+script = ExtResource("2_ih5km")
+chanfro = 0.00149999861605465
+
+[node name="Gasto_caixa_071" type="MeshInstance3D" parent="." unique_id=484478715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9200001, 0.9175, -0.49)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("BoxMesh_1f1qa")
+script = ExtResource("2_ih5km")
+chanfro = 0.00149999861605465
+
+[node name="Gasto_caixa_072" type="MeshInstance3D" parent="." unique_id=622882986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.94, 0.9175, -0.56)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("BoxMesh_jb5xn")
+script = ExtResource("2_ih5km")
+chanfro = 0.00149999861605465
+
+[node name="Gasto_caixa_073" type="MeshInstance3D" parent="." unique_id=1393347951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.96, 0.9175, -0.63)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("BoxMesh_2gxl4")
+script = ExtResource("2_ih5km")
+chanfro = 0.00149999861605465
+
+[node name="Gasto_Cone_018" type="MeshInstance3D" parent="." unique_id=1782791817]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 1.25, 1.04, -0.52)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("CylinderMesh_ta3b6")
+
+[node name="Gasto_Cone_019" type="MeshInstance3D" parent="." unique_id=1977917488]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 2.7, 1.04, -0.52)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("CylinderMesh_dtqxg")
+
+[node name="Gasto_caixa_074" type="MeshInstance3D" parent="." unique_id=913590137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.41, -6.08)
+material_override = SubResource("StandardMaterial3D_fbj4m")
+mesh = SubResource("BoxMesh_6irnr")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_075" type="MeshInstance3D" parent="." unique_id=1484680933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.855, -6.08)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("BoxMesh_bw3hf")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_076" type="MeshInstance3D" parent="." unique_id=1280851330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1.265, -6.08)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("BoxMesh_sjbrn")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_caixa_077" type="MeshInstance3D" parent="." unique_id=1799329161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1.26, -5.76)
+material_override = SubResource("StandardMaterial3D_fbj4m")
+mesh = SubResource("BoxMesh_aypyg")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Gasto_Torus_005" type="MeshInstance3D" parent="." unique_id=295247138]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 7.5, 1.24, -5.67)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("TorusMesh_hoeih")
+
+[node name="Liso_Sphere_004" type="MeshInstance3D" parent="." unique_id=772469995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1.405, -5.68)
+material_override = SubResource("StandardMaterial3D_4h3ue")
+mesh = SubResource("SphereMesh_2u3uj")
+
+[node name="Liso_Sphere_005" type="MeshInstance3D" parent="." unique_id=959133961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5969844, 1.3734878, -5.68)
+material_override = SubResource("StandardMaterial3D_4h3ue")
+mesh = SubResource("SphereMesh_gf4yy")
+
+[node name="Liso_Sphere_006" type="MeshInstance3D" parent="." unique_id=1807851409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6569242, 1.2909878, -5.68)
+material_override = SubResource("StandardMaterial3D_4h3ue")
+mesh = SubResource("SphereMesh_tc7te")
+
+[node name="Liso_Sphere_007" type="MeshInstance3D" parent="." unique_id=1234971457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6569242, 1.1890122, -5.68)
+material_override = SubResource("StandardMaterial3D_4h3ue")
+mesh = SubResource("SphereMesh_uplsy")
+
+[node name="Liso_Sphere_008" type="MeshInstance3D" parent="." unique_id=16020186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5969844, 1.1065122, -5.68)
+material_override = SubResource("StandardMaterial3D_4h3ue")
+mesh = SubResource("SphereMesh_l8ye3")
+
+[node name="Liso_Sphere_009" type="MeshInstance3D" parent="." unique_id=630138737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1.075, -5.68)
+material_override = SubResource("StandardMaterial3D_4h3ue")
+mesh = SubResource("SphereMesh_saxli")
+
+[node name="Liso_Sphere_010" type="MeshInstance3D" parent="." unique_id=289294746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4030156, 1.1065122, -5.68)
+material_override = SubResource("StandardMaterial3D_4h3ue")
+mesh = SubResource("SphereMesh_i4urr")
+
+[node name="Liso_Sphere_011" type="MeshInstance3D" parent="." unique_id=1673966300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3430758, 1.1890122, -5.68)
+material_override = SubResource("StandardMaterial3D_4h3ue")
+mesh = SubResource("SphereMesh_r8rvq")
+
+[node name="Liso_Sphere_012" type="MeshInstance3D" parent="." unique_id=1692296072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3430758, 1.2909878, -5.68)
+material_override = SubResource("StandardMaterial3D_4h3ue")
+mesh = SubResource("SphereMesh_4sf0u")
+
+[node name="Liso_Sphere_013" type="MeshInstance3D" parent="." unique_id=212723743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4030156, 1.3734878, -5.68)
+material_override = SubResource("StandardMaterial3D_4h3ue")
+mesh = SubResource("SphereMesh_xskxr")
+
+[node name="Gasto_Cone_020" type="MeshInstance3D" parent="." unique_id=1016227334]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 1.3, 0.55, -5.9)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("CylinderMesh_q0fem")
+
+[node name="Liso_Sphere_014" type="MeshInstance3D" parent="." unique_id=764692665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.32, -5.9)
+material_override = SubResource("StandardMaterial3D_a1cvf")
+mesh = SubResource("SphereMesh_f0j65")
+
+[node name="Gasto_Torus_006" type="MeshInstance3D" parent="." unique_id=1025121712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.12, -5.9)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("TorusMesh_5nvg6")
+
+[node name="Gasto_Torus_007" type="MeshInstance3D" parent="." unique_id=163967971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.32, -5.9)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("TorusMesh_t3foi")
+
+[node name="Gasto_Torus_008" type="MeshInstance3D" parent="." unique_id=240593863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.52, -5.9)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("TorusMesh_gd3lp")
+
+[node name="Gasto_Cone_021" type="MeshInstance3D" parent="." unique_id=396953706]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 8.15, 0.55, -0.75)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("CylinderMesh_wsbeg")
+
+[node name="Liso_Sphere_015" type="MeshInstance3D" parent="." unique_id=364408458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.15, 1.32, -0.75)
+material_override = SubResource("StandardMaterial3D_a1cvf")
+mesh = SubResource("SphereMesh_qvuph")
+
+[node name="Gasto_Torus_009" type="MeshInstance3D" parent="." unique_id=1329914573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.15, 1.12, -0.75)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("TorusMesh_5cqu8")
+
+[node name="Gasto_Torus_010" type="MeshInstance3D" parent="." unique_id=1840633825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.15, 1.32, -0.75)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("TorusMesh_yk3uy")
+
+[node name="Gasto_Torus_011" type="MeshInstance3D" parent="." unique_id=183041345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.15, 1.52, -0.75)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("TorusMesh_hicf2")
+
+[node name="Gasto_Cone_022" type="MeshInstance3D" parent="." unique_id=1385190238]
+transform = Transform3D(1, 0, 0, 0, -1.6292068e-07, -1, 0, 1, -1.6292068e-07, 4.07, 3.15, -6.4700003)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("CylinderMesh_0w0bd")
+
+[node name="Gasto_Cone_023" type="MeshInstance3D" parent="." unique_id=1376690082]
+transform = Transform3D(1, 0, 0, 0, -1.6292068e-07, -1, 0, 1, -1.6292068e-07, 4.07, 3.15, -6.3900003)
+material_override = SubResource("StandardMaterial3D_8yrjo")
+mesh = SubResource("CylinderMesh_gk1x4")
+
+[node name="Gasto_Cone_024" type="MeshInstance3D" parent="." unique_id=821805795]
+transform = Transform3D(7.54979e-08, 0.67267215, 0.73994064, 3.9311296e-08, 0.73994064, -0.67267215, -1, 7.987336e-08, 2.9420352e-08, 4.1375, 3.22425, -6.36)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("CylinderMesh_dohqf")
+
+[node name="Gasto_Torus_012" type="MeshInstance3D" parent="." unique_id=1259487435]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 4.07, 3.15, -6.38)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("TorusMesh_kpyul")
+
+[node name="Gasto_Cone_025" type="MeshInstance3D" parent="." unique_id=2065378558]
+transform = Transform3D(1, 0, 0, 0, -1.6292068e-07, -1, 0, 1, -1.6292068e-07, 4.7, 3.15, -6.4700003)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("CylinderMesh_342xc")
+
+[node name="Gasto_Cone_026" type="MeshInstance3D" parent="." unique_id=1659975231]
+transform = Transform3D(1, 0, 0, 0, -1.6292068e-07, -1, 0, 1, -1.6292068e-07, 4.7, 3.15, -6.3900003)
+material_override = SubResource("StandardMaterial3D_8yrjo")
+mesh = SubResource("CylinderMesh_r2vl3")
+
+[node name="Gasto_Cone_027" type="MeshInstance3D" parent="." unique_id=910989589]
+transform = Transform3D(-1.6292068e-07, 0.6726736, 0.7399394, 0, 0.7399394, -0.6726736, -1, -1.09592435e-07, -1.2055142e-07, 4.7675, 3.22425, -6.36)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("CylinderMesh_4g7b3")
+
+[node name="Gasto_Torus_013" type="MeshInstance3D" parent="." unique_id=2022052651]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 4.7, 3.15, -6.38)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("TorusMesh_yn1b2")
+
+[node name="Gasto_Cone_028" type="MeshInstance3D" parent="." unique_id=1354335507]
+transform = Transform3D(1, 0, 0, 0, -1.6292068e-07, -1, 0, 1, -1.6292068e-07, 5.33, 3.15, -6.4700003)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("CylinderMesh_upass")
+
+[node name="Gasto_Cone_029" type="MeshInstance3D" parent="." unique_id=1909586134]
+transform = Transform3D(1, 0, 0, 0, -1.6292068e-07, -1, 0, 1, -1.6292068e-07, 5.33, 3.15, -6.3900003)
+material_override = SubResource("StandardMaterial3D_8yrjo")
+mesh = SubResource("CylinderMesh_pofoq")
+
+[node name="Gasto_Cone_030" type="MeshInstance3D" parent="." unique_id=543978809]
+transform = Transform3D(-1.6292068e-07, 0.6726736, 0.7399394, 0, 0.7399394, -0.6726736, -1, -1.09592435e-07, -1.2055142e-07, 5.3975, 3.22425, -6.36)
+material_override = SubResource("StandardMaterial3D_thcqt")
+mesh = SubResource("CylinderMesh_7pved")
+
+[node name="Gasto_Torus_014" type="MeshInstance3D" parent="." unique_id=1810562834]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 5.33, 3.15, -6.38)
+material_override = SubResource("StandardMaterial3D_hd3j4")
+mesh = SubResource("TorusMesh_wee32")
+
+[node name="Tabua_caixa_078" type="MeshInstance3D" parent="." unique_id=1468447829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0.39, -0.72)
+material_override = SubResource("StandardMaterial3D_265sr")
+mesh = SubResource("BoxMesh_2s4xo")
+script = ExtResource("2_ih5km")
+chanfro = 0.01200000010430812
+
+[node name="Tabua_caixa_079" type="MeshInstance3D" parent="." unique_id=1728642646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8999996, 0.035, -0.32999998)
+material_override = SubResource("StandardMaterial3D_6bs68")
+mesh = SubResource("BoxMesh_yhgur")
+script = ExtResource("2_ih5km")
+chanfro = 0.00900000054389238
+
+[node name="Tabua_caixa_080" type="MeshInstance3D" parent="." unique_id=1476256514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8999996, 0.035, -1.11)
+material_override = SubResource("StandardMaterial3D_6bs68")
+mesh = SubResource("BoxMesh_s8r7j")
+script = ExtResource("2_ih5km")
+chanfro = 0.00899999123066663
+
+[node name="Tabua_caixa_081" type="MeshInstance3D" parent="." unique_id=1405045838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.51, 0.035, -0.72)
+material_override = SubResource("StandardMaterial3D_6bs68")
+mesh = SubResource("BoxMesh_sdhy0")
+script = ExtResource("2_ih5km")
+chanfro = 0.00900006294250488
+
+[node name="Tabua_caixa_082" type="MeshInstance3D" parent="." unique_id=261166651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.29, 0.035, -0.72)
+material_override = SubResource("StandardMaterial3D_6bs68")
+mesh = SubResource("BoxMesh_hj3rp")
+script = ExtResource("2_ih5km")
+chanfro = 0.00899991951882839
+
+[node name="Tabua_caixa_083" type="MeshInstance3D" parent="." unique_id=1905534287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8999996, 0.745, -0.32999998)
+material_override = SubResource("StandardMaterial3D_6bs68")
+mesh = SubResource("BoxMesh_b7ujm")
+script = ExtResource("2_ih5km")
+chanfro = 0.00900000054389238
+
+[node name="Tabua_caixa_084" type="MeshInstance3D" parent="." unique_id=1144372470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8999996, 0.745, -1.11)
+material_override = SubResource("StandardMaterial3D_6bs68")
+mesh = SubResource("BoxMesh_i3bq3")
+script = ExtResource("2_ih5km")
+chanfro = 0.00899999123066663
+
+[node name="Tabua_caixa_085" type="MeshInstance3D" parent="." unique_id=2030103749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.51, 0.745, -0.72)
+material_override = SubResource("StandardMaterial3D_6bs68")
+mesh = SubResource("BoxMesh_826bp")
+script = ExtResource("2_ih5km")
+chanfro = 0.00900006294250488
+
+[node name="Tabua_caixa_086" type="MeshInstance3D" parent="." unique_id=597317846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.29, 0.745, -0.72)
+material_override = SubResource("StandardMaterial3D_6bs68")
+mesh = SubResource("BoxMesh_fj5w0")
+script = ExtResource("2_ih5km")
+chanfro = 0.00899991951882839
+
+[node name="Gasto_Cone_031" type="MeshInstance3D" parent="." unique_id=174824313]
+transform = Transform3D(-0.13355231, -0.051447645, -0.98970544, 4.7543352e-08, 0.9986516, -0.051912695, 0.9910418, -0.0069331075, -0.13337223, 8.9904785, 0.09487494, -5.223813)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_osp7h")
+
+[node name="Gasto_Cone_032" type="MeshInstance3D" parent="." unique_id=212146515]
+transform = Transform3D(-0.9127182, -0.121814966, -0.39000854, -1.4985732e-08, 0.9545237, -0.29813516, 0.4085897, -0.27211338, -0.8712111, 8.981272, 0.1106964, -5.2219787)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_2baa7")
+
+[node name="Gasto_Cone_033" type="MeshInstance3D" parent="." unique_id=435270421]
+transform = Transform3D(1, -7.424344e-05, -0.00019512828, -3.8092713e-11, 0.93463284, -0.35561424, 0.00020877532, 0.35561424, 0.9346328, 8.917481, 0.1840946, -5.147891)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_wkd11")
+
+[node name="Gasto_Cone_034" type="MeshInstance3D" parent="." unique_id=541055810]
+transform = Transform3D(-0.91720176, 0.1446449, 0.37123948, -1.5748256e-08, 0.9317722, -0.36304355, -0.39842302, -0.33298418, -0.8546231, 9.03166, 0.23035756, -5.2494206)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_c12xj")
+
+[node name="Gasto_Cone_035" type="MeshInstance3D" parent="." unique_id=1371627061]
+transform = Transform3D(-0.11190486, 0.367589, 0.92323107, 1.08599565e-07, 0.9290666, -0.36991245, -0.9937189, -0.0413949, -0.10396711, 9.132057, 0.21819678, -5.1681)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_g3vv2")
+
+[node name="Gasto_Cone_036" type="MeshInstance3D" parent="." unique_id=825019286]
+transform = Transform3D(0.9980809, -0.009160122, -0.0612421, 1.4765466e-08, 0.98899835, -0.14792652, 0.061923362, 0.14764264, 0.98710036, 9.011874, 0.13815644, -5.0906954)
+material_override = SubResource("StandardMaterial3D_nfsv4")
+mesh = SubResource("CylinderMesh_ws03w")
+
+[node name="Gasto_Cone_037" type="MeshInstance3D" parent="." unique_id=1600067366]
+transform = Transform3D(0.48493156, 0.10960168, 0.8676571, 2.0382844e-07, 0.992116, -0.12532333, -0.87455213, 0.06077341, 0.4811083, 9.02981, 0.084321365, -5.7134476)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_ex67j")
+
+[node name="Gasto_Cone_038" type="MeshInstance3D" parent="." unique_id=955518389]
+transform = Transform3D(-0.6772572, -0.26759437, -0.6853583, -1.14812856e-07, 0.9315144, -0.36370456, 0.7357464, -0.24632144, -0.6308748, 9.048845, 0.06655901, -5.734535)
+material_override = SubResource("StandardMaterial3D_nfsv4")
+mesh = SubResource("CylinderMesh_jtkwd")
+
+[node name="Gasto_Cone_039" type="MeshInstance3D" parent="." unique_id=617809971]
+transform = Transform3D(-0.6796816, -0.10118115, -0.7264952, -2.8511727e-07, 0.9904404, -0.13794132, 0.7335073, -0.09375596, -0.67318416, 9.106312, 0.18930309, -5.7126265)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_hled7")
+
+[node name="Gasto_Cone_040" type="MeshInstance3D" parent="." unique_id=1270086786]
+transform = Transform3D(0.5753014, 0.1580902, 0.8025184, -2.6421981e-08, 0.981144, -0.1932781, -0.8179415, 0.11119314, 0.56445354, 9.153731, 0.08344155, -5.8301535)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_bkebj")
+
+[node name="Gasto_Cone_041" type="MeshInstance3D" parent="." unique_id=1547141341]
+transform = Transform3D(0.93184537, -0.06364014, -0.35723117, -4.8533324e-09, 0.9844996, -0.17538698, 0.3628556, 0.16343355, 0.9174014, 8.776022, 0.12500864, -4.581031)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_ap1pl")
+
+[node name="Gasto_Cone_042" type="MeshInstance3D" parent="." unique_id=1326402790]
+transform = Transform3D(0.09374063, -0.19303149, -0.9767044, 1.6128998e-07, 0.9810242, -0.19388522, 0.99559665, 0.018174766, 0.09196186, 8.795023, 0.24137144, -4.5171876)
+material_override = SubResource("StandardMaterial3D_nfsv4")
+mesh = SubResource("CylinderMesh_txhfa")
+
+[node name="Gasto_Cone_043" type="MeshInstance3D" parent="." unique_id=1563327425]
+transform = Transform3D(0.92393076, 0.07369017, 0.3753954, 2.6993288e-08, 0.98127264, -0.19262403, -0.38255972, 0.17797127, 0.90662795, 8.813297, 0.11758428, -4.5400066)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_pxiqu")
+
+[node name="Gasto_Cone_044" type="MeshInstance3D" parent="." unique_id=850656714]
+transform = Transform3D(0.042125467, 0.38970333, 0.9199765, 1.3378305e-07, 0.92079383, -0.39004958, -0.9991123, 0.016431144, 0.03878882, 8.876028, 0.21548729, -4.500594)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_0sb6b")
+
+[node name="Gasto_Cone_045" type="MeshInstance3D" parent="." unique_id=11708639]
+transform = Transform3D(0.90484154, 0.061352767, 0.42130467, -8.9637616e-08, 0.98956233, -0.14410546, -0.4257485, 0.13039258, 0.8953971, 8.756376, 0.2107363, -4.482065)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_77h8t")
+
+[node name="Gasto_Cone_046" type="MeshInstance3D" parent="." unique_id=1617185791]
+transform = Transform3D(-0.8807624, 0.03567716, 0.47221258, 7.5751046e-08, 0.99715805, -0.07533832, -0.47355843, -0.066355124, -0.8782593, 8.767957, 0.27904007, -4.5557337)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_nkgdw")
+
+[node name="Gasto_Cone_047" type="MeshInstance3D" parent="." unique_id=963621186]
+transform = Transform3D(-0.8682279, -0.0871399, -0.48845366, 7.629922e-08, 0.98445684, -0.17562675, 0.49616563, -0.15248409, -0.8547329, 8.735116, 0.17382522, -5.7258883)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_ny0eo")
+
+[node name="Gasto_Cone_048" type="MeshInstance3D" parent="." unique_id=641286554]
+transform = Transform3D(-0.52163607, 0.079919435, 0.8494167, -1.9995882e-07, 0.99560297, -0.09367385, -0.8531681, -0.04886383, -0.5193424, 8.780287, 0.20353654, -5.6201715)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_35hdf")
+
+[node name="Gasto_Cone_049" type="MeshInstance3D" parent="." unique_id=717407031]
+transform = Transform3D(0.42534715, -0.19583742, -0.88358784, -5.7744955e-08, 0.9763075, -0.21638773, 0.90503025, 0.09203996, 0.4152696, 8.691289, 0.19456367, -5.560543)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_bo0kn")
+
+[node name="Gasto_Cone_050" type="MeshInstance3D" parent="." unique_id=1076300494]
+transform = Transform3D(-0.48982242, -0.18539709, -0.8518814, -1.2158961e-07, 0.97712743, -0.21265462, 0.87182224, -0.104162894, -0.47861895, 8.665312, 0.26763785, -5.7145452)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_xepfx")
+
+[node name="Gasto_Cone_051" type="MeshInstance3D" parent="." unique_id=2127762008]
+transform = Transform3D(-0.37373284, -0.33927378, -0.86325955, 5.624176e-08, 0.93070155, -0.3657795, 0.9275364, -0.13670385, -0.3478337, 8.528391, 0.2350993, -4.956485)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_gyyju")
+
+[node name="Gasto_Cone_052" type="MeshInstance3D" parent="." unique_id=300834343]
+transform = Transform3D(-0.2739044, -0.29805008, -0.91440827, 9.4848346e-08, 0.9507686, -0.3099017, 0.96175694, -0.08488353, -0.2604197, 8.603735, 0.11780035, -4.877537)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_4keac")
+
+[node name="Gasto_Cone_053" type="MeshInstance3D" parent="." unique_id=2062170875]
+transform = Transform3D(-0.772357, -0.17966636, -0.6092493, -4.987639e-08, 0.95916265, -0.28285503, 0.6351887, -0.21846502, -0.740816, 8.606482, 0.12004291, -4.8195877)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_bbyd3")
+
+[node name="Gasto_Cone_054" type="MeshInstance3D" parent="." unique_id=988968785]
+transform = Transform3D(-0.90246207, -0.15105535, -0.40341604, -2.5062858e-08, 0.9365013, -0.35066408, 0.43076932, -0.31646103, -0.8451569, 8.671865, 0.11312341, -4.8595734)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_4a8cf")
+
+[node name="Gasto_Cone_055" type="MeshInstance3D" parent="." unique_id=473765027]
+transform = Transform3D(0.21812315, 0.26433894, 0.93943983, -1.2973253e-07, 0.96261847, -0.2708609, -0.9759213, 0.059080914, 0.20996942, 8.771173, 0.122840695, -4.769163)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_2s00c")
+
+[node name="Gasto_Cone_056" type="MeshInstance3D" parent="." unique_id=773969980]
+transform = Transform3D(-0.9955274, -0.022954712, -0.091642424, 1.6769286e-08, 0.9700325, -0.24297516, 0.094473556, -0.24188842, -0.9656939, 8.67326, 0.13340516, -4.9584217)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_hj6mw")
+
+[node name="Gasto_Cone_057" type="MeshInstance3D" parent="." unique_id=1340190076]
+transform = Transform3D(-0.44116056, 0.07159836, 0.8945675, 2.5667364e-07, 0.99681234, -0.07978159, -0.8974282, -0.03519626, -0.4397543, 8.680164, 0.17560877, -5.5340176)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_6j5rl")
+
+[node name="Gasto_Cone_058" type="MeshInstance3D" parent="." unique_id=249914663]
+transform = Transform3D(0.006330881, -0.28102246, -0.9596803, -1.0679777e-07, 0.9596996, -0.2810281, 0.99998, 0.0017792579, 0.0060757133, 8.627205, 0.20390178, -5.5756493)
+material_override = SubResource("StandardMaterial3D_nfsv4")
+mesh = SubResource("CylinderMesh_ikpfp")
+
+[node name="Gasto_Cone_059" type="MeshInstance3D" parent="." unique_id=1901114964]
+transform = Transform3D(-0.674988, -0.05018564, -0.73612, -1.3125354e-07, 0.9976841, -0.068017885, 0.73782873, -0.045911156, -0.6734247, 8.756487, 0.24968214, -5.5327077)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_2ire0")
+
+[node name="Gasto_Cone_060" type="MeshInstance3D" parent="." unique_id=1942617980]
+transform = Transform3D(-0.3810108, -0.24231645, -0.8922519, -1.1336215e-07, 0.9650447, -0.26208535, 0.92457056, -0.099857256, -0.3676925, 8.652865, 0.27152592, -5.5449543)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_fmem5")
+
+[node name="Gasto_Cone_061" type="MeshInstance3D" parent="." unique_id=1908067333]
+transform = Transform3D(0.47181776, -0.16870973, -0.86540455, -1.2865208e-07, 0.9815225, -0.19134687, 0.8816961, 0.090280965, 0.46309972, 8.680561, 0.13930002, -5.5666103)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_sqtif")
+
+[node name="Gasto_Cone_062" type="MeshInstance3D" parent="." unique_id=1500765532]
+transform = Transform3D(-0.91940635, -0.12581587, -0.37264237, 1.7412322e-08, 0.94745445, -0.3198907, 0.393309, -0.29410955, -0.87109566, 8.788832, 0.24078278, -5.8308487)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_lnqwx")
+
+[node name="Gasto_Cone_063" type="MeshInstance3D" parent="." unique_id=259401987]
+transform = Transform3D(0.6066254, -0.29152173, -0.7396085, 2.4262409e-08, 0.9303394, -0.36669958, 0.7949878, 0.22244926, 0.56436753, 8.802246, 0.1155734, -5.702655)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_akq8u")
+
+[node name="Gasto_Cone_064" type="MeshInstance3D" parent="." unique_id=563474896]
+transform = Transform3D(-0.94238794, 0.056985963, 0.3296325, 9.7811835e-08, 0.98538357, -0.17035013, -0.334522, -0.16053589, -0.9286136, 8.749397, 0.12830904, -5.655407)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_ig8kg")
+
+[node name="Gasto_Cone_065" type="MeshInstance3D" parent="." unique_id=1906141777]
+transform = Transform3D(-0.9732172, 0.08916189, 0.2118925, 9.347311e-09, 0.92172253, -0.38785, -0.22988753, -0.37746227, -0.8970362, 8.846322, 0.2310823, -5.5932364)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_rifw0")
+
+[node name="Gasto_Cone_066" type="MeshInstance3D" parent="." unique_id=1744029189]
+transform = Transform3D(-0.4584788, -0.3185357, -0.82965785, 5.112106e-08, 0.93355787, -0.3584267, 0.8887053, -0.1643311, -0.42801648, 8.728225, 0.18032946, -5.4318085)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_qtmsr")
+
+[node name="Gasto_Cone_067" type="MeshInstance3D" parent="." unique_id=1532953529]
+transform = Transform3D(-0.44486988, -0.18658882, -0.8759426, 2.2381792e-07, 0.9780563, -0.20834069, 0.8955952, -0.09268469, -0.43510777, 8.755157, 0.120295234, -5.533407)
+material_override = SubResource("StandardMaterial3D_nfsv4")
+mesh = SubResource("CylinderMesh_tr2fe")
+
+[node name="Gasto_Cone_068" type="MeshInstance3D" parent="." unique_id=534173508]
+transform = Transform3D(-0.5349149, -0.06771558, -0.842188, 1.211747e-07, 0.99678314, -0.080145776, 0.8449059, -0.04287127, -0.5331942, 8.784021, 0.18123055, -5.4538736)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_kngnm")
+
+[node name="Gasto_Cone_069" type="MeshInstance3D" parent="." unique_id=1909560464]
+transform = Transform3D(-0.86824316, -0.067414895, -0.49153745, -1.7836983e-07, 0.99072546, -0.13587876, 0.49613893, -0.117975704, -0.86019063, 8.761994, 0.062956065, -5.4071894)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_efjc6")
+
+[node name="Gasto_Cone_070" type="MeshInstance3D" parent="." unique_id=1450380604]
+transform = Transform3D(0.42871332, 0.30371362, 0.8508601, -6.047413e-08, 0.94179976, -0.3361744, -0.9034406, 0.14412239, 0.40376213, 8.85508, 0.22871885, -5.4854164)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_e57w7")
+
+[node name="Gasto_Cone_071" type="MeshInstance3D" parent="." unique_id=1866623856]
+transform = Transform3D(-0.9910103, -0.0137337465, -0.13307872, -4.1678913e-08, 0.99471706, -0.10265466, 0.1337855, -0.101731814, -0.9857749, 9.096703, 0.1040911, -4.5083313)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_om405")
+
+[node name="Gasto_Cone_072" type="MeshInstance3D" parent="." unique_id=2012889560]
+transform = Transform3D(-0.9973194, 0.0037553355, 0.0730745, 1.2334329e-08, 0.99868214, -0.051322613, -0.07317093, -0.051185038, -0.99600506, 8.976137, 0.17072113, -4.489896)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_0fciw")
+
+[node name="Gasto_Cone_073" type="MeshInstance3D" parent="." unique_id=1746610925]
+transform = Transform3D(-0.8972917, 0.14136823, 0.41818962, 7.4646906e-08, 0.9473349, -0.3202446, -0.44143802, -0.28735283, -0.8500358, 9.0213585, 0.10592994, -4.5397134)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_x6l1m")
+
+[node name="Gasto_Cone_074" type="MeshInstance3D" parent="." unique_id=699703265]
+transform = Transform3D(0.8757818, -0.17467204, -0.44999555, 7.7182385e-09, 0.9322328, -0.36185914, 0.48270726, 0.3169096, 0.8164325, 9.003574, 0.18647051, -4.4506474)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_a0kyq")
+
+[node name="Gasto_Cone_075" type="MeshInstance3D" parent="." unique_id=294248222]
+transform = Transform3D(-0.2740092, -0.31798002, -0.9076385, 2.5355869e-08, 0.9437589, -0.33063436, 0.9617271, -0.090596884, -0.25859863, 8.9128, 0.07836937, -4.6422186)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_fk82u")
+
+[node name="Gasto_Cone_076" type="MeshInstance3D" parent="." unique_id=1940062567]
+transform = Transform3D(-0.590975, -0.18278028, -0.78570986, 1.0918345e-07, 0.9739924, -0.22658068, 0.80668986, -0.1339036, -0.5756051, 8.911083, 0.25095412, -4.6610756)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_bhrx4")
+
+[node name="Gasto_Cone_077" type="MeshInstance3D" parent="." unique_id=707003552]
+transform = Transform3D(0.9503246, 0.115026504, 0.28922674, -9.44617e-09, 0.9292107, -0.36955035, -0.31126067, 0.35119277, 0.88305175, 0.8758725, 0.091851816, -0.24669003)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_foypd")
+
+[node name="Gasto_Cone_078" type="MeshInstance3D" parent="." unique_id=390940923]
+transform = Transform3D(0.8513046, 0.19666047, 0.4864207, 8.754898e-08, 0.92709523, -0.37482587, -0.52467173, 0.31909105, 0.7892404, 0.8551621, 0.08172395, -0.17265281)
+material_override = SubResource("StandardMaterial3D_nfsv4")
+mesh = SubResource("CylinderMesh_g1n2y")
+
+[node name="Gasto_Cone_079" type="MeshInstance3D" parent="." unique_id=157998691]
+transform = Transform3D(0.77636355, -0.15473625, -0.6109962, 3.1324465e-08, 0.9693961, -0.24550186, 0.6302854, 0.19059868, 0.7526038, 0.8159763, 0.04045108, -0.28278488)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_3b1rg")
+
+[node name="Gasto_Cone_080" type="MeshInstance3D" parent="." unique_id=72857864]
+transform = Transform3D(-0.52867895, -0.25805545, -0.80864453, -4.5054144e-08, 0.95266694, -0.304016, 0.8488219, -0.16072682, -0.50365496, 0.8134519, 0.10273433, -0.32624054)
+material_override = SubResource("StandardMaterial3D_nfsv4")
+mesh = SubResource("CylinderMesh_6u1qi")
+
+[node name="Gasto_Cone_081" type="MeshInstance3D" parent="." unique_id=25200616]
+transform = Transform3D(0.96759224, 0.01705285, 0.2519413, 6.35406e-08, 0.99771714, -0.06753153, -0.25251776, 0.06534301, 0.9653834, 0.73961794, 0.06043949, -0.33776516)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_t6ykr")
+
+[node name="Gasto_Cone_082" type="MeshInstance3D" parent="." unique_id=1184930379]
+transform = Transform3D(0.7172441, 0.06798096, 0.6934981, 1.1112044e-07, 0.9952298, -0.097558685, -0.69682205, 0.06997346, 0.71382266, 0.4512996, 0.10300347, -0.19297463)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_sui35")
+
+[node name="Gasto_Cone_083" type="MeshInstance3D" parent="." unique_id=1952245182]
+transform = Transform3D(0.8532985, -0.14656767, -0.50039953, -8.1894854e-08, 0.95968086, -0.28109193, 0.5214228, 0.23985535, 0.81889415, 0.505442, 0.033781976, -0.15371276)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_ds88s")
+
+[node name="Gasto_Cone_084" type="MeshInstance3D" parent="." unique_id=9471036]
+transform = Transform3D(-0.8301032, -0.05302155, -0.55508316, 7.629747e-08, 0.9954689, -0.09508731, 0.55760974, -0.07893233, -0.826342, 0.42562738, 0.08466539, -0.18409103)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_nx1no")
+
+[node name="Gasto_Cone_085" type="MeshInstance3D" parent="." unique_id=1995011071]
+transform = Transform3D(0.9508321, 0.10738452, 0.29049402, -2.0636461e-08, 0.9379651, -0.3467297, -0.30970666, 0.32968175, 0.8918474, 0.41732463, 0.073886685, -0.1861189)
+material_override = SubResource("StandardMaterial3D_nfsv4")
+mesh = SubResource("CylinderMesh_b4o06")
+
+[node name="Gasto_Cone_086" type="MeshInstance3D" parent="." unique_id=51694611]
+transform = Transform3D(0.88466275, 0.049884006, 0.4635552, 1.9428441e-08, 0.99425966, -0.10699411, -0.46623152, 0.09465371, 0.8795845, 1.3177872, 0.055892147, -0.091641694)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_jfcr6")
+
+[node name="Gasto_Cone_087" type="MeshInstance3D" parent="." unique_id=99825481]
+transform = Transform3D(-0.7932106, -0.11881783, -0.597243, 9.6088016e-08, 0.98077935, -0.19512016, 0.60894734, -0.15477145, -0.7779646, 1.3146417, 0.03362605, -0.114530504)
+material_override = SubResource("StandardMaterial3D_nfsv4")
+mesh = SubResource("CylinderMesh_ym1em")
+
+[node name="Gasto_Cone_088" type="MeshInstance3D" parent="." unique_id=341947889]
+transform = Transform3D(0.82918376, 0.091289066, 0.55147135, 1.1265989e-07, 0.986574, -0.16331495, -0.5589761, 0.13541816, 0.8180511, 1.3324852, 0.078390144, -0.17346865)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_4ho50")
+
+[node name="Gasto_Cone_089" type="MeshInstance3D" parent="." unique_id=392226932]
+transform = Transform3D(-0.56035906, -0.19725469, -0.804418, -1.2205793e-07, 0.97122633, -0.23815838, 0.8282498, -0.1334541, -0.54423547, 1.3852773, 0.09101077, -0.15013391)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_lic4g")
+
+[node name="Gasto_Cone_090" type="MeshInstance3D" parent="." unique_id=637466227]
+transform = Transform3D(0.21740505, 0.09733725, 0.97121596, 5.2017685e-07, 0.99501526, -0.09972258, -0.9760815, 0.021680698, 0.2163213, 1.4156516, 0.044516757, -0.22549208)
+material_override = SubResource("StandardMaterial3D_nfsv4")
+mesh = SubResource("CylinderMesh_ot8eq")
+
+[node name="Gasto_Cone_091" type="MeshInstance3D" parent="." unique_id=937240602]
+transform = Transform3D(0.942155, -0.06117165, -0.32954812, 3.9470628e-08, 0.9832049, -0.18250515, 0.33517748, 0.17194812, 0.9263314, 1.3940275, 0.07847393, -0.07023356)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_k8iyl")
+
+[node name="Gasto_Cone_092" type="MeshInstance3D" parent="." unique_id=1302475390]
+transform = Transform3D(0.9935135, 0.033440575, 0.10868563, -4.8230475e-10, 0.9557819, -0.29407656, -0.11371384, 0.29216903, 0.9495822, 0.60542166, 0.027597466, -0.14926088)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_8gfwm")
+
+[node name="Gasto_Cone_093" type="MeshInstance3D" parent="." unique_id=689783018]
+transform = Transform3D(0.7356928, 0.22031586, 0.6404819, 4.135681e-08, 0.9456184, -0.32527816, -0.67731535, 0.23930481, 0.6956846, 0.70768875, 0.103262894, -0.13435565)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_wx0kw")
+
+[node name="Gasto_Cone_094" type="MeshInstance3D" parent="." unique_id=866634541]
+transform = Transform3D(-0.4194846, 0.27605808, 0.86476856, 1.2025018e-07, 0.9526375, -0.3041082, -0.90776247, -0.1275686, -0.39961678, 0.7276368, 0.044426918, -0.17724986)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_5s3qa")
+
+[node name="Gasto_Cone_095" type="MeshInstance3D" parent="." unique_id=1131111231]
+transform = Transform3D(-0.6722989, -0.118583344, -0.73072034, -1.1007679e-07, 0.98708665, -0.1601871, 0.7402798, -0.10769352, -0.6636173, 0.5784435, 0.11900932, -0.18641183)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_vtu32")
+
+[node name="Gasto_Cone_096" type="MeshInstance3D" parent="." unique_id=632938762]
+transform = Transform3D(0.24320872, -0.32033163, -0.9155529, -3.49155e-08, 0.9438943, -0.33024767, 0.969974, 0.080319144, 0.22956333, 0.9724938, 0.05548384, -0.12600562)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_0vppi")
+
+[node name="Gasto_Cone_097" type="MeshInstance3D" parent="." unique_id=732871936]
+transform = Transform3D(0.9642266, -0.041803725, -0.26176238, 3.0549245e-08, 0.98748666, -0.15770254, 0.2650794, 0.15206097, 0.9521609, 0.9061654, 0.05823168, -0.090718985)
+material_override = SubResource("StandardMaterial3D_nfsv4")
+mesh = SubResource("CylinderMesh_ywtqt")
+
+[node name="Gasto_Cone_098" type="MeshInstance3D" parent="." unique_id=614118021]
+transform = Transform3D(-0.4662025, -0.1343531, -0.87441665, -2.108824e-08, 0.988401, -0.15186664, 0.884678, -0.070800595, -0.46079502, 0.9093203, 0.07065818, -0.13900742)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_0pdua")
+
+[node name="Gasto_Cone_099" type="MeshInstance3D" parent="." unique_id=1947795178]
+transform = Transform3D(-0.9996805, -0.001427809, -0.025235668, -1.9255149e-08, 0.9984033, -0.056487903, 0.025276028, -0.056469858, -0.9980843, 0.900406, 0.122462235, -0.029980034)
+material_override = SubResource("StandardMaterial3D_nfsv4")
+mesh = SubResource("CylinderMesh_ejn45")
+
+[node name="Gasto_Cone_100" type="MeshInstance3D" parent="." unique_id=171315925]
+transform = Transform3D(-0.1737954, -0.15590437, -0.9723626, 1.3988866e-07, 0.98738885, -0.15831365, 0.9847818, -0.02751432, -0.17160362, 0.9137697, 0.07052777, -0.114066206)
+material_override = SubResource("StandardMaterial3D_nfsv4")
+mesh = SubResource("CylinderMesh_43gon")
+
+[node name="Gasto_Cone_101" type="MeshInstance3D" parent="." unique_id=1447227444]
+transform = Transform3D(0.40298802, -0.064130574, -0.9129556, 5.734341e-07, 0.9975419, -0.070072085, 0.91520524, 0.02823769, 0.4019975, 0.65309274, 0.049433686, -0.08795567)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_ofavw")
+
+[node name="Gasto_Cone_102" type="MeshInstance3D" parent="." unique_id=882278750]
+transform = Transform3D(-0.10765242, 0.1269757, 0.98604673, 5.3909986e-07, 0.99181056, -0.12771787, -0.9941886, -0.013748606, -0.10677087, 0.743143, 0.10969958, -0.038316645)
+material_override = SubResource("StandardMaterial3D_s66qg")
+mesh = SubResource("CylinderMesh_n3mqi")
+
+[node name="Gasto_Cone_103" type="MeshInstance3D" parent="." unique_id=793760790]
+transform = Transform3D(0.91170317, 0.04756995, 0.40808633, -7.748181e-08, 0.9932744, -0.11578418, -0.41084954, 0.10556077, 0.9055714, 0.749699, 0.069919914, -0.01591663)
+material_override = SubResource("StandardMaterial3D_dxrbh")
+mesh = SubResource("CylinderMesh_snoe5")
+
+[node name="Liso_Cone_104" type="MeshInstance3D" parent="." unique_id=826657110]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 2.6, 3.9299998, -4.55)
+material_override = SubResource("StandardMaterial3D_pdmjt")
+mesh = SubResource("CylinderMesh_7kbxd")
+
+[node name="Gasto_Cone_105" type="MeshInstance3D" parent="." unique_id=1459639952]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 2.6, 3.335, -4.55)
+material_override = SubResource("StandardMaterial3D_2i1ym")
+mesh = SubResource("CylinderMesh_dsiy4")
+
+[node name="Liso_Sphere_016" type="MeshInstance3D" parent="." unique_id=1298390541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 3.26, -4.55)
+material_override = SubResource("StandardMaterial3D_hn7aw")
+mesh = SubResource("SphereMesh_0y5bv")
+
+[node name="Liso_Cone_106" type="MeshInstance3D" parent="." unique_id=91167041]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 6.9, 3.92, -2.03)
+material_override = SubResource("StandardMaterial3D_pdmjt")
+mesh = SubResource("CylinderMesh_gj5cm")
+
+[node name="Gasto_Cone_107" type="MeshInstance3D" parent="." unique_id=328312681]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 6.9, 3.315, -2.03)
+material_override = SubResource("StandardMaterial3D_2i1ym")
+mesh = SubResource("CylinderMesh_7x5m5")
+
+[node name="Liso_Sphere_017" type="MeshInstance3D" parent="." unique_id=860331895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 3.24, -2.03)
+material_override = SubResource("StandardMaterial3D_mj0a2")
+mesh = SubResource("SphereMesh_r78ew")
+
+[node name="Oeste" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0.039968, -0.999201, 0.0, 0.999201, 0.039968, 1.0, -0.0, 0.0, 0.18, 2.35, -3.3)
+script = ExtResource("area")
+tamanho = Vector2(1.2, 0.25)
+potencia = 155.0
+cor = Color(0.23, 0.83, 1, 1)
+
+[node name="Leste" type="Node3D" parent="."]
+transform = Transform3D(0.0, -0.0299865, 0.9995503, 0.0, 0.9995503, 0.0299865, -1.0, -0.0, 0.0, 9.2, 1.65, -1.55)
+script = ExtResource("area")
+tamanho = Vector2(1.15, 0.32)
+potencia = 154.0
+cor = Color(0.23, 0.83, 1, 1)
+
+[node name="Claraboia" type="Node3D" parent="."]
+transform = Transform3D(-0.8192319, -0.363417, 0.443607, 0.0, 0.773559, 0.6337243, -0.5734623, 0.5191671, -0.6337243, 4.6, 3.62, -5.65)
+script = ExtResource("area")
+tamanho = Vector2(2.6, 0.36)
+potencia = 128.0
+cor = Color(0.31, 0.61, 1, 1)

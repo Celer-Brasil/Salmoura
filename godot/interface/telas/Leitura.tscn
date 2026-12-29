@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interface/pagina.gd" id="1"]
+
+[node name="Leitura" type="Control"]
+offset_right = 1024.0
+offset_bottom = 600.0
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Folha" type="Control" parent="."]
+offset_left = 56.0
+offset_top = 110.0
+offset_right = 968.0
+offset_bottom = 492.0
+mouse_filter = 2
+
+[node name="Voltar" type="Control" parent="."]
+offset_left = 388.0
+offset_top = 520.0
+offset_right = 636.0
+offset_bottom = 574.0
+mouse_filter = 2

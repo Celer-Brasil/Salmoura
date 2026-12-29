@@ -1,0 +1,3 @@
+[submodule "C3D"]
+	path = C3D
+	url = ../C3D

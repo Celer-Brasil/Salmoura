@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://interface/desafios/armario.tscn" id="1"]
+
+[node name="socorro" instance=ExtResource("1")]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "CADEADO DO FAROL"
+instrucao = "Placas na ordem das estrelas. Veja o mapa."
+codigo = "684"
+resposta = "O cadeado cede. A chave branca abre a porta da lanterna."
+premio = "torre"

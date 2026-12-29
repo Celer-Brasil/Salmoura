@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/sfx.gd" id="sfx"]
+
+[resource]
+resource_name = "Golpe"
+script = ExtResource("sfx")
+priority = 7
+protect_ms = 150
+tones = Array[Vector2i]([Vector2i(520, 60), Vector2i(330, 90), Vector2i(240, 120)])
+transient = true
+duration_ms = 280
+start_hz = 174
+end_hz = 45
+noise = 0.35
+gain = 0.82

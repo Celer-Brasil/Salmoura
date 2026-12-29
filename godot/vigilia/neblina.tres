@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://vigilia/chamada.gd" id="1"]
+
+[resource]
+resource_name = "Neblina"
+script = ExtResource("1")
+hora = "19h20"
+pedido = "Dalva, o nevoeiro cobriu o canal. Devolva nossas luzes na mesma ordem."
+retorno = "Andorinha na enseada. A pequena Lia viu a luz antes de mim."
+pessoas = 2
+sequencia = Array[int]([1, 3])
+pulso = 680
+intervalo = 340

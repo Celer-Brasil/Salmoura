@@ -1,0 +1,53 @@
+[gd_scene format=4]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r7t78"]
+cull_mode = 2
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+roughness = 0.85
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_jhpuo"]
+_surfaces = [{
+"aabb": AABB(-0.075, -0.1, 0, 0.15, 0.2, 0.002),
+"attribute_data": PackedByteArray("5Nm4/+TZuP/k2bj/5Nm4/1pPP/9aTz//Wk8//1pPP/9aTz//Wk8//1pPP/9aTz//Wk8//1pPP/9aTz//Wk8//1pPP/9aTz//Wk8//1pPP/9aTz//Wk8//1pPP/9aTz//Wk8//1pPP/9aTz//Wk8//w=="),
+"bone_aabbs": [AABB(-0.075, -0.1, 0, 0.15, 0.2, 0.002)],
+"format": 34359745551,
+"index_count": 42,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkA"),
+"primitive": 3,
+"skin_data": PackedByteArray("AAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAA=="),
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 28,
+"vertex_data": PackedByteArray("mpmZvc3MzL0AAACAmpmZPc3MzD0AAACAmpmZPc3MzL0AAACAmpmZvc3MzD0AAACArkdhvbgehT1vEgM7rkdhPQaBlT1vEgM7rkdhPbgehT1vEgM7rkdhvQaBlT1vEgM7rkdhvXe+Hz1vEgM7KVwPPRKDQD1vEgM7KVwPPXe+Hz1vEgM7rkdhvRKDQD1vEgM7rkdhvfT9VDxvEgM7j8J1PDEIrDxvEgM7j8J1PPT9VDxvEgM7rkdhvTEIrDxvEgM7rkdhvfT9VLxvEgM7rkdhPQrXo7tvEgM7rkdhPfT9VLxvEgM7rkdhvQrXo7tvEgM7rkdhvXe+H71vEgM7KVwPPbbz/bxvEgM7KVwPPXe+H71vEgM7rkdhvbbz/bxvEgM7rkdhvbgehb1vEgM7j8J1PNV4ab1vEgM7j8J1PLgehb1vEgM7rkdhvdV4ab1vEgM7/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AIA=")
+}]
+
+[sub_resource type="Skin" id="Skin_1ts7a"]
+bind_count = 1
+bind/0/name = &""
+bind/0/bone = 0
+bind/0/pose = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_evq3n"]
+
+[node name="Bilhete" type="Node3D" unique_id=1458234430]
+
+[node name="Esqueleto" type="Skeleton3D" parent="." unique_id=193849418]
+bones/0/name = "raiz"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/0/skin_scale = Vector3(1, 1, 1)
+
+[node name="Modelo" type="MeshInstance3D" parent="Esqueleto" unique_id=351006957]
+material_override = SubResource("StandardMaterial3D_r7t78")
+mesh = SubResource("ArrayMesh_jhpuo")
+skin = SubResource("Skin_1ts7a")
+skeleton = NodePath("..")
+metadata/dupla_face = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)
+metadata/faces_emissivas = PackedInt32Array()
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=906816690]
+libraries/ = SubResource("AnimationLibrary_evq3n")

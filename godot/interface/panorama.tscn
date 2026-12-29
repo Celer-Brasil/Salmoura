@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interface/panorama.gd" id="1"]
+[ext_resource type="Shader" path="res://interface/horizonte.gdshader" id="2"]
+[ext_resource type="PackedScene" path="res://objetos/farol.tscn" id="3"]
+
+[ext_resource type="Script" path="res://interface/costa.gd" id="costa"]
+
+[sub_resource type="ShaderMaterial" id="mar"]
+resource_local_to_scene = true
+shader = ExtResource("2")
+
+[sub_resource type="Environment" id="nevoa"]
+ambient_light_source = 2
+ambient_light_color = Color(0.64,0.74,0.96,1)
+ambient_light_energy = 0.7
+
+[node name="Panorama" type="Control"]
+offset_right = 1024.0
+offset_bottom = 600.0
+script = ExtResource("1")
+
+[node name="Horizonte" type="ColorRect" parent="."]
+material = SubResource("mar")
+offset_right = 1024.0
+offset_bottom = 600.0
+
+[node name="Costa" type="Node2D" parent="."]
+script = ExtResource("costa")
+
+[node name="Ilheu" type="SubViewportContainer" parent="."]
+offset_left = 374.0
+offset_top = 0.0
+offset_right = 1094.0
+offset_bottom = 480.0
+mouse_filter = 2
+
+[node name="Cena" type="SubViewport" parent="Ilheu"]
+own_world_3d = true
+size = Vector2i(720,480)
+transparent_bg = true
+msaa_3d = 2
+render_target_update_mode = 2
+
+[node name="Ambiente" type="WorldEnvironment" parent="Ilheu/Cena"]
+environment = SubResource("nevoa")
+
+[node name="Luz" type="DirectionalLight3D" parent="Ilheu/Cena"]
+rotation_degrees = Vector3(-32,-47,0)
+light_color = Color(1,0.73,0.54,1)
+light_energy = 1.65
+
+[node name="Camera" type="Camera3D" parent="Ilheu/Cena"]
+position = Vector3(0,2.45,8)
+rotation_degrees = Vector3(-9,0,0)
+fov = 34.0
+
+[node name="Farol" parent="Ilheu/Cena" instance=ExtResource("3")]
+rotation_degrees = Vector3(0,-18,0)
+
+[node name="Sol" type="Marker2D" parent="."]
+position = Vector2(582,260)

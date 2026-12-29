@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/sfx.gd" id="sfx"]
+
+[resource]
+resource_name = "Despertar"
+script = ExtResource("sfx")
+priority = 2
+protect_ms = 180
+tones = Array[Vector2i]([Vector2i(110, 160), Vector2i(98, 180), Vector2i(87, 260), Vector2i(73, 300)])

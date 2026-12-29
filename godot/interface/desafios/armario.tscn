@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interface/desafio.gd" id="1"]
+
+[node name="armario" type="Control"]
+offset_right = 1024.0
+offset_bottom = 600.0
+script = ExtResource("1")
+
+[node name="Disco1" type="Control" parent="."]
+offset_left = 332.0
+offset_top = 140.0
+offset_right = 432.0
+offset_bottom = 384.0
+mouse_filter = 2
+
+[node name="Disco2" type="Control" parent="."]
+offset_left = 462.0
+offset_top = 140.0
+offset_right = 562.0
+offset_bottom = 384.0
+mouse_filter = 2
+
+[node name="Disco3" type="Control" parent="."]
+offset_left = 592.0
+offset_top = 140.0
+offset_right = 692.0
+offset_bottom = 384.0
+mouse_filter = 2
+
+[node name="Voltar" type="Control" parent="."]
+offset_left = 342.0
+offset_top = 470.0
+offset_right = 502.0
+offset_bottom = 524.0
+mouse_filter = 2
+
+[node name="Abrir" type="Control" parent="."]
+offset_left = 522.0
+offset_top = 470.0
+offset_right = 682.0
+offset_bottom = 524.0
+mouse_filter = 2

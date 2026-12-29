@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interface/abertura.gd" id="1"]
+[ext_resource type="PackedScene" path="res://interface/panorama.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://interface/telas/Menu.tscn" id="Menu"]
+[ext_resource type="PackedScene" path="res://interface/telas/Resultado.tscn" id="Resultado"]
+
+[node name="Abertura" type="Control"]
+offset_right = 1024.0
+offset_bottom = 600.0
+script = ExtResource("1")
+
+[node name="Panorama" parent="." instance=ExtResource("2")]
+
+[node name="Menu" parent="." instance=ExtResource("Menu")]
+
+[node name="Resultado" parent="." instance=ExtResource("Resultado")]
+visible = false

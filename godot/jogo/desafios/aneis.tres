@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "ANÉIS DA LANTERNA"
+instrucao = "Pilha no eixo C. Menor sempre por cima."
+resposta = "O mecanismo encaixa. Agora acenda a grande lente."

@@ -1,0 +1,67 @@
+[gd_scene format=4]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_113s4"]
+cull_mode = 2
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+roughness = 0.85
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_n65cn"]
+_surfaces = [{
+"aabb": AABB(-0.0406507, 0, -0.0406507, 0.0813014, 0.52, 0.0813014),
+"attribute_data": PackedByteArray("mZ+f/5mfn/+Zn5//mZ+f/5mfn/+Zn5//mZ+f/5mfn/+Zn5//mZ+f/5mfn/+Zn5//mZ+f/5mfn/+Zn5//mZ+f/8I5Kv/COSr/wjkq/8I5Kv/COSr/wjkq/8I5Kv/COSr/wjkq/8I5Kv/COSr/wjkq/8I5Kv/COSr/wjkq/8I5Kv8="),
+"bone_aabbs": [AABB(-0.0406507, 0, -0.0406507, 0.081301406, 0.52, 0.0813014)],
+"format": 34359745551,
+"index_count": 168,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAgAEAAUAAgABAAQABQAGAAcABQAEAAYABwAIAAkABwAGAAgACQAKAAsACQAIAAoACwAMAA0ACwAKAAwADQAOAA8ADQAMAA4ADwADAAAADwAOAAMADwALAA0ADwAJAAsADwAHAAkADwAFAAcADwACAAUADwAAAAIAAwAEAAEAAwAGAAQAAwAIAAYAAwAKAAgAAwAMAAoAAwAOAAwAEAARABIAEAATABEAEgAUABUAEgARABQAFQAWABcAFQAUABYAFwAYABkAFwAWABgAGQAaABsAGQAYABoAGwAcAB0AGwAaABwAHQAeAB8AHQAcAB4AHwATABAAHwAeABMAHwAbAB0AHwAZABsAHwAXABkAHwAVABcAHwASABUAHwAQABIAEwAUABEAEwAWABQAEwAYABYAEwAaABgAEwAcABoAEwAeABwA"),
+"primitive": 3,
+"skin_data": PackedByteArray("AAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAA="),
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 32,
+"vertex_data": PackedByteArray("5TW9PAAAAABEvxy8oMv6Oz0K1z5RXpe8RL8cPAAAAADlNb28UV6XPD0K1z6gy/q7oMv6uz0K1z5RXpe8RL8cvAAAAADlNb28UV6XvD0K1z6gy/q75TW9vAAAAABEvxy8UV6XvD0K1z6gy/o75TW9vAAAAABEvxw8oMv6uz0K1z5RXpc8RL8cvAAAAADlNb08oMv6Oz0K1z5RXpc8RL8cPAAAAADlNb08UV6XPD0K1z6gy/o75TW9PAAAAABEvxw8UV4XPc3MzD6gy3q8/++JPLgeBT9ZgSa9oMt6PM3MzD5RXhe9WYEmPbgeBT//74m8/++JvLgeBT9ZgSa9oMt6vM3MzD5RXhe9WYEmvbgeBT//74m8UV4Xvc3MzD6gy3q8WYEmvbgeBT//74k8UV4Xvc3MzD6gy3o8/++JvLgeBT9ZgSY9oMt6vM3MzD5RXhc9/++JPLgeBT9ZgSY9oMt6PM3MzD5RXhc9WYEmPbgeBT//74k8UV4XPc3MzD6gy3o88f8EUjymRLUj/gHQOKixn+v8exusmemRv/OVonaWvcMuBBropmfyjG0FACwgWsOfcgURtNZYzrEdB0pe82PMv1ce/Ya0lQa6bTGSelqoHLdgUXKFFKU0oIRk63w/m/KP5JcthNBoWpDtrfJ/vFnSnSbO2oFQWJe0kNiLccBlrbWt9+pKVqPdsVb8odIKqPGdcuprFVCPlpSQx6jHwVja2D0T2uiOWGONsBwlJelTTaymHOXAoFQ3qhcjNkqgYRLNBTdLo7GCU6vWQU5jkaiBxcBbppyIk4+elGpzasqkI4kjlz2TpGVomcOsrndjV36c+M6ng+JYYLYouxBK/E7vqQ==")
+}]
+
+[sub_resource type="Skin" id="Skin_k7ysl"]
+bind_count = 1
+bind/0/name = &""
+bind/0/bone = 0
+bind/0/pose = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[sub_resource type="Animation" id="Animation_113s4"]
+resource_name = "ativar"
+length = 0.6
+step = 0.05
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Esqueleto:raiz")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0.3007058, 0.95371693, 0.1, 1, 0, 0, 0.27563736, 0.9612617, 0.35, 1, 0, 0, -0.38268346, 0.9238795, 0.45, 1, 0, 0, -0.32556817, 0.94551855, 0.6, 1, 0, 0, -0.34202012, 0.9396926)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_46tvy"]
+_data = {
+&"ativar": SubResource("Animation_113s4")
+}
+
+[node name="Alavanca" type="Node3D" unique_id=1664462313]
+
+[node name="Esqueleto" type="Skeleton3D" parent="." unique_id=1769452946]
+bones/0/name = "raiz"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0, 0, 0.3007058, 0.95371693)
+bones/0/scale = Vector3(1, 1, 1)
+bones/0/skin_scale = Vector3(1, 1, 1)
+
+[node name="Modelo" type="MeshInstance3D" parent="Esqueleto" unique_id=1882187257]
+material_override = SubResource("StandardMaterial3D_113s4")
+mesh = SubResource("ArrayMesh_n65cn")
+skin = SubResource("Skin_k7ysl")
+skeleton = NodePath("..")
+metadata/faces_emissivas = PackedInt32Array()
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=906469760]
+libraries/ = SubResource("AnimationLibrary_46tvy")

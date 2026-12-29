@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://efeitos/sons.gd" id="banco"]
+[ext_resource type="Resource" path="res://efeitos/sons/passo.tres" id="passo"]
+[ext_resource type="Resource" path="res://efeitos/sons/agua.tres" id="agua"]
+[ext_resource type="Resource" path="res://efeitos/sons/porta.tres" id="porta"]
+[ext_resource type="Resource" path="res://efeitos/sons/disparo.tres" id="disparo"]
+[ext_resource type="Resource" path="res://efeitos/sons/impacto.tres" id="impacto"]
+[ext_resource type="Resource" path="res://efeitos/sons/vazio.tres" id="vazio"]
+[ext_resource type="Resource" path="res://efeitos/sons/golpe.tres" id="golpe"]
+[ext_resource type="Resource" path="res://efeitos/sons/despertar.tres" id="despertar"]
+[ext_resource type="Resource" path="res://efeitos/sons/coleta.tres" id="coleta"]
+[ext_resource type="Resource" path="res://efeitos/sons/cantil.tres" id="cantil"]
+[ext_resource type="Resource" path="res://efeitos/sons/tecla.tres" id="tecla"]
+[ext_resource type="Resource" path="res://efeitos/sons/recusa.tres" id="recusa"]
+[ext_resource type="Resource" path="res://efeitos/sons/mecanismo.tres" id="mecanismo"]
+[ext_resource type="Resource" path="res://efeitos/sons/breve.tres" id="breve"]
+[ext_resource type="Resource" path="res://efeitos/sons/longo.tres" id="longo"]
+
+[resource]
+script = ExtResource("banco")
+passo = ExtResource("passo")
+agua = ExtResource("agua")
+porta = ExtResource("porta")
+disparo = ExtResource("disparo")
+impacto = ExtResource("impacto")
+vazio = ExtResource("vazio")
+golpe = ExtResource("golpe")
+despertar = ExtResource("despertar")
+coleta = ExtResource("coleta")
+cantil = ExtResource("cantil")
+tecla = ExtResource("tecla")
+recusa = ExtResource("recusa")
+mecanismo = ExtResource("mecanismo")
+breve = ExtResource("breve")
+longo = ExtResource("longo")

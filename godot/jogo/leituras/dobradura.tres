@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/leitura.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "Lia   /   A dobradura"
+texto = "Dobrei o mapa em forma de barco. Se puser o olho na proa, dá para ver nossa janela no continente. Vou testar lá em cima, na lanterna."
+postal = true

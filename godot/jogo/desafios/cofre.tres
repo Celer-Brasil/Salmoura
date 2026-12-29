@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "COFRE DO ARQUIVO"
+instrucao = "Sacos em ordem de chegada. Consulte o livro."
+codigo = "417"
+resposta = "A chave de cobre ainda está quente. A etiqueta diz SALA DE CARTAS."
+premio = "cobre"

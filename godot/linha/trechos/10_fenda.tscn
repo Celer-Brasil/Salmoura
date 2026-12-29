@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://linha/trecho.gd" id="1"]
+[ext_resource type="Texture2D" path="res://linha/halo.tres" id="2"]
+
+[sub_resource type="CircleShape2D" id="alvo"]
+radius = 34.0
+
+[sub_resource type="CircleShape2D" id="carta"]
+radius = 24.0
+
+[sub_resource type="RectangleShape2D" id="ret0"]
+size = Vector2(69, 123)
+
+[sub_resource type="PhysicsMaterial" id="mat0"]
+bounce = 0.0
+
+[sub_resource type="RectangleShape2D" id="ret1"]
+size = Vector2(194, 113)
+
+[sub_resource type="PhysicsMaterial" id="mat1"]
+bounce = 0.95
+
+[sub_resource type="RectangleShape2D" id="ret2"]
+size = Vector2(71, 100)
+
+[sub_resource type="PhysicsMaterial" id="mat2"]
+bounce = 0.0
+
+[node name="Travessia" type="Control"]
+offset_right = 1024.0
+offset_bottom = 600.0
+mouse_filter = 2
+script = ExtResource("1")
+titulo = "Fenda azul"
+pedido = "A corrente de ar acelera o gancho na passagem."
+carta = "Havia um lampião aceso lá embaixo. Sem ar. Sem óleo."
+vento = 2
+gravidade = 10
+pessoas = 1
+turno = 2
+
+[node name="Cais" type="Marker2D" parent="."]
+position = Vector2(96, 385)
+
+[node name="Barco" type="Area2D" parent="."]
+position = Vector2(915, 336)
+
+[node name="Limite" type="CollisionShape2D" parent="Barco"]
+shape = SubResource("alvo")
+
+[node name="Carta" type="Area2D" parent="."]
+position = Vector2(371, 286)
+
+[node name="Limite" type="CollisionShape2D" parent="Carta"]
+shape = SubResource("carta")
+
+[node name="Facho" type="PointLight2D" parent="."]
+position = Vector2(96, 385)
+color = Color(1, 0.7, 0.31, 1)
+energy = 1.25
+texture = ExtResource("2")
+texture_scale = 1.0
+
+[node name="Pedra1" type="StaticBody2D" parent="."]
+position = Vector2(378.5, 147.5)
+physics_material_override = SubResource("mat0")
+
+[node name="Limite" type="CollisionShape2D" parent="Pedra1"]
+shape = SubResource("ret0")
+
+[node name="Bronze2" type="StaticBody2D" parent="."]
+position = Vector2(591.0, 393.5)
+physics_material_override = SubResource("mat1")
+
+[node name="Limite" type="CollisionShape2D" parent="Bronze2"]
+shape = SubResource("ret1")
+
+[node name="Pedra3" type="StaticBody2D" parent="."]
+position = Vector2(754.5, 400.0)
+physics_material_override = SubResource("mat2")
+
+[node name="Limite" type="CollisionShape2D" parent="Pedra3"]
+shape = SubResource("ret2")

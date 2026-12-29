@@ -1,0 +1,175 @@
+[gd_resource type="AnimationNodeStateMachine" format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_emsf5"]
+animation = &"anda"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dl341"]
+animation = &"atira"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rat4s"]
+animation = &"avanca"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ic7yg"]
+animation = &"cai"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b1cey"]
+animation = &"cobertura"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lp1ab"]
+animation = &"corre"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h114g"]
+animation = &"dor"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4os12"]
+animation = &"esquiva"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hhu3u"]
+animation = &"ladoD"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rh34n"]
+animation = &"ladoE"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8srwr"]
+animation = &"mira"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8pvox"]
+animation = &"parada"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rxofu"]
+animation = &"pega"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sc1l1"]
+animation = &"recua"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_t4hbk"]
+xfade_time = 0.125
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2olps"]
+xfade_time = 0.155
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_081ml"]
+xfade_time = 0.12
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vqkqb"]
+xfade_time = 0.145
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_484ot"]
+xfade_time = 0.18
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6nosq"]
+xfade_time = 0.125
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cle2h"]
+xfade_time = 0.115
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_d8eld"]
+xfade_time = 0.145
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_et43c"]
+xfade_time = 0.095
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i8xob"]
+xfade_time = 0.11
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nlu46"]
+xfade_time = 0.115
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j4nlt"]
+xfade_time = 0.125
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8b1qg"]
+xfade_time = 0.105
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_koqye"]
+xfade_time = 0.125
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cpr3y"]
+xfade_time = 0.105
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_roaxv"]
+xfade_time = 0.105
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_oanee"]
+xfade_time = 0.11
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v4tjf"]
+xfade_time = 0.11
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v3245"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1u5ru"]
+xfade_time = 0.11
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tom68"]
+xfade_time = 0.09
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_y4l3w"]
+xfade_time = 0.09
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1diev"]
+xfade_time = 0.09
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kyyke"]
+xfade_time = 0.12
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v4ssi"]
+xfade_time = 0.12
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cq2g7"]
+xfade_time = 0.095
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mkjhm"]
+xfade_time = 0.105
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lwbfn"]
+xfade_time = 0.045
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_req46"]
+xfade_time = 0.045
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5i84b"]
+xfade_time = 0.045
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_c6aoe"]
+xfade_time = 0.06
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_plp6h"]
+xfade_time = 0.06
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jepgk"]
+xfade_time = 0.06
+
+[resource]
+states/End/position = Vector2(780, 340)
+states/Start/position = Vector2(50, 90)
+states/anda/node = SubResource("AnimationNodeAnimation_emsf5")
+states/anda/position = Vector2(405, 90)
+states/atira/node = SubResource("AnimationNodeAnimation_dl341")
+states/atira/position = Vector2(405, 350)
+states/avanca/node = SubResource("AnimationNodeAnimation_rat4s")
+states/avanca/position = Vector2(405, 220)
+states/cai/node = SubResource("AnimationNodeAnimation_ic7yg")
+states/cai/position = Vector2(405, 610)
+states/cobertura/node = SubResource("AnimationNodeAnimation_b1cey")
+states/cobertura/position = Vector2(405, 480)
+states/corre/node = SubResource("AnimationNodeAnimation_lp1ab")
+states/corre/position = Vector2(590, 90)
+states/dor/node = SubResource("AnimationNodeAnimation_h114g")
+states/dor/position = Vector2(220, 610)
+states/esquiva/node = SubResource("AnimationNodeAnimation_4os12")
+states/esquiva/position = Vector2(590, 220)
+states/ladoD/node = SubResource("AnimationNodeAnimation_hhu3u")
+states/ladoD/position = Vector2(590, 350)
+states/ladoE/node = SubResource("AnimationNodeAnimation_rh34n")
+states/ladoE/position = Vector2(220, 350)
+states/mira/node = SubResource("AnimationNodeAnimation_8srwr")
+states/mira/position = Vector2(220, 220)
+states/parada/node = SubResource("AnimationNodeAnimation_8pvox")
+states/parada/position = Vector2(220, 90)
+states/pega/node = SubResource("AnimationNodeAnimation_rxofu")
+states/pega/position = Vector2(590, 480)
+states/recua/node = SubResource("AnimationNodeAnimation_sc1l1")
+states/recua/position = Vector2(220, 480)
+transitions = ["parada", "anda", SubResource("AnimationNodeStateMachineTransition_t4hbk"), "anda", "parada", SubResource("AnimationNodeStateMachineTransition_2olps"), "anda", "corre", SubResource("AnimationNodeStateMachineTransition_081ml"), "corre", "anda", SubResource("AnimationNodeStateMachineTransition_vqkqb"), "corre", "parada", SubResource("AnimationNodeStateMachineTransition_484ot"), "parada", "corre", SubResource("AnimationNodeStateMachineTransition_6nosq"), "parada", "mira", SubResource("AnimationNodeStateMachineTransition_cle2h"), "mira", "parada", SubResource("AnimationNodeStateMachineTransition_d8eld"), "anda", "avanca", SubResource("AnimationNodeStateMachineTransition_et43c"), "avanca", "anda", SubResource("AnimationNodeStateMachineTransition_i8xob"), "mira", "avanca", SubResource("AnimationNodeStateMachineTransition_nlu46"), "avanca", "mira", SubResource("AnimationNodeStateMachineTransition_j4nlt"), "mira", "recua", SubResource("AnimationNodeStateMachineTransition_8b1qg"), "recua", "mira", SubResource("AnimationNodeStateMachineTransition_koqye"), "mira", "ladoD", SubResource("AnimationNodeStateMachineTransition_cpr3y"), "mira", "ladoE", SubResource("AnimationNodeStateMachineTransition_roaxv"), "ladoD", "mira", SubResource("AnimationNodeStateMachineTransition_oanee"), "ladoE", "mira", SubResource("AnimationNodeStateMachineTransition_v4tjf"), "mira", "cobertura", SubResource("AnimationNodeStateMachineTransition_v3245"), "cobertura", "mira", SubResource("AnimationNodeStateMachineTransition_1u5ru"), "atira", "mira", SubResource("AnimationNodeStateMachineTransition_tom68"), "atira", "avanca", SubResource("AnimationNodeStateMachineTransition_y4l3w"), "parada", "pega", SubResource("AnimationNodeStateMachineTransition_1diev"), "pega", "parada", SubResource("AnimationNodeStateMachineTransition_kyyke"), "dor", "parada", SubResource("AnimationNodeStateMachineTransition_v4ssi"), "esquiva", "anda", SubResource("AnimationNodeStateMachineTransition_cq2g7"), "esquiva", "parada", SubResource("AnimationNodeStateMachineTransition_mkjhm"), "corre", "esquiva", SubResource("AnimationNodeStateMachineTransition_lwbfn"), "anda", "esquiva", SubResource("AnimationNodeStateMachineTransition_req46"), "parada", "esquiva", SubResource("AnimationNodeStateMachineTransition_5i84b"), "parada", "dor", SubResource("AnimationNodeStateMachineTransition_c6aoe"), "anda", "dor", SubResource("AnimationNodeStateMachineTransition_plp6h"), "dor", "cai", SubResource("AnimationNodeStateMachineTransition_jepgk")]

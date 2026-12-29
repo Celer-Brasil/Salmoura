@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "GUINCHO DO CAIS"
+instrucao = "Carta, oficina e rádio. Confira o mapa."
+codigo = "942"
+resposta = "O guincho solta o bote. Na caixa de comando há uma chave de emergência."
+premio = "resgate"

@@ -1,0 +1,185 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/room.gd" id="room"]
+[ext_resource type="Script" path="res://addons/c3d_fixed/camera.gd" id="camera"]
+[ext_resource type="Script" path="res://addons/c3d_fixed/exit.gd" id="exit"]
+[ext_resource type="Script" path="res://salas/ponto.gd" id="ponto"]
+[ext_resource type="Script" path="res://salas/encontro.gd" id="encontro"]
+[ext_resource type="Script" path="res://addons/c3d_fixed/state_prop.gd" id="prop"]
+[ext_resource type="PackedScene" path="res://objetos/volante.tscn" id="model"]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/floor_map.gd" id="piso"]
+
+[sub_resource type="NavigationMesh" id="nav"]
+cell_size = 0.05
+agent_radius = 0.35
+
+[sub_resource type="BoxShape3D" id="box0"]
+size = Vector3(9.8, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="box1"]
+size = Vector3(9.8, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="box2"]
+size = Vector3(0.2, 2, 7)
+
+[sub_resource type="BoxShape3D" id="box3"]
+size = Vector3(0.2, 2, 7)
+
+[sub_resource type="BoxShape3D" id="box4"]
+size = Vector3(1.88, 2, 0.82)
+
+[sub_resource type="BoxShape3D" id="box5"]
+size = Vector3(0.78, 2, 0.78)
+
+[sub_resource type="BoxShape3D" id="box6"]
+size = Vector3(1.4, 2, 1.4)
+
+[sub_resource type="BoxShape3D" id="box7"]
+size = Vector3(1.22, 2, 1.22)
+
+[sub_resource type="BoxShape3D" id="box8"]
+size = Vector3(1.6, 2, 1.6)
+
+[node name="bombas" type="Node3D"]
+script = ExtResource("room")
+title = "BOMBAS"
+dimensions = Vector2(9.4, 6.6)
+ambient = Color(0.094118, 0.200000, 0.258824, 1)
+
+[node name="Cameras" type="Node3D" parent="."]
+
+[node name="oeste" type="Camera3D" parent="Cameras"]
+transform = Transform3D(0.230581179, -0.446538508, 0.864543617, -6.71098448e-08, 0.888485551, 0.458904564, -0.973053098, -0.105814815, 0.204868019, 9.16, 4.18, -1.8)
+near = 0.4
+far = 100.0
+fov = 57.75088679
+script = ExtResource("camera")
+zone = Rect2(0, 0, 4.95, 6.6)
+plate = "res://fundos/bombas/0.png"
+depth = "res://fundos/bombas/0.depth"
+
+[node name="leste" type="Camera3D" parent="Cameras"]
+transform = Transform3D(0.341504455, 0.419582486, -0.841026306, 2.54841375e-08, 0.894822896, 0.446421266, 0.939880133, -0.152454883, 0.30558601, 0.24, 4.18, -1)
+near = 0.4
+far = 100.0
+fov = 57.75088679
+script = ExtResource("camera")
+zone = Rect2(4.45, 0, 4.95, 6.6)
+plate = "res://fundos/bombas/1.png"
+depth = "res://fundos/bombas/1.depth"
+
+[node name="Obstaculos" type="StaticBody3D" parent="."]
+
+[node name="Barreira00" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(4.7, 1, -6.7)
+shape = SubResource("box0")
+
+[node name="Barreira01" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(4.7, 1, 0.1)
+shape = SubResource("box1")
+
+[node name="Barreira02" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(-0.1, 1, -3.3)
+shape = SubResource("box2")
+
+[node name="Barreira03" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(9.5, 1, -3.3)
+shape = SubResource("box3")
+
+[node name="Barreira04" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(7.2, 1, -6.08)
+shape = SubResource("box4")
+
+[node name="Barreira05" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(2, 1, -0.76)
+shape = SubResource("box5")
+
+[node name="Barreira06" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(1.4, 1, -5.6)
+shape = SubResource("box6")
+
+[node name="Barreira07" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(3.38, 1, -5.76)
+shape = SubResource("box7")
+
+[node name="Barreira08" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(8, 1, -0.98)
+shape = SubResource("box8")
+
+[node name="Luzes" type="Node3D" parent="."]
+
+[node name="Luz1" type="OmniLight3D" parent="Luzes"]
+position = Vector3(4, 1.1, -0.9)
+light_color = Color(0.215686, 0.800000, 0.937255, 1)
+light_energy = 2.2797
+omni_range = 9.0
+omni_attenuation = 1.8
+
+[node name="Luz2" type="OmniLight3D" parent="Luzes"]
+position = Vector3(2.6, 3.18, -4.55)
+light_color = Color(0.388235, 0.925490, 0.882353, 1)
+light_energy = 9.6458
+omni_range = 9.0
+omni_attenuation = 1.8
+
+[node name="Luz3" type="OmniLight3D" parent="Luzes"]
+position = Vector3(6.9, 3.16, -3.32)
+light_color = Color(1.000000, 0.764706, 0.521569, 1)
+light_energy = 8.3894
+omni_range = 9.0
+omni_attenuation = 1.8
+
+[node name="Saidas" type="Node3D" parent="."]
+
+[node name="oficina" type="Marker3D" parent="Saidas"]
+position = Vector3(0.24, 0, -3.3)
+script = ExtResource("exit")
+destination = &"oficina"
+spawn = Vector3(8.55, 0, -3.3)
+heading = 180
+key = &""
+
+[node name="Pontos" type="Node3D" parent="."]
+
+[node name="tanques" type="Marker3D" parent="Pontos"]
+position = Vector3(7.2, 1.15, -5.55)
+script = ExtResource("ponto")
+
+[node name="reserva" type="Marker3D" parent="Pontos"]
+position = Vector3(2, 0.88, -0.76)
+script = ExtResource("ponto")
+item = &"cantil"
+quantidade = 1
+indice = 11
+
+[node name="Navegacao" type="NavigationRegion3D" parent="."]
+use_edge_connections = false
+navigation_mesh = SubResource("nav")
+script = ExtResource("piso")
+
+[node name="Encontros" type="Node3D" parent="."]
+
+[node name="Guarda1" type="Marker3D" parent="Encontros"]
+position = Vector3(5.35, 0, -3.1)
+script = ExtResource("encontro")
+rotation = Vector3(0, 3.14159, 0)
+especie = "crosta"
+apos_item = -1
+mare_alta = false
+
+[node name="Guarda2" type="Marker3D" parent="Encontros"]
+position = Vector3(7.7, 0, -3.87)
+script = ExtResource("encontro")
+rotation = Vector3(0, 3.14159, 0)
+especie = "arraia"
+apos_item = -1
+mare_alta = false
+
+[node name="Objetos" type="Node3D" parent="."]
+
+[node name="Volante" parent="Objetos" instance=ExtResource("model")]
+position = Vector3(7.2, 0.52, -5.61)
+scale = Vector3(1.9, 1.9, 1.9)
+script = ExtResource("prop")
+flag = &"tanques"

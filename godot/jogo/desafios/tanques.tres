@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "BOMBAS DE LASTRO"
+instrucao = "Transfira até restarem 4, 4 e 0 litros."
+resposta = "A passagem para o rádio escoa. A placa das bombas marca {lacre1}."

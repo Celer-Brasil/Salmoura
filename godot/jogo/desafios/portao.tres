@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "PORTÃO DO CAIS"
+instrucao = "Aponte as três agulhas para o alto."
+resposta = "As travas recuam. O portão do cais está aberto. Lance o cabo pelo lado sul do bote."

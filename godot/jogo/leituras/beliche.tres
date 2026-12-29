@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/leitura.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "Lia   /   O beliche"
+texto = "Mãe, desenhei a ilha atrás do cartão. A cama de cima range como o bonde. Anselmo me prometeu um mapa de verdade. Vou procurar na sala de cartas."
+postal = true

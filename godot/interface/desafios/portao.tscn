@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interface/desafio.gd" id="1"]
+
+[node name="portao" type="Control"]
+offset_right = 1024.0
+offset_bottom = 600.0
+script = ExtResource("1")
+
+[node name="AgulhaA" type="Control" parent="."]
+offset_left = 169.0
+offset_top = 167.0
+offset_right = 379.0
+offset_bottom = 415.0
+mouse_filter = 2
+
+[node name="AgulhaB" type="Control" parent="."]
+offset_left = 407.0
+offset_top = 167.0
+offset_right = 617.0
+offset_bottom = 415.0
+mouse_filter = 2
+
+[node name="AgulhaC" type="Control" parent="."]
+offset_left = 645.0
+offset_top = 167.0
+offset_right = 855.0
+offset_bottom = 415.0
+mouse_filter = 2
+
+[node name="Voltar" type="Control" parent="."]
+offset_left = 151.0
+offset_top = 512.0
+offset_right = 371.0
+offset_bottom = 566.0
+mouse_filter = 2
+
+[node name="Desfazer" type="Control" parent="."]
+offset_left = 402.0
+offset_top = 512.0
+offset_right = 622.0
+offset_bottom = 566.0
+mouse_filter = 2
+
+[node name="Reiniciar" type="Control" parent="."]
+offset_left = 653.0
+offset_top = 512.0
+offset_right = 873.0
+offset_bottom = 566.0
+mouse_filter = 2

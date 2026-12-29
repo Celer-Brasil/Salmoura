@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interface/pagina.gd" id="1"]
+
+[node name="Confirmacao" type="Control"]
+offset_right = 1024.0
+offset_bottom = 600.0
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Pergunta" type="Control" parent="."]
+offset_left = 52.0
+offset_top = 392.0
+offset_right = 560.0
+offset_bottom = 452.0
+mouse_filter = 2
+
+[node name="Cancelar" type="Control" parent="."]
+offset_left = 52.0
+offset_top = 464.0
+offset_right = 292.0
+offset_bottom = 518.0
+mouse_filter = 2
+
+[node name="Substituir" type="Control" parent="."]
+offset_left = 316.0
+offset_top = 464.0
+offset_right = 560.0
+offset_bottom = 518.0
+mouse_filter = 2

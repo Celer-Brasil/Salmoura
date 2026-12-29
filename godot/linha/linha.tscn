@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://linha/linha.gd" id="1"]
+[ext_resource type="Script" path="res://jogo/audio.gd" id="2"]
+[ext_resource type="PackedScene" path="res://linha/trechos/01_cais.tscn" id="01_cais"]
+[ext_resource type="PackedScene" path="res://linha/trechos/02_laje.tscn" id="02_laje"]
+[ext_resource type="PackedScene" path="res://linha/trechos/03_sal.tscn" id="03_sal"]
+[ext_resource type="PackedScene" path="res://linha/trechos/04_arco.tscn" id="04_arco"]
+[ext_resource type="PackedScene" path="res://linha/trechos/05_rede.tscn" id="05_rede"]
+[ext_resource type="PackedScene" path="res://linha/trechos/06_sino.tscn" id="06_sino"]
+[ext_resource type="PackedScene" path="res://linha/trechos/07_ferro.tscn" id="07_ferro"]
+[ext_resource type="PackedScene" path="res://linha/trechos/08_gruta.tscn" id="08_gruta"]
+[ext_resource type="PackedScene" path="res://linha/trechos/09_balsa.tscn" id="09_balsa"]
+[ext_resource type="PackedScene" path="res://linha/trechos/10_fenda.tscn" id="10_fenda"]
+[ext_resource type="PackedScene" path="res://linha/trechos/11_vigia.tscn" id="11_vigia"]
+[ext_resource type="PackedScene" path="res://linha/trechos/12_aurora.tscn" id="12_aurora"]
+
+[node name="Linha" type="Control"]
+offset_right = 1024.0
+offset_bottom = 600.0
+script = ExtResource("1")
+trechos = Array[PackedScene]([ExtResource("01_cais"), ExtResource("02_laje"), ExtResource("03_sal"), ExtResource("04_arco"), ExtResource("05_rede"), ExtResource("06_sino"), ExtResource("07_ferro"), ExtResource("08_gruta"), ExtResource("09_balsa"), ExtResource("10_fenda"), ExtResource("11_vigia"), ExtResource("12_aurora")])
+
+[node name="Efeitos" type="Node" parent="."]
+script = ExtResource("2")

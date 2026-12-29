@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "CONSTELAÇÃO"
+instrucao = "Parta de A e trace cada linha uma única vez."
+resposta = "As estrelas revelam a ordem das placas do cadeado. Bombas, cartas, rádio."

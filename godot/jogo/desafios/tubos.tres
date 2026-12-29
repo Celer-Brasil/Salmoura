@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "TUBOS DA OFICINA"
+instrucao = "Gire as curvas para ligar as duas pontas."
+resposta = "O vapor escapa. Você solta o volante vermelho que controla as bombas."
+premio = "volante"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/sfx.gd" id="sfx"]
+
+[resource]
+resource_name = "Tecla"
+script = ExtResource("sfx")
+priority = 1
+protect_ms = 0
+tones = Array[Vector2i]([Vector2i(660, 25)])
+transient = true
+duration_ms = 40
+start_hz = 615
+end_hz = 540
+noise = 0.14
+gain = 0.38

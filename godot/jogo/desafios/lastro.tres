@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "LASTRO DO BOTE"
+instrucao = "Escolha exatamente 3 pesos que somem 24 kg."
+resposta = "O ponteiro para na marca {guincho2}."

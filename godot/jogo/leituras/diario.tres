@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/leitura.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "Diário de Anselmo"
+texto = "A água já alcança o rádio. Escondi o volante na oficina e a chave das bombas na sala de cartas. No cofre de socorro, use os efetivos de cada turno.\nEscala de hoje. Manhã, {socorro1}. Tarde, {socorro2}. Noite, {socorro3}. Só eu respondi à chamada."

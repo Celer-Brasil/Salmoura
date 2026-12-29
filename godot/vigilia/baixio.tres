@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://vigilia/chamada.gd" id="1"]
+
+[resource]
+resource_name = "Baixio"
+script = ExtResource("1")
+hora = "21h05"
+pedido = "Ventania perdeu a hélice. Precisamos alinhar o reboque pelo seu facho."
+retorno = "O cabo segurou. Daqui a gente já sente o cheiro do café do cais."
+pessoas = 4
+sequencia = Array[int]([2, 1, 2])
+pulso = 560
+intervalo = 290

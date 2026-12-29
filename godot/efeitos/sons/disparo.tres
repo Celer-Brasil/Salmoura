@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/sfx.gd" id="sfx"]
+
+[resource]
+resource_name = "Disparo"
+script = ExtResource("sfx")
+priority = 6
+protect_ms = 150
+tones = Array[Vector2i]([Vector2i(2400, 20), Vector2i(900, 30), Vector2i(420, 60), Vector2i(180, 90), Vector2i(90, 120)])
+transient = true
+duration_ms = 520
+start_hz = 195
+end_hz = 31
+noise = 0.68
+gain = 1.0

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/sfx.gd" id="sfx"]
+
+[resource]
+resource_name = "Agua"
+script = ExtResource("sfx")
+priority = 0
+protect_ms = 0
+tones = Array[Vector2i]([Vector2i(330, 25), Vector2i(215, 45), Vector2i(94, 50)])
+transient = true
+duration_ms = 210
+start_hz = 330
+end_hz = 215
+noise = 0.85
+gain = 0.45

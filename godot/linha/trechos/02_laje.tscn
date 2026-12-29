@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://linha/trecho.gd" id="1"]
+[ext_resource type="Texture2D" path="res://linha/halo.tres" id="2"]
+
+[sub_resource type="CircleShape2D" id="alvo"]
+radius = 34.0
+
+[sub_resource type="CircleShape2D" id="carta"]
+radius = 24.0
+
+[sub_resource type="RectangleShape2D" id="ret0"]
+size = Vector2(80, 180)
+
+[sub_resource type="PhysicsMaterial" id="mat0"]
+bounce = 0.0
+
+[node name="Travessia" type="Control"]
+offset_right = 1024.0
+offset_bottom = 600.0
+mouse_filter = 2
+script = ExtResource("1")
+titulo = "Laje da viúva"
+pedido = "Suba o cabo acima da pedra. A maré já cobre o convés."
+carta = "Uma rede vazia. Dentro dela, a chave da nossa casa."
+vento = 0
+gravidade = 8
+pessoas = 3
+turno = 0
+
+[node name="Cais" type="Marker2D" parent="."]
+position = Vector2(96, 385)
+
+[node name="Barco" type="Area2D" parent="."]
+position = Vector2(831, 375)
+
+[node name="Limite" type="CollisionShape2D" parent="Barco"]
+shape = SubResource("alvo")
+
+[node name="Carta" type="Area2D" parent="."]
+position = Vector2(452, 125)
+
+[node name="Limite" type="CollisionShape2D" parent="Carta"]
+shape = SubResource("carta")
+
+[node name="Facho" type="PointLight2D" parent="."]
+position = Vector2(96, 385)
+color = Color(1, 0.7, 0.31, 1)
+energy = 1.25
+texture = ExtResource("2")
+texture_scale = 1.0
+
+[node name="Pedra1" type="StaticBody2D" parent="."]
+position = Vector2(460.0, 360.0)
+physics_material_override = SubResource("mat0")
+
+[node name="Limite" type="CollisionShape2D" parent="Pedra1"]
+shape = SubResource("ret0")

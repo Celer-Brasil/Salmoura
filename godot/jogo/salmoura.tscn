@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://jogo/partida.gd" id="1"]
+[ext_resource type="PackedScene" path="res://atores/dalva.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://efeitos/sinalizador.tscn" id="Sinalizador"]
+[ext_resource type="Script" path="res://jogo/dalva.gd" id="3"]
+[ext_resource type="PackedScene" path="res://interface/painel.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://interface/mesa.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://interface/caderno.tscn" id="6"]
+
+[ext_resource type="Script" path="res://jogo/efeitos.gd" id="7"]
+
+[ext_resource type="Resource" path="res://jogo/acoes.tres" id="8"]
+
+[ext_resource type="Resource" path="res://jogo/progressao.tres" id="9"]
+[ext_resource type="Resource" path="res://jogo/interacao.tres" id="Interacao"]
+[ext_resource type="Resource" path="res://jogo/sessao.tres" id="Sessao"]
+[ext_resource type="Script" path="res://interface/transicao.gd" id="Transicao"]
+
+[ext_resource type="PackedScene" path="res://interface/telas/Resultado.tscn" id="Resultado"]
+[ext_resource type="PackedScene" path="res://interface/telas/Quadro.tscn" id="Quadro"]
+
+[sub_resource type="Environment" id="luz"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.9, 1, 1)
+ambient_light_energy = 0.68
+
+[sub_resource type="CapsuleShape3D" id="corpo"]
+radius = 0.27
+height = 1.68
+
+[sub_resource type="Gradient" id="grad"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0, 0, 0, 0.74, 0, 0, 0, 0.35, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="sombra"]
+gradient = SubResource("grad")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="tinta"]
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("sombra")
+
+[sub_resource type="PlaneMesh" id="plano"]
+material = SubResource("tinta")
+size = Vector2(2, 2)
+
+[node name="Salmoura" type="Control"]
+offset_right = 1024.0
+offset_bottom = 600.0
+script = ExtResource("1")
+acoes = ExtResource("8")
+progressao = ExtResource("9")
+fluxo = ExtResource("Sessao")
+interacao = ExtResource("Interacao")
+
+[node name="Efeitos" type="Node" parent="."]
+script = ExtResource("7")
+
+[node name="Janela" type="SubViewportContainer" parent="."]
+offset_left = 160.0
+offset_top = 36.0
+offset_right = 864.0
+offset_bottom = 564.0
+mouse_filter = 2
+
+[node name="Mundo" type="SubViewport" parent="Janela"]
+own_world_3d = true
+size = Vector2i(704, 528)
+msaa_3d = 2
+render_target_update_mode = 4
+
+[node name="Ambiente" type="WorldEnvironment" parent="Janela/Mundo"]
+environment = SubResource("luz")
+
+[node name="Salas" type="Node3D" parent="Janela/Mundo"]
+
+[node name="Dalva" type="CharacterBody3D" parent="Janela/Mundo"]
+motion_mode = 1
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("3")
+
+[node name="Corpo" type="CollisionShape3D" parent="Janela/Mundo/Dalva"]
+position = Vector3(0, 0.84, 0)
+shape = SubResource("corpo")
+
+[node name="Modelo" parent="Janela/Mundo/Dalva" instance=ExtResource("2")]
+
+[node name="Sombra" type="MeshInstance3D" parent="Janela/Mundo/Dalva"]
+mesh = SubResource("plano")
+position = Vector3(0, 0.012, 0)
+
+[node name="Sinalizador" parent="Janela/Mundo/Dalva" instance=ExtResource("Sinalizador")]
+
+[node name="Painel" parent="." instance=ExtResource("4")]
+
+[node name="Transicao" type="ColorRect" parent="."]
+visible = false
+offset_left = 160.0
+offset_top = 36.0
+offset_right = 864.0
+offset_bottom = 564.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("Transicao")
+
+[node name="Mesa" parent="." instance=ExtResource("5")]
+
+[node name="Caderno" parent="." instance=ExtResource("6")]
+
+[node name="Resultado" parent="." instance=ExtResource("Resultado")]
+visible = false
+
+[node name="Quadro" parent="." instance=ExtResource("Quadro")]
+visible = false

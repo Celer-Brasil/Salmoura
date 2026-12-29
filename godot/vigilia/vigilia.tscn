@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vigilia/vigilia.gd" id="1"]
+[ext_resource type="PackedScene" path="res://interface/panorama.tscn" id="2"]
+[ext_resource type="Script" path="res://jogo/audio.gd" id="3"]
+[ext_resource type="Script" path="res://vigilia/chamada.gd" id="4"]
+[ext_resource type="Resource" path="res://vigilia/neblina.tres" id="neblina"]
+[ext_resource type="Resource" path="res://vigilia/baixio.tres" id="baixio"]
+[ext_resource type="Resource" path="res://vigilia/rede.tres" id="rede"]
+[ext_resource type="Resource" path="res://vigilia/escuma.tres" id="escuma"]
+[ext_resource type="Resource" path="res://vigilia/aurora.tres" id="aurora"]
+
+[node name="Vigilia" type="Control"]
+offset_right = 1024.0
+offset_bottom = 600.0
+script = ExtResource("1")
+chamadas = Array[ExtResource("4")]([ExtResource("neblina"), ExtResource("baixio"), ExtResource("rede"), ExtResource("escuma"), ExtResource("aurora")])
+
+[node name="Panorama" parent="." instance=ExtResource("2")]
+show_behind_parent = true
+
+[node name="Efeitos" type="Node" parent="."]
+script = ExtResource("3")

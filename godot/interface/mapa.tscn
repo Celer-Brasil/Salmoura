@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interface/mapa.gd" id="1"]
+
+[node name="Mapa" type="Control"]
+offset_right = 1024.0
+offset_bottom = 600.0
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="lanterna" type="Control" parent="."]
+layout_mode = 0
+offset_left = 417.0
+offset_top = 94.0
+offset_right = 607.0
+offset_bottom = 148.0
+mouse_filter = 2
+
+[node name="vigia" type="Control" parent="."]
+layout_mode = 0
+offset_left = 417.0
+offset_top = 151.0
+offset_right = 607.0
+offset_bottom = 205.0
+mouse_filter = 2
+
+[node name="radio" type="Control" parent="."]
+layout_mode = 0
+offset_left = 417.0
+offset_top = 208.0
+offset_right = 607.0
+offset_bottom = 262.0
+mouse_filter = 2
+
+[node name="atrio" type="Control" parent="."]
+layout_mode = 0
+offset_left = 417.0
+offset_top = 265.0
+offset_right = 607.0
+offset_bottom = 319.0
+mouse_filter = 2
+
+[node name="cartas" type="Control" parent="."]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 265.0
+offset_right = 211.0
+offset_bottom = 319.0
+mouse_filter = 2
+
+[node name="arquivo" type="Control" parent="."]
+layout_mode = 0
+offset_left = 219.0
+offset_top = 265.0
+offset_right = 409.0
+offset_bottom = 319.0
+mouse_filter = 2
+
+[node name="oficina" type="Control" parent="."]
+layout_mode = 0
+offset_left = 615.0
+offset_top = 265.0
+offset_right = 805.0
+offset_bottom = 319.0
+mouse_filter = 2
+
+[node name="bombas" type="Control" parent="."]
+layout_mode = 0
+offset_left = 813.0
+offset_top = 265.0
+offset_right = 1003.0
+offset_bottom = 319.0
+mouse_filter = 2
+
+[node name="maquinas" type="Control" parent="."]
+layout_mode = 0
+offset_left = 417.0
+offset_top = 322.0
+offset_right = 607.0
+offset_bottom = 376.0
+mouse_filter = 2
+
+[node name="corredor" type="Control" parent="."]
+layout_mode = 0
+offset_left = 417.0
+offset_top = 379.0
+offset_right = 607.0
+offset_bottom = 433.0
+mouse_filter = 2
+
+[node name="alojamento" type="Control" parent="."]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 379.0
+offset_right = 372.0
+offset_bottom = 433.0
+mouse_filter = 2
+
+[node name="galpao" type="Control" parent="."]
+layout_mode = 0
+offset_left = 652.0
+offset_top = 379.0
+offset_right = 842.0
+offset_bottom = 433.0
+mouse_filter = 2
+
+[node name="Pistas" type="Control" parent="."]
+offset_left = 611.0
+offset_top = 515.0
+offset_right = 777.0
+offset_bottom = 569.0
+mouse_filter = 2
+
+[node name="Voltar" type="Control" parent="."]
+offset_left = 793.0
+offset_top = 515.0
+offset_right = 976.0
+offset_bottom = 569.0
+mouse_filter = 2

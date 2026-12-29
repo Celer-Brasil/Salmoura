@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/sfx.gd" id="sfx"]
+
+[resource]
+resource_name = "Coleta"
+script = ExtResource("sfx")
+priority = 4
+protect_ms = 110
+tones = Array[Vector2i]([Vector2i(587, 60), Vector2i(784, 60), Vector2i(1175, 110)])

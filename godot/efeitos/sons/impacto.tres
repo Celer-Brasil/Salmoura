@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/sfx.gd" id="sfx"]
+
+[resource]
+resource_name = "Impacto"
+script = ExtResource("sfx")
+priority = 6
+protect_ms = 110
+tones = Array[Vector2i]([Vector2i(220, 40), Vector2i(140, 70), Vector2i(95, 90)])

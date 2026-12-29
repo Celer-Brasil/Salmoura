@@ -1,0 +1,54 @@
+[gd_scene format=4]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_88iem"]
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+roughness = 0.85
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_8ddvl"]
+_surfaces = [{
+"aabb": AABB(-0.06, -0.06, -0.06, 0.12, 0.12, 0.12),
+"attribute_data": PackedByteArray("//Cv///wr///8K////Cv///wr///8K////Cv///wr///8K////Cv///wr///8K////Cv///wr///8K////Cv/w=="),
+"bone_aabbs": [AABB(-0.06, -0.06, -0.06, 0.12, 0.12, 0.120009996)],
+"format": 34359745551,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0A"),
+"primitive": 3,
+"skin_data": PackedByteArray("AAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAA=="),
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("AAAAAAAAAACPwnU9AAAAAAAAAACPwnW9AAAAAArXI7wAAACAAAAAAArXIzwAAACAj8J1vQAAAAAAAACAj8J1PQAAAAAAAACAAAAAAArXI7wAAACAAAAAAArXIzwAAACAAAAAAAAAAAAK1yM8AAAAAAAAAAAK1yO8AAAAAI/Cdb0AAACAAAAAAI/CdT0AAACACtcjvAAAAAAAAACACtcjPAAAAAAAAACAAAAAAI/Cdb0AAACAAAAAAI/CdT0AAACA////f/9//7////9//3//v////3//f/+/////f/9//7//f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP///3//f/+/////f/9//7////9//3//v////3//f/+//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AIA=")
+}]
+
+[sub_resource type="Skin" id="Skin_m6084"]
+bind_count = 1
+bind/0/name = &""
+bind/0/bone = 0
+bind/0/pose = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_07mb6"]
+
+[node name="Brilho" type="Node3D" unique_id=1775777580]
+
+[node name="Esqueleto" type="Skeleton3D" parent="." unique_id=1101574638]
+bones/0/name = "raiz"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/0/skin_scale = Vector3(1, 1, 1)
+
+[node name="Modelo" type="MeshInstance3D" parent="Esqueleto" unique_id=1063877048]
+material_override = SubResource("StandardMaterial3D_88iem")
+mesh = SubResource("ArrayMesh_8ddvl")
+skin = SubResource("Skin_m6084")
+skeleton = NodePath("..")
+metadata/dupla_face = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+metadata/faces_emissivas = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1842710094]
+libraries/ = SubResource("AnimationLibrary_07mb6")

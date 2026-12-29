@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interface/painel.gd" id="1"]
+
+[node name="Painel" type="Control"]
+offset_right = 1024.0
+offset_bottom = 600.0
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Sair" type="Control" parent="."]
+layout_mode = 1
+offset_left = 6.0
+offset_top = 16.0
+offset_right = 154.0
+offset_bottom = 128.0
+mouse_filter = 2
+
+[node name="Vigor" type="Control" parent="."]
+layout_mode = 1
+offset_left = 12.0
+offset_top = 129.0
+offset_right = 146.0
+offset_bottom = 187.0
+mouse_filter = 2
+
+[node name="Mapa" type="Control" parent="."]
+layout_mode = 1
+offset_left = 2.0
+offset_top = 192.0
+offset_right = 158.0
+offset_bottom = 368.0
+mouse_filter = 2
+
+[node name="Direcional" type="Control" parent="."]
+layout_mode = 1
+offset_left = 2.0
+offset_top = 376.0
+offset_right = 158.0
+offset_bottom = 576.0
+mouse_filter = 2
+
+[node name="Itens" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+offset_left = -154.0
+offset_top = 16.0
+offset_right = -6.0
+offset_bottom = 128.0
+mouse_filter = 2
+
+[node name="Municao" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+offset_left = -151.0
+offset_top = 129.0
+offset_right = -9.0
+offset_bottom = 187.0
+mouse_filter = 2
+
+[node name="Esquiva" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+offset_left = -154.0
+offset_top = 188.0
+offset_right = -6.0
+offset_bottom = 280.0
+mouse_filter = 2
+
+[node name="Mira" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+offset_left = -154.0
+offset_top = 283.0
+offset_right = -6.0
+offset_bottom = 417.0
+mouse_filter = 2
+
+[node name="Acao" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+offset_left = -154.0
+offset_top = 425.0
+offset_right = -6.0
+offset_bottom = 575.0
+mouse_filter = 2

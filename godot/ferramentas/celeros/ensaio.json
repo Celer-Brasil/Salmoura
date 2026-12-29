@@ -1,0 +1,5 @@
+{
+  "name": "SalmouraEnsaio",
+  "packageName": "local.c3d.salmouraensaio",
+  "scenes": ["res://salas", "res://interface/desafios", "res://vigilia/vigilia.tscn", "res://linha/linha.tscn", "res://linha/trechos"]
+}

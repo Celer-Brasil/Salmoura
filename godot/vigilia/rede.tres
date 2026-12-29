@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://vigilia/chamada.gd" id="1"]
+
+[resource]
+resource_name = "Rede"
+script = ExtResource("1")
+hora = "23h40"
+pedido = "Uma rede prendeu dois botes. O Brasa vai cortar a malha no seu sinal."
+retorno = "Os botes estão livres. Recolhemos os pescadores e até o cachorro."
+pessoas = 5
+sequencia = Array[int]([3, 3, 1, 2])
+pulso = 510
+intervalo = 260

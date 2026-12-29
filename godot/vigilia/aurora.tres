@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://vigilia/chamada.gd" id="1"]
+
+[resource]
+resource_name = "Aurora"
+script = ExtResource("1")
+hora = "05h32"
+pedido = "O rádio vai apagar. Traga o resto do comboio antes da maré virar."
+retorno = "Atracamos. Lia desenhou um sol no vidro da cabine. É para você, Dalva."
+pessoas = 7
+sequencia = Array[int]([1, 3, 2, 1, 2, 3])
+pulso = 400
+intervalo = 190

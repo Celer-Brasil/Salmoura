@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interface/pagina.gd" id="1"]
+
+[node name="Menu" type="Control"]
+offset_right = 1024.0
+offset_bottom = 600.0
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Marca" type="Control" parent="."]
+offset_left = 46.0
+offset_top = 98.0
+offset_right = 514.0
+offset_bottom = 252.0
+mouse_filter = 2
+
+[node name="Sair" type="Control" parent="."]
+offset_left = 26.0
+offset_top = 24.0
+offset_right = 153.0
+offset_bottom = 76.0
+mouse_filter = 2
+
+[node name="Jogar" type="Control" parent="."]
+offset_left = 46.0
+offset_top = 412.0
+offset_right = 290.0
+offset_bottom = 466.0
+mouse_filter = 2
+
+[node name="Novo" type="Control" parent="."]
+offset_left = 46.0
+offset_top = 484.0
+offset_right = 290.0
+offset_bottom = 538.0
+mouse_filter = 2
+
+[node name="Visita" type="Control" parent="."]
+offset_left = 303.0
+offset_top = 412.0
+offset_right = 535.0
+offset_bottom = 466.0
+mouse_filter = 2
+
+[node name="Treino" type="Control" parent="."]
+offset_left = 303.0
+offset_top = 484.0
+offset_right = 535.0
+offset_bottom = 538.0
+mouse_filter = 2
+
+[node name="Rodape" type="Control" parent="."]
+offset_left = 46.0
+offset_top = 546.0
+offset_right = 566.0
+offset_bottom = 584.0
+mouse_filter = 2

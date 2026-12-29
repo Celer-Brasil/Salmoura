@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/leitura.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "Livro de bordo"
+texto = "Cargas de sal. 14 h, {cofre3} sacos. 05 h, {cofre1} sacos. 11 h, {cofre2} sacos. A combinação segue a ordem das entregas, da primeira à última."
