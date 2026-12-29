@@ -12,6 +12,8 @@
 
 Salmoura is a fixed-camera adventure in Brazilian Portuguese. The same 12 rooms and 17 puzzles run in **Godot 4.8** on desktop and through the **C3D** engine on the Guition S31 handheld.
 
+**[Download Salmoura](https://github.com/Celer-Brasil/Salmoura/releases/latest)** for Linux x86-64, the portable Godot project or the offline Guition S31 package. On the S31, you can also search for **SalmouraGodot** in the [CelerOS Store](docs/HUB.md).
+
 ## Play in Godot
 
 Install [Godot 4.8](https://github.com/godotengine/godot/releases/tag/4.8-stable) and Git. Clone with submodules to get the editor plugin and engine together.

@@ -50,7 +50,7 @@ export C3D_PYTHON="$PWD/.venv/bin/python"
 "$C3D_PYTHON" godot/ferramentas/compilar.py
 ```
 
-The output is the complete folder `build/SalmouraGodot/`. The package exceeds the current Store size limits and needs a microSD card. It retains the package ID `local.c3d.salmouragodot` for existing saves. Compiling does not connect to a board. Review the [device workflow](../godot/GUIA.md#executar-na-s31-pelo-editor) before installing.
+The output is the complete folder `build/SalmouraGodot/`. This offline package includes all rooms on the microSD. The [Store edition](HUB.md) downloads the same data over Wi-Fi on first launch. It retains the package ID `local.c3d.salmouragodot` for existing saves. Compiling does not connect to a board. Review the [device workflow](../godot/GUIA.md#executar-na-s31-pelo-editor) before installing.
 
 ## Portable Godot project
 

@@ -12,6 +12,8 @@
 
 Salmoura é uma aventura de câmeras fixas em português brasileiro. As mesmas 12 salas e os 17 desafios rodam no **Godot 4.8** no computador e no motor **C3D** na Guition S31.
 
+**[Baixe Salmoura](https://github.com/Celer-Brasil/Salmoura/releases/latest)** para Linux x86-64, o projeto portátil do Godot ou o pacote offline da Guition S31. Na S31, você também pode buscar **SalmouraGodot** na [Loja do CelerOS](docs/HUB.md).
+
 ## Jogar no Godot
 
 Instale o [Godot 4.8](https://github.com/godotengine/godot/releases/tag/4.8-stable) e o Git. Clone com os submódulos para baixar o motor e o plugin do editor juntos.

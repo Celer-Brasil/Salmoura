@@ -1054,7 +1054,7 @@ quando reutiliza um fundo. C3D e Farol executam a
 renderização e operações de geometria nativas. Scripts arbitrários do
 Godot ficam fora da conversão.
 
-O pacote ultrapassa limites de tamanho da Loja. Para teste local,
+A exportação completa inclui os dados para jogar offline. Na Loja, procure **SalmouraGodot**. Essa edição baixa os dados da ilha no primeiro uso. Para teste local,
 confira o destino pelo celerctl e instale **a pasta completa**. A operação
 sincroniza `/sd/apps/SalmouraGodot` e encerra o aplicativo atual.
 
