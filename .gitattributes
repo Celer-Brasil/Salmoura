@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+*.gd text eol=lf
+*.gdshader text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.depth binary
+*.png binary
+*.glb binary
+godot/fundos/** linguist-generated
