@@ -5,6 +5,8 @@ const fs = require("fs"), path = require("path"), vm = require("vm");
 const dir = process.argv[2], out = process.argv[3], ARENA = +process.argv[4];
 let view = -1, clock = 0, touches = [], log = [], frames = 0, store = {}, objs = {}, prints = [], room = "", texts = [];
 const assert = require("node:assert/strict");
+const hub = process.argv[5] === "hub";
+const dataDir = hub ? process.argv[6] : dir;
 const scene = process.argv[5] === "ensaio" ? JSON.parse(process.argv[6]) : null;
 const visit = process.argv[5] === "visita";
 const practice = process.argv[5] === "treino";
@@ -23,8 +25,8 @@ const S = {
             assert.ok(fs.existsSync(file));
             return handle=2;
         }
-        const start = (ARENA + fs.statSync(dir + "/models.bin").size + 63) & ~63;
-        for (const name of [...Object.keys(index.rooms),"alagada"]) assert.ok(start + fs.statSync(dir + "/" + name + ".bin").size <= ((kb*1024-140*138*2)&~63), name);
+        const start = (ARENA + fs.statSync(dataDir + "/models.bin").size + 63) & ~63;
+        for (const name of [...Object.keys(index.rooms),"alagada"]) assert.ok(start + fs.statSync(dataDir + "/" + name + ".bin").size <= ((kb*1024-140*138*2)&~63), name);
         return handle=1;
     },
     nativeFree(h) { assert.equal(handle,h); handle=0; objs={}; },
@@ -33,6 +35,10 @@ const S = {
         return true;
     },
     nativeLoadFile: (h, off, f) => {
+        if (hub) {
+            assert.equal(path.dirname(f), "/sd/SalmouraGodot");
+            f = path.join(dataDir, path.basename(f));
+        }
         if (h===2) {
             assert.equal(off,1664*1024);
             assert.equal(path.basename(f),"panorama.bin");
@@ -245,7 +251,7 @@ plan.push(
     () => {
         assert.ok(texts.includes("Você chegou   /   CARTAS"));
         assert.ok(!Object.values(objs).some(o=>o.mesh===id("rota")));
-        if (!visit) assert.ok(!JSON.parse(store.jogo).route);
+        if (!visit) assert.ok(!JSON.parse(hub ? ctx.FS.readTextFile(ctx.FS.appData()+"campanha.json") : store.jogo).route);
         return true;
     },
     go(7.25,5.05),...read(2),go(1.9,1.52),act,
@@ -390,6 +396,7 @@ function bot() {
 }
 let ended = 0;
 const ctx = { System: S, Storage: { get: (k, d) => k in store ? store[k] : d, set: (k, v) => { assert.ok(!visit && !practice && v.length < 4000); store[k] = String(v); }, remove: k => { assert.ok(!visit && !practice); delete store[k]; } }, Math, JSON, console };
+if (hub) Object.assign(ctx, require("../../../tools/testar_hub.js")(dir, dataDir));
 if (scene) {
     delete ctx.Storage;
     assert.equal(/campaignStorage|campanha\.json|\bStorage\b|\bFS\b/.test(fs.readFileSync(dir+"/main.js","utf8")),false);
@@ -452,5 +459,6 @@ if (!practice) {
     assert.ok(texts.includes("Porta   /   CORREDOR"));
     assert.ok(texts.includes("Escada   /   MÁQUINAS"));
     assert.equal(store.jogo,visit ? previous : undefined);
+    if (hub) assert.ok(!ctx.FS.exists(ctx.FS.appData()+"campanha.json"));
 }
 console.log(visit ? "OK: visita ate o resgate sem gravar em" : practice ? "OK: treino com gamepad e save anterior em" : "OK: jogo completo em", Math.round(clock / 1000), "s simulados,", frames, "quadros,", log.length, "chamadas.");
