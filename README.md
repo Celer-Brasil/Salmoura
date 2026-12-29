@@ -1,53 +1,68 @@
-# Salmoura
+![Salmoura · Estação de Marés · Ilhéu Raso, 1963](docs/images/salmoura.png)
 
-Jogo de exploração em terceira pessoa feito no Godot 4.8. Leve Dalva do
-Galpão ao farol, investigue a tripulação e abra caminho para o resgate.
+<p align="center">
+  <b>English</b> · <a href="README.pt-BR.md">Português do Brasil</a>
+</p>
+<p align="center">
+  <a href="https://github.com/Celer-Brasil/Salmoura/actions/workflows/godot.yml"><img alt="Editor and campaign tests" src="https://github.com/Celer-Brasil/Salmoura/actions/workflows/godot.yml/badge.svg?branch=main"></a>
+  &nbsp; <a href="#play-in-godot">Play</a> · <a href="#inside-the-station">Screenshots</a> · <a href="docs/BUILD.md">Build</a> · <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-## Abrir o projeto
+**The lighthouse has gone dark. Six people worked the last shift.** As Dalva Reis, follow their trail through a flooded tide station. Decipher radio signals, drain the pump room and turn the beam back on. Then find a way back to the boat.
 
-Clone com `--recurse-submodules`. Se já tem o clone, execute na raiz
+Salmoura is a fixed-camera adventure in Brazilian Portuguese. The same 12 rooms and 17 puzzles run in **Godot 4.8** on desktop and through the **C3D** engine on the Guition S31 handheld.
+
+## Play in Godot
+
+Install [Godot 4.8](https://github.com/godotengine/godot/releases/tag/4.8-stable) and Git. Clone with submodules to get the editor plugin and engine together.
 
 ```sh
-git submodule update --init --recursive
+git clone --recurse-submodules https://github.com/Celer-Brasil/Salmoura.git
+cd Salmoura
 godot --editor --path godot
 ```
 
-Abra [godot/project.godot](godot/project.godot). **F5** inicia a campanha.
-Em **Projeto → Ferramentas → Salmoura - Navegador de salas**, procure
-`bote`, selecione o Galpão e clique em **Ensaiar no computador**. Esse
-ensaio usa a cena como no **F6** e preserva o progresso da campanha.
+You can also import [godot/project.godot](godot/project.godot) in the Project Manager. Press **F5** and choose **Novo jogo** to begin. To try one room without touching your save, open [Galpão](godot/salas/galpao.tscn) and press **F6**.
 
-As [12 salas](godot/salas/), os [desafios](godot/interface/desafios/) e
-os fundos estão no jogo. O [guia](godot/GUIA.md) explica como editar
-colisões, navegação e câmeras. Os saves continuam na pasta de usuário
-`Celer/SalmouraGodot` e o pacote S31 mantém `local.c3d.salmouragodot`.
+> Already cloned the repository? Run `git submodule update --init --recursive`. GitHub’s **Download ZIP** omits C3D. On Windows, [enable symbolic links before cloning](docs/BUILD.md#checkout).
 
-## Motor e exportação
+| Move | Aim | Interact or fire | Dodge | Inventory · Map · Clues |
+| :---: | :---: | :---: | :---: | :---: |
+| WASD / arrows · Shift to run | Q | E or Space | C | I · M · X |
 
-O [submódulo C3D](C3D/) fornece o motor nativo, o compilador e o addon.
-`godot/addons/c3d_fixed` é um link simbólico para a mesma revisão que gera o
-pacote da placa. Use um sistema de arquivos com suporte a links simbólicos.
-Para distribuir o projeto sem Git, use o [ZIP portátil](godot/GUIA.md#compilar-a-partir-dos-repositórios).
+Touch and gamepad controls are supported. [Control reference in Portuguese](godot/GUIA.md#personalizar-os-controles)
 
-Para atualizar a C3D, escolha uma revisão já disponível no repositório
-do motor, faça checkout dentro de `C3D/`, valide o projeto e registre o
-novo ponteiro com `git add C3D`. Ao trocar a revisão do jogo, sincronize
-com `git submodule update --init --recursive`.
+## Inside the station
 
-- **Linux** usa apenas o Godot e os modelos de exportação 4.8. Execute
-  `mkdir -p build` e `godot --headless --path godot --export-release Linux "$PWD/build/Salmoura.x86_64"`.
-- **Guition S31** usa o [SDK CelerOS](https://github.com/Celer-Brasil/CelerOS)
-  ao lado deste clone ou em `CELEROS_DIR`. Siga o
-  [guia de compilação](godot/GUIA.md#compilar-a-partir-dos-repositórios).
-  O pacote em `build/SalmouraGodot` exige microSD. A compilação local não instala nada na placa.
+| [Átrio](godot/salas/atrio.tscn) | [Bombas](godot/salas/bombas.tscn) |
+|:---:|:---:|
+| ![Dalva at the compass rose in the tiled atrium](docs/images/atrio.png) | ![A spiked creature approaches Dalva in the flooded pump room](docs/images/bombas.png) |
+| Find your bearings between camera cuts. | Watch the water as you approach the pumps. |
 
-## Testes sem hardware
+| [Ótica do farol](godot/interface/desafios/otica.tscn) | [Linha de Vida](godot/linha/linha.tscn) |
+|:---:|:---:|
+| ![Mirrors directing a beam toward a lens](docs/images/otica.png) | ![A rescue line arcs over a boat in the moonlight](docs/images/linha.png) |
+| Rotate mirrors to guide the beam into the lens. | Pick an angle and cast a line to the boat. |
 
-Execute `bash tools/verificar.sh` com Python 3, Node.js e Godot 4.8.
-A verificação confere os recursos, abre o plugin em uma cópia temporária
-e simula a campanha até o resgate. Para validar também o adaptador S31,
-gere o pacote e execute `godot/testes/rodar.sh` com o SDK configurado.
+## Explore the project
 
-O histórico inicial foi extraído de `projects/Salmoura` no CelerOS-OpenApps.
-A versão de referência da migração para Godot é 0.27.0.
-Consulte a [licença](LICENSE).
+Open **Project → Tools → Salmoura - Navegador de salas** and search for `bote`. Preview the warehouse cameras, open the scenery or choose **Ensaiar no computador** to play the room. The editor uses the 29 backgrounds included in the project.
+
+<details>
+<summary>See the room browser in Godot</summary>
+
+![The room browser with Galpão selected and its boat in view](docs/images/navegador.png)
+
+</details>
+
+| I want to… | Start here |
+|---|---|
+| Change a route or a camera | [Room logic](godot/salas/) · [Scenery](godot/cenarios/) · [Props](godot/objetos/) |
+| Animate Dalva or a creature | [Actors](godot/atores/) · [Effects](godot/efeitos/) |
+| Edit the campaign or design a puzzle | [Tower data](godot/jogo/torre.tres) · [Puzzle scenes](godot/interface/desafios/) |
+| Build for Linux or the Guition S31 | [Build guide](docs/BUILD.md) · [C3D](https://github.com/Celer-Brasil/C3D) · [CelerOS](https://github.com/Celer-Brasil/CelerOS) |
+| Test a change | [Contributing](CONTRIBUTING.md) · [Game tests](godot/testes/) · [Editor tests](tools/testar_editor.py) |
+
+The [authoring guide](godot/GUIA.md) is in Portuguese and includes campaign spoilers.
+
+Salmoura began in [CelerOS Open Apps](https://github.com/Celer-Brasil/CelerOS-OpenApps). Its history now lives here. [GNU GPL v3](LICENSE)
