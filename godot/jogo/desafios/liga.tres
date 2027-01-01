@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "LIGA DE BRONZE"
+instrucao = "Distribua todas as barras entre dois pratos de mesmo peso."
+resposta = "A balança abre o molde de uma chave. Falta cravar os rebites na bigorna a leste."

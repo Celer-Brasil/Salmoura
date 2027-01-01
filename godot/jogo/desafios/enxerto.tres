@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "BANCO DE SEMENTES"
+instrucao = "Separe as três espécies. Mova a semente de cima de cada tubo."
+resposta = "A seiva alimenta o primeiro circuito do correio. O segundo depende da Cúpula."

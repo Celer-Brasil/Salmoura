@@ -27,7 +27,7 @@ def check_resources():
     rooms = {p.stem for p in (ROOT/"salas").glob("*.tscn")}
     puzzles = {p.stem for p in (ROOT/"jogo/desafios").glob("*.tres")}
     check(rooms == {p.stem for p in (ROOT/"cenarios").glob("*.tscn")}, "Cada sala precisa de um cenario")
-    check(len(rooms) == 12 and len(puzzles) == 17, "Confira as salas e os desafios")
+    check(len(rooms) == 23 and len(puzzles) == 36, "Confira as salas e os desafios")
     check(puzzles == {p.stem for p in (ROOT/"interface/desafios").glob("*.tscn")},
           "As pranchas e as fichas de desafio devem corresponder")
     return rooms
@@ -60,8 +60,8 @@ def check_plates(rooms):
             count += 1
     actual = {p for p in base.rglob("*") if p.suffix in (".json", ".png", ".depth")}
     check(actual == expected, f"Arquivos de fundo sem uso: {sorted(actual-expected)}")
-    check(count == 29, "Confira o numero de vistas incluindo as bombas alagadas")
-    print(f"OK: recursos locais, {len(rooms)} salas, 17 desafios e {count} fundos com profundidade")
+    check(count == 51, "Confira o numero de vistas incluindo as bombas alagadas")
+    print(f"OK: recursos locais, {len(rooms)} salas, 36 desafios e {count} fundos com profundidade")
 
 
 if __name__ == "__main__":

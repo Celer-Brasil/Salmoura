@@ -1,7 +1,6 @@
 extends SceneTree
 ## Visita portas e interacoes reais. Posiciona a jogadora junto ao ponto, sem simular o percurso a pe.
 
-const ROTAS = preload("mecanismos.gd").ROTAS
 var jogo
 var resolvidos := {}
 var salas := {}
@@ -69,8 +68,10 @@ func usar(nome: String) -> void:
 		cabo.comando(0,5)
 	if jogo.mesa.visible:
 		var id: String = jogo.mesa.regra.id
-		var passos = ROTAS[id]
+		var passos = preload("mecanismos.gd").solucao(id,jogo.torre)
 		for j in len(passos):
+			if id == "pulso":
+				jogo.mesa.regra.avancar(jogo.torre.sal.alvos[j])
 			var indice := int(passos[j])
 			var tela: Dictionary = jogo.mesa.prancha.painel.tela
 			if tela.discos:
@@ -129,10 +130,63 @@ func executar() -> void:
 	await usar("dobradura")
 	assert("dobradura" in jogo.feitos)
 	await usar("rumo")
+	await ir("salina")
+	assert(jogo.progressao.bloqueio(jogo.campanha.estado(),"sonar","") != "")
+	await usar("cristais")
+	await usar("mosaico")
+	await ir("sonar")
+	await usar("ecos")
+	var carga: int = jogo.municao
+	assert(jogo.progressao.bloqueio(jogo.campanha.estado(),"sinos","")!="")
+	await usar("pulso")
+	assert(jogo.municao==carga+jogo.progressao.carga_socorro and "cantil" in jogo.mochila)
+	await ir("sinos")
+	assert(jogo.progressao.bloqueio(jogo.campanha.estado(),"velorio","")!="")
+	await usar("sineiro")
+	await usar("dobre")
+	await ir("velorio")
+	assert(not jogo.outra.estado.ativa and jogo.progressao.bloqueio(jogo.campanha.estado(),"cripta","")!="")
+	await usar("vigilia_fria")
+	await usar("velas")
+	await ir("cripta")
+	await usar("lista")
+	await usar("lacres")
+	verificar_gravacao()
+	await ir("velorio")
+	await ir("sinos")
+	await ir("sonar")
+	await ir("salina")
+	await ir("cartas")
 	await ir("arquivo")
 	await ir("atrio")
 	await ir("oficina")
 	await usar("tubos")
+	await ir("doca")
+	assert(jogo.progressao.bloqueio(jogo.campanha.estado(),"aquario","")!="")
+	await usar("amarras")
+	await usar("carga")
+	await ir("aquario")
+	await usar("cardume")
+	await usar("mergulho")
+	await ir("cupula")
+	await usar("orbita")
+	await usar("sextante")
+	assert(jogo.progressao.bloqueio(jogo.campanha.estado(),"telegrafo","")!="")
+	await ir("aquario")
+	await ir("doca")
+	await ir("fundicao")
+	await usar("liga")
+	await usar("malho")
+	await ir("estufa")
+	await usar("viveiro")
+	await usar("enxerto")
+	await ir("telegrafo")
+	await usar("fita")
+	await usar("ondas")
+	await ir("cupula")
+	await ir("aquario")
+	await ir("doca")
+	await ir("oficina")
 	await ir("bombas")
 	assert(jogo.sala.variant == "alagada")
 	await usar("tanques")
@@ -178,6 +232,6 @@ func executar() -> void:
 	await usar("bote")
 	assert(jogo.feitos.has("fim"))
 	assert(arquivo.apagar(caminho_save) and arquivo.apagar(caminho_save+".bak"))
-	assert(resolvidos.size() == 17 and salas.size() == 12 and cortes == 27)
-	print("OK: GDScript ate o resgate, 12 salas, 27 cameras, 17 desafios e duas variantes das bombas")
+	assert(resolvidos.size() == 36 and salas.size() == 23 and cortes == 49)
+	print("OK: GDScript ate o resgate, 23 salas, 49 cameras, 36 desafios e duas variantes das bombas")
 	quit()

@@ -6,7 +6,7 @@
         if (mode === "transicao") { transitionFrame(ms); return true; }
         if (mode === "jogo" && !message) movement.update(pad, g.data.views[g.current], ms);
         else movement.reset();
-        if (preview && preview.board) return preview.input();
+        if (preview && preview.board) return preview.input(ms);
         if (mode === "titulo") {
             title.frame(ms,pad.tap);
             return titleInput();
@@ -27,7 +27,7 @@
                 mode="titulo"; watch=null; titleAt=0; titleButtons();
             }
         } else if (mode === "torre") {
-            puzzleInput();
+            puzzleInput(ms);
         } else if (mode === "mapa") {
             if (pad.back || pad.hitBag || UI.inside("Mapa","Voltar",pad.tap)) {
                 returnPage();
@@ -51,6 +51,16 @@
             if (pad.hitQuit) { if (preview) return false; if (state.life > 0) save(); mode = "titulo"; screenTitle(); return true; }
             if (!state.practice && (pad.map || pad.reset) && !hero.busy && !dodge.active()) { openMap(false); return true; }
             if (pad.hitBag && !hero.busy && !dodge.active()) { menuView = g.current; mare.suspend(); pauseHunt(true); sfx("tecla"); mode = "itens"; screenBag(); return true; }
+            // O mundo para por um instante no acerto. Guardar os toques desse intervalo.
+            if (freeze>0) {
+                freeze-=ms;
+                kept.hitAction=kept.hitAction || pad.hitAction;
+                kept.dodge=kept.dodge || pad.dodge;
+                frameHud(false); g.frame(0);
+                return true;
+            }
+            pad.hitAction=pad.hitAction || kept.hitAction; pad.dodge=pad.dodge || kept.dodge;
+            kept.hitAction=kept.dodge=false;
             tick(ms);
             if (mode === "jogo") { frameHud(false); if (!g.frame(ms)) throw new Error("O painel recusou o quadro 3D"); }
         } else if (mode === "bilhete") {

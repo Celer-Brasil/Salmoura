@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "FERRO EM BRASA"
+instrucao = "Martele seis rebites enquanto estiverem acesos."
+resposta = "Na chave aparece o desenho de uma folha. A porta leste da Estufa se abre."

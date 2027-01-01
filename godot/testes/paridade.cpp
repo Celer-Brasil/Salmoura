@@ -25,7 +25,7 @@ int main(int argc, char** argv) {
     return function(line) {
         var r=JSON.parse(line), action=r[1], won=false;
         if(!m || m.id!==r[0]) m=module.exports.create(r[0]);
-        if(action===-2) m.reset();
+        if(action<=-100) m.advance(-100-action); else if(action===-2) m.reset();
         else if(action===-1) m.undo();
         else won=m.play(action);
         var got=[won,m.a,m.from,m.used,m.error];

@@ -19,7 +19,7 @@
         } else throw Error("Cena de ensaio desconhecida");
         lastTime = S.millis();
     };
-    preview.input = function () {
+    preview.input = function (ms) {
         if (pad.back || pad.hitQuit) return false;
         if (solved) {
             if (pad.tap || pad.reset || pad.hitAction) {
@@ -28,7 +28,7 @@
             } else S.delay(20);
             return true;
         }
-        var result = desk.input(puzzle,pad), id = puzzle.id;
+        var result = desk.input(puzzle,pad,ms), id = puzzle.id;
         if (result === -1) return false;
         if (result === 2) {
             solved = true;

@@ -18,13 +18,19 @@ func testar() -> void:
 				sala = passo
 			assert(sala == b)
 			rotas += 1
-	assert(rotas == 144)
+	assert(rotas == 529)
+	assert(livro.caminho("cupula","estufa")==["aquario","doca","fundicao","estufa"])
+	jogo.feitos.sextante = true
+	jogo.feitos.enxerto = true
+	assert(livro.caminho("cupula","estufa")==["telegrafo","estufa"])
+	jogo.feitos.erase("sextante")
+	jogo.feitos.erase("enxerto")
 	jogo.apontar(Vector2(80,385),2,true,false)
 	jogo.comando(KEY_M)
 	jogo.apontar(Vector2(80,385),2,false,true)
 	assert(jogo.dedo == -1 and jogo.toque.is_zero_approx())
 	var carta = livro.mapa
-	assert(carta.dados.linhas.size() == 11)
+	assert(carta.dados.linhas.size() == 23)
 	for id in carta.dados.botoes:
 		assert(carta.get_node(id).get_rect() == carta.area(id))
 		for i in 4:
@@ -91,5 +97,5 @@ func testar() -> void:
 	jogo.resolver("tanques")
 	assert(jogo.efeitos.ondas.is_empty())
 	await process_frame
-	print("OK: 144 rotas, toque, cantil, pistas, maquete, retorno, efeitos e drenagem")
+	print("OK: 529 rotas, toque, cantil, pistas, maquete, retorno, efeitos e drenagem")
 	quit()

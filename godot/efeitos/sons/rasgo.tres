@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/sfx.gd" id="sfx"]
+
+[resource]
+resource_name = "Rasgo"
+script = ExtResource("sfx")
+priority = 3
+protect_ms = 572
+tones = Array[Vector2i]([Vector2i(830, 38), Vector2i(655, 45), Vector2i(498, 54), Vector2i(360, 68), Vector2i(214, 94), Vector2i(110, 168), Vector2i(65, 105)])
+transient = true
+duration_ms = 572
+start_hz = 830
+end_hz = 65
+noise = 0.47
+gain = 0.57

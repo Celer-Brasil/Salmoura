@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "SINETA DE MERGULHO"
+instrucao = "Some seu impulso à corrente para atingir cada profundidade."
+resposta = "Uma lente de navegação repousava no poço. Aplique a lente na Cúpula, pela porta leste."

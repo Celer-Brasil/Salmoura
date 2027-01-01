@@ -32,6 +32,18 @@ size = Vector3(1.88, 2, 0.82)
 [sub_resource type="BoxShape3D" id="box5"]
 size = Vector3(2.08, 2, 2.08)
 
+[sub_resource type="BoxShape3D" id="box6"]
+size = Vector3(0.3, 0.32, 0.3)
+
+[sub_resource type="BoxShape3D" id="box7"]
+size = Vector3(0.55, 0.33, 0.3)
+
+[sub_resource type="BoxShape3D" id="box8"]
+size = Vector3(0.3, 0.45, 0.45)
+
+[sub_resource type="BoxShape3D" id="box9"]
+size = Vector3(0.6, 0.88, 0.6)
+
 [node name="lanterna" type="Node3D"]
 script = ExtResource("room")
 title = "LANTERNA"
@@ -148,3 +160,19 @@ navigation_mesh = SubResource("nav")
 script = ExtResource("piso")
 
 [node name="Encontros" type="Node3D" parent="."]
+
+[node name="Barreira06" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(3.12, 0.16, -0.35)
+shape = SubResource("box6")
+
+[node name="Barreira07" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(3.6, 0.165, -0.35)
+shape = SubResource("box7")
+
+[node name="Barreira08" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(5.6, 0.225, -0.4)
+shape = SubResource("box8")
+
+[node name="Barreira09" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(8.95, 0.44, -2.6)
+shape = SubResource("box9")

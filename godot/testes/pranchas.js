@@ -19,10 +19,11 @@ function conferir(modulos,line) {
     comandos.length=0;
     if (!k.length) {
         mecanismo=modulos.torre.create(r[0]);
+        mecanismo.anotacao=r[6];
         mesa=modulos.mesa.create({});
         mesa.draw(mecanismo);
     } else {
-        status=mesa.input(mecanismo,{dx:k[0],dy:k[1],hitAction:k[2],tap:k[3]===-1?null:{x:k[3],y:k[4]}});
+        status=mesa.input(mecanismo,{dx:k[0],dy:k[1],hitAction:k[2],tap:k[3]===-1?null:{x:k[3],y:k[4]}},k[5]);
     }
     if (status!==r[2] || mecanismo.cursor!==r[3] || mecanismo.rodas.join()!==r[4].join()) throw Error("Entrada "+line.slice(0,120));
     if (!r[5].length) return;

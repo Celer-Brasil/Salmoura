@@ -75,5 +75,5 @@ func run() -> void:
 	for op in [0,0,0,1,1,1,0,0,0]:
 		ensaio.jogar(op)
 	assert(ensaio.venceu and sons==sos)
-	print("OK: 15 efeitos, uma voz, cantil, nove sinais do SOS na campanha e no ensaio, desfazer e recusa")
+	print("OK: 19 efeitos, uma voz, cantil, nove sinais do SOS na campanha e no ensaio, desfazer e recusa")
 	quit()

@@ -40,6 +40,15 @@ size = Vector3(1.04, 2, 1.04)
 [sub_resource type="BoxShape3D" id="box7"]
 size = Vector3(0.78, 2, 0.78)
 
+[sub_resource type="BoxShape3D" id="box8"]
+size = Vector3(0.6, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="box9"]
+size = Vector3(0.45, 0.6, 0.45)
+
+[sub_resource type="BoxShape3D" id="box10"]
+size = Vector3(0.62, 0.38, 0.62)
+
 [node name="cartas" type="Node3D"]
 script = ExtResource("room")
 title = "CARTAS"
@@ -128,6 +137,13 @@ spawn = Vector3(0.85, 0, -3.3)
 heading = 0
 key = &""
 
+[node name="salina" type="Marker3D" parent="Saidas"]
+position = Vector3(3.35, 0, -5.45)
+script = ExtResource("exit")
+destination = &"salina"
+spawn = Vector3(0.85, 0, -3.3)
+heading = 0
+
 [node name="Pontos" type="Node3D" parent="."]
 
 [node name="rota" type="Marker3D" parent="Pontos"]
@@ -157,3 +173,15 @@ navigation_mesh = SubResource("nav")
 script = ExtResource("piso")
 
 [node name="Encontros" type="Node3D" parent="."]
+
+[node name="Barreira08" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(5.2, 0.25, -0.35)
+shape = SubResource("box8")
+
+[node name="Barreira09" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(4.25, 0.3, -6.25)
+shape = SubResource("box9")
+
+[node name="Barreira10" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(5.25, 0.19, -6.25)
+shape = SubResource("box10")

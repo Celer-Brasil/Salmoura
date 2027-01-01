@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "BOIA NA NEBLINA"
+instrucao = "Encontre a boia. Cada sonda indica a distância em passos retos."
+resposta = "A boia envia energia ao Telégrafo. O outro cabo vem do banco de sementes da Estufa."

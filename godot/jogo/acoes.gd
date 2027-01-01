@@ -37,6 +37,34 @@ extends Resource
 @export_range(0.05,1,0.01,"suffix:m") var largura_tiro := 0.34
 @export_range(0,0.2,0.001) var abertura_tiro := 0.045
 
+@export_group("Ruído e escuta")
+## A mira reduz o alcance de detecção enquanto a criatura ainda não acordou.
+@export_range(0.25,1.0,0.05) var passo_leve := 0.50
+## A corrida denuncia Dalva mesmo sem contato visual, dentro deste raio relativo.
+@export_range(1.0,2.0,0.05) var eco_corrida := 1.25
+@export_range(1.0,5.0,0.1,"suffix:m") var distancia_pulso := 3.0
+@export var ecos: Dictionary[String,String] = {
+	"atrio":"Há passos na escada. Os seus pararam.",
+	"arquivo":"Três batidas dentro do fichário.",
+	"cartas":"Algo bate sob a mesa de cartas.",
+	"radio":"O alto-falante sussurra seu nome.",
+	"vigia":"Arranham o vidro pelo lado de fora.",
+	"lanterna":"Alguém bate na lente por dentro."
+}
+
+@export_group("A Outra")
+## 0 pede silêncio, 1 marca o chão para uma investida.
+@export var aparicoes: Dictionary[String,Array] = {
+	"galpao":[0], "cartas":[1,0], "salina":[0,1], "sonar":[1,1,0],
+	"sinos":[0,1,1], "cripta":[1,0,0,1],
+	"aquario":[0,0,1], "cupula":[1,0,1], "lanterna":[0,1,0]
+}
+@export_range(1500,3200,50,"suffix:ms") var tempo_reflexo := 2050
+@export_range(0.6,1.2,0.05,"suffix:m") var raio_reflexo := 1.05
+@export_range(1,15) var dano_reflexo := 8
+## Comece a esquiva dentro da marca após o clarão para ganhar um cartucho extra.
+@export_range(250,550,10,"suffix:ms") var janela_lampejo := 400
+
 @export_group("Perseguição")
 @export_range(1,12) var vida_crosta := 3
 @export_range(1,12) var vida_arraia := 2
@@ -46,6 +74,26 @@ extends Resource
 @export_range(10,720,1,"suffix:°/s") var giro_criatura := 110
 @export_range(0.5,4,0.01,"suffix:m") var inicio_golpe := 0.98
 @export_range(0.5,6,0.01,"suffix:m") var inicio_bote := 2.1
+
+@export_group("Reação aos disparos")
+## Acertar durante o aviso do golpe interrompe o ataque e soma este dano.
+@export_range(0,4) var dano_contragolpe := 1
+@export_range(0,1.5,0.01,"suffix:m") var empurrao := 0.22
+@export_range(0,1.5,0.01,"suffix:m") var empurrao_contragolpe := 0.62
+@export_range(0.5,8,0.1,"suffix:m/s") var velocidade_empurrao := 2.6
+## O quadro congela por um instante no acerto. Zero desliga.
+@export_range(0,200,1,"suffix:ms") var pausa_acerto := 44
+@export_range(0,300,1,"suffix:ms") var pausa_forte := 110
+## Com um ponto de vida o Crosta larga a cautela.
+@export_range(1,3,0.05) var pressa_furia := 1.75
+## Mirar a lanterna nos olhos da criatura encurta seus passos.
+@export_range(0.2,1,0.05) var passo_ofuscado := 0.60
+
+@export_group("Luz da estação")
+## Energia das luminárias em repouso, com a caçada por perto e com a Outra na sala.
+@export_range(0.1,1,0.0625) var energia_sala := 0.625
+@export_range(0.05,1,0.0625) var energia_falha := 0.25
+@export_range(0.05,1,0.0625) var energia_outra := 0.375
 
 @export_group("Contorno de obstáculos")
 ## Comprimento de cada consulta de visibilidade. A busca testa os dois lados.
@@ -216,6 +264,11 @@ func carga(s: Dictionary, agora: float) -> int:
 	return 12 - ceili(maxf(0.0,s.pronta-agora)*12.0/recarga)
 
 
+## Doze passos como na esquiva. Só acende por inteiro quando o tiro está livre.
+func carga_tiro(s: Dictionary, agora: float) -> int:
+	return 12 - ceili(maxf(0.0,s.pronto-agora)*12.0/intervalo_tiro)
+
+
 ## Guarda um toque ligeiramente antecipado. Perder a mira cancela a intencao.
 func gatilho(s: Dictionary, agora: float, pressionou: bool, alvo: bool, municao: int) -> bool:
 	if not alvo:
@@ -223,7 +276,10 @@ func gatilho(s: Dictionary, agora: float, pressionou: bool, alvo: bool, municao:
 		return false
 	if pressionou:
 		s.ate = agora + antecipar_tiro
-	if agora > s.ate or agora < s.pronto:
+	if agora > s.ate:
+		s.ate = -1.0
+		return false
+	if agora < s.pronto:
 		return false
 	s.ate = -1.0
 	if municao > 0:
@@ -293,6 +349,10 @@ func nascer(f: Dictionary, arraia: bool, ordem: int, raio: float) -> void:
 	f.hit = false
 	f.wake = false
 	f.side = 1.0
+	f.empurra = 0.0
+	f.contra = false
+	f.furia = false
+	f.ofusca = false
 
 
 # Interpolacao do percurso exportado entre duas amostras consecutivas.
@@ -309,10 +369,82 @@ func ronda(f: Dictionary, rota: Dictionary, dt: float) -> void:
 	f.ry = a[1] + (b[1]-a[1])*(t-i)
 
 
+## O aviso do golpe é também a abertura da criatura. Quem espera para atirar é recompensado.
 func ferir(f: Dictionary, dano: int) -> void:
+	f.contra = f.does == "ataca" and f.alerta
+	if f.contra:
+		dano += dano_contragolpe
+	f.empurra = empurrao_contragolpe if f.contra else empurrao
 	f.alerta = false
 	f.life = maxi(0,f.life-dano)
 	f.does = "dor" if f.life > 0 else "morta"
+	f.furia = f.life == 1 and not f.ray
+
+
+## Pausa dramática do acerto, em milissegundos.
+func pausa(f: Dictionary) -> int:
+	return pausa_forte if f.contra or f.life == 0 else pausa_acerto
+
+
+## Energia das luminárias em degraus de 1/16. Cada mudança refaz a tela inteira na S31.
+## A fase só anda sob perigo e não recomeça, para a tensão no limiar não piscar sem parar.
+func oscilar(s: Dictionary, ms: float, perigo: int, outra: bool) -> float:
+	if outra:
+		return energia_outra
+	if perigo < 3:
+		return energia_sala
+	s.fase += ms
+	if s.fase > 7200.0:
+		s.fase -= 7200.0
+	return energia_falha if s.fase > 6920.0 else energia_sala
+
+
+## Fase de escuta antes da visada. O ruido acorda a criatura, nunca autoriza um golpe.
+func perceber(f: Dictionary, d2: float, correndo: bool, mira: bool, t: Dictionary) -> bool:
+	if f.does != "espera":
+		if f.does != "morta" and d2 < distancia_pulso*distancia_pulso:
+			t.nivel = 3
+		return true
+	if f.wake:
+		return true
+	var limite: float = f.raio*f.raio
+	if correndo and not mira and d2 < limite*eco_corrida*eco_corrida:
+		f.wake = true
+		t.aviso = "Ouviram seus passos!"
+		t.restante = 1200.0
+		return true
+	if d2 >= limite:
+		return false
+	if mira and d2 >= limite*passo_leve*passo_leve:
+		t.nivel = maxi(1,t.nivel)
+		return false
+	t.nivel = maxi(2,t.nivel)
+	return true
+
+
+## Um unico pulso mesmo quando varios guardas se aproximam. Nao avanca em pausa.
+func escutar(t: Dictionary, ms: float, sala: String) -> String:
+	t.restante = maxf(0.0,t.restante-ms)
+	if t.restante == 0.0:
+		t.aviso = ""
+	t.intervalo = maxf(0.0,t.intervalo-ms)
+	if t.eco > 0.0:
+		t.eco -= ms
+		if t.eco <= 0.0 and t.nivel == 0 and not t.aviso and sala in ecos:
+			t.aviso = ecos[sala]
+			t.restante = 2350.0
+			t.intervalo = 900.0
+			return "batidas"
+	if t.nivel > 0 and t.intervalo == 0.0:
+		t.intervalo = 1150.0 if t.nivel == 3 else 2500.0
+		if t.nivel == 1:
+			t.aviso = "Passo leve   /   Não dispare"
+			t.restante = 1000.0
+		elif t.nivel == 2:
+			t.aviso = "Mire para andar em silêncio"
+			t.restante = 1100.0
+		return "pulso"
+	return ""
 
 
 func perseguir(f: Dictionary, dt: float, distancia: float, angulo: float, livre: bool, ms: float, fim: bool) -> void:
@@ -323,6 +455,9 @@ func perseguir(f: Dictionary, dt: float, distancia: float, angulo: float, livre:
 	if f.does == "morta":
 		return
 	if f.does == "dor":
+		var recua := minf(f.empurra,velocidade_empurrao*dt)
+		f.empurra -= recua
+		f.passo = -recua
 		if fim:
 			f.does = "anda"
 		return
@@ -336,7 +471,7 @@ func perseguir(f: Dictionary, dt: float, distancia: float, angulo: float, livre:
 			f.hit = f.acertou or not f.ray
 		if fim:
 			f.does = "anda"
-			f.wait = 900.0 if f.ray else 350.0
+			f.wait = 900.0 if f.ray else (120.0 if f.furia else 350.0)
 		return
 	if f.does == "espera":
 		if f.wake or (distancia < f.raio and livre):
@@ -356,3 +491,193 @@ func perseguir(f: Dictionary, dt: float, distancia: float, angulo: float, livre:
 	f.andar = true
 	if distancia > 0.8:
 		f.passo = (passo_arraia if f.ray else passo_crosta) * dt
+		if f.furia:
+			f.passo *= pressa_furia
+		elif f.ofusca and absf(angulo) < 0.9:
+			f.passo *= passo_ofuscado
+
+
+## A Outra. A mesma máquina de estados roda no Godot e no ES5 do aparelho.
+## A marca nasce no piso pisado por Dalva. A aparição não participa da colisão.
+func assombrar(s: Dictionary, sala: String, x: float, y: float, feitos: Dictionary, modo: String) -> void:
+	s.ativa = false
+	s.visivel = false
+	s.aviso = ""
+	s.som = ""
+	s.marco = "outra_"+sala
+	if modo in ["treino","visita"] or not aparicoes.has(sala) or feitos.has(s.marco):
+		return
+	if aparicoes[sala].size()==0:
+		return
+	if feitos.has("luz") and sala=="galpao":
+		return
+	s.ativa = true
+	s.sala = sala
+	s.ordem = aparicoes[sala]
+	s.vez = 0
+	s.falhas = 0
+	s.precisa = false
+	s.imune = false
+	s.etapa = 0
+	s.tempo = 0.0
+	s.ox = x
+	s.oy = y
+	s.px = x
+	s.py = y
+	s.cura = 0
+	s.dano = 0
+	s.bonus = 0
+	s.concluiu = false
+
+
+## 0 aguarda a travessia, 1 presságio, 2 gesto, 3 mergulho e resposta.
+func reflexo(s: Dictionary, ms: float, x: float, y: float, segura: bool, vida: int, municao: int) -> void:
+	s.som = ""
+	s.dano = 0
+	s.bonus = 0
+	s.cura = 0
+	s.concluiu = false
+	if not s.ativa:
+		return
+	var dx: float = x-s.ox
+	var dy: float = y-s.oy
+	var d2 := dx*dx+dy*dy
+	var passo: float = (x-s.px)*(x-s.px)+(y-s.py)*(y-s.py)
+	s.px = x
+	s.py = y
+	s.tempo += ms
+	if s.etapa==0:
+		if d2<1.21 or s.tempo<650.0:
+			return
+		s.etapa = 1
+		s.tempo = 0.0
+		s.som = "batidas"
+		s.aviso = "Seus passos continuam atrás de você."
+		if s.sala=="cartas":
+			s.aviso = "O vidro ficou com o seu reflexo."
+		elif s.sala=="sonar":
+			s.aviso = "O sonar conta dois corações."
+		elif s.sala=="sinos":
+			s.aviso = "O sino toca sem badalo."
+		elif s.sala=="cripta":
+			s.aviso = "Uma unha risca seu nome na pedra."
+		elif s.sala=="lanterna":
+			s.aviso = "A luz projeta duas Dalvas."
+		return
+	if s.etapa==1:
+		if s.tempo<1250.0:
+			return
+		s.etapa = 2
+		s.tempo = 0.0
+		s.visivel = true
+		s.fugir = s.ordem[s.vez]==1
+		s.lampejo = false
+		s.aparou = false
+		s.tx = x
+		s.ty = y
+		s.quieta = 0.0
+		s.limite = maxf(1250.0,tempo_reflexo-180.0*s.vez)
+		s.som = "rasgo" if s.fugir else "folego"
+		s.prefixo = str(s.vez+1)+"/"+str(s.ordem.size())+"  "
+		s.giro = atan2(dy,dx)
+		# Ela sai da água um pouco atrás da marca, mesmo após um corte de câmera.
+		var distancia := clampf(sqrt(d2),1.2,1.65)
+		s.ax = x-cos(s.giro)*distancia
+		s.ay = y-sin(s.giro)*distancia
+	if s.etapa==2:
+		var fase: float = minf(1.0,s.tempo/s.limite)
+		s.quieta = 0.0 if passo>0.0000001 else s.quieta+ms
+		if not s.fugir:
+			s.tx = x
+			s.ty = y
+		var salto := maxf(0.0,(fase-0.83)/0.17)
+		var ataque := 0.88*salto*salto
+		s.gx = s.ax+(s.tx-s.ax)*ataque
+		s.gy = s.ay+(s.ty-s.ay)*ataque
+		s.altura = -1.95*maxf(0.0,1.0-4.5*fase)+0.05*sin(fase*9.0)
+		s.pose = fase
+		s.anel = raio_reflexo if s.fugir else 0.76-0.37*fase
+		s.angulo = fase*1.5
+		var fora: bool = (x-s.tx)*(x-s.tx)+(y-s.ty)*(y-s.ty)>=raio_reflexo*raio_reflexo
+		# Só o início da esquiva vale para o bônus. Uma esquiva já em curso
+		# ainda protege normalmente no impacto. Nunca acumule por tentativa.
+		if s.fugir and s.limite-s.tempo<=janela_lampejo:
+			if not s.lampejo:
+				s.lampejo = true
+				if not fora:
+					s.som = "breve"
+			elif segura and not s.imune and not fora:
+				s.aparou = true
+				s.precisa = true
+		s.imune = segura
+		s.halo = 7349521 if s.fugir else 1003105
+		s.raio = int(27.0+14.0*fase)
+		# Na ala dos sinos o elmo pulsa duas vezes antes de cada impacto.
+		if s.sala in ["sinos","cripta"]:
+			var pulso := maxf(0.0,1.0-absf(fase*6.0-1.0))
+			pulso = maxf(pulso,1.0-absf(fase*6.0-3.0))
+			s.raio += int(14.0*pulso)
+		if s.lampejo:
+			s.halo = 3660180 if s.aparou else 11194320
+			s.raio = 56 if s.aparou else 46
+		if s.tempo<s.limite:
+			if s.aparou:
+				s.aviso = s.prefixo+"Esquiva perfeita!"
+			elif s.lampejo and not fora:
+				s.aviso = s.prefixo+"ESQUIVE AGORA!"
+			elif s.fugir:
+				s.aviso = s.prefixo+("Fique fora do círculo." if fora else "FUJA do círculo vermelho!")
+			else:
+				s.aviso = s.prefixo+("Não se mexa..." if s.quieta>=550.0 else "PARE. Ela escuta seus passos.")
+			return
+		var acertou: bool = (fora or segura or s.aparou) if s.fugir else s.quieta>=550.0
+		s.etapa = 3
+		s.tempo = 0.0
+		s.vez += 1
+		s.ox = s.ax
+		s.oy = s.ay
+		if acertou:
+			s.som = "agua"
+			s.aviso = "Ela agarrou só espuma." if s.fugir else "Ela perdeu o seu rastro."
+			if s.aparou:
+				s.aviso = "Esquiva perfeita! Termine sem errar."
+		else:
+			s.falhas += 1
+			s.dano = 0 if s.sala=="galpao" else mini(dano_reflexo,vida-1)
+			s.som = "golpe"
+			s.aviso = "Ela ouviu você." if not s.fugir else "Ela alcançou você."
+		if s.vez==s.ordem.size():
+			if s.falhas==0 or s.sala=="galpao":
+				s.concluiu = true
+				if s.sala=="galpao":
+					s.aviso = "A sua sombra voltou. Veja Pistas."
+				else:
+					s.som = "coleta"
+					s.cura = mini(10,100-vida)
+					if s.cura>0:
+						s.aviso = "Sombra livre!  +"+str(s.cura)+" de vigor"
+					elif municao<99999:
+						s.bonus = 1
+						s.aviso = "Sombra livre!  +1 cartucho"
+					else:
+						s.aviso = "Sombra livre!"
+					if s.precisa and municao+s.bonus<99999:
+						s.bonus += 1
+						s.aviso = "Perfeita! +2 cartuchos" if s.bonus==2 else "Perfeita! +"+str(s.cura)+" vigor e +1 cartucho"
+			else:
+				s.aviso = "Ela ficou no vidro. Volte para tentar."
+		return
+	if s.etapa==3:
+		s.altura = -2.2*minf(1.0,s.tempo/480.0)
+		s.raio = int(40.0*maxf(0.0,1.0-s.tempo/400.0))
+		s.visivel = s.tempo<480.0
+		# Só repete o mesmo gesto em sequência rápida. O mergulho dura 480 ms.
+		var eco: bool = s.sala in ["sinos","cripta"] and s.vez<s.ordem.size() and s.ordem[s.vez]==s.ordem[s.vez-1]
+		if eco and s.tempo>=480.0 and s.tempo-ms<480.0:
+			s.som = "batidas"
+			s.aviso = "De novo! Outro bote!" if s.fugir else "Ainda escuta. Fique parada!"
+		if s.tempo>=(850.0 if eco else 1750.0):
+			s.aviso = ""
+			s.ativa = s.vez<s.ordem.size()
+			s.etapa = 1
+			s.tempo = 900.0

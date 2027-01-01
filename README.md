@@ -10,9 +10,11 @@
 
 **The lighthouse has gone dark. Six people worked the last shift.** As Dalva Reis, follow their trail through a flooded tide station. Decipher radio signals, drain the pump room and turn the beam back on. Then find a way back to the boat.
 
-Salmoura is a fixed-camera adventure in Brazilian Portuguese. The same 12 rooms and 17 puzzles run in **Godot 4.8** on desktop and through the **C3D** engine on the Guition S31 handheld.
+Salmoura is a fixed-camera adventure in Brazilian Portuguese. The same 23 rooms and 36 challenges run in **Godot 4.8** on desktop and through the **C3D** engine on the Guition S31 handheld.
 
-**[Download Salmoura](https://github.com/Celer-Brasil/Salmoura/releases/latest)** for Linux x86-64, the portable Godot project or the offline Guition S31 package. On the S31, you can also search for **SalmouraGodot** in the [CelerOS Store](docs/HUB.md).
+**[Download Salmoura](https://github.com/Celer-Brasil/Salmoura/releases/latest)** for Linux x86-64, the portable Godot project or the offline Guition S31 package. See the [S31 installation guide](docs/HUB.md) and the [on-device benchmarks](docs/S31.md) in Portuguese.
+
+In the warehouse, stop and listen. If the footsteps keep going, [A Outra](godot/GUIA.md#a-outra) is close. Survive all eight optional encounters to find out what came back on the boat.
 
 ## Play in Godot
 
@@ -36,6 +38,12 @@ Touch and gamepad controls are supported. [Control reference in Portuguese](godo
 
 ## Inside the station
 
+In [Island Mail](godot/GUIA.md#correio-das-ilhas), take the workshop hatch to the [dock](godot/salas/doca.tscn). Recover a crate of lost letters, bring two circuits online in either order and reach the families by telegraph. Press **F6** on any of the twelve new boards to play it directly.
+
+In [The Last Toll](godot/GUIA.md#o-último-toque), take the north hatch from Sonar to the bells. A letter tells you how to answer the ship’s bell. Listen for A Outra repeating her last attack.
+
+In [Three Knocks](godot/GUIA.md#três-batidas), look for the floor hatch in the chart room. Balance the salt crystals, repair the sluice and find out who is answering the sonar pulses. Open [the saltworks](godot/salas/salina.tscn) and press **F6** to try the optional route.
+
 | [Átrio](godot/salas/atrio.tscn) | [Bombas](godot/salas/bombas.tscn) |
 |:---:|:---:|
 | ![Dalva at the compass rose in the tiled atrium](docs/images/atrio.png) | ![A spiked creature approaches Dalva in the flooded pump room](docs/images/bombas.png) |
@@ -48,7 +56,7 @@ Touch and gamepad controls are supported. [Control reference in Portuguese](godo
 
 ## Explore the project
 
-Open **Project → Tools → Salmoura - Navegador de salas** and search for `bote`. Preview the warehouse cameras, open the scenery or choose **Ensaiar no computador** to play the room. The editor uses the 29 backgrounds included in the project.
+Open **Project → Tools → Salmoura - Navegador de salas** and search for `bote`. Preview the warehouse cameras, open the scenery or choose **Ensaiar no computador** to play the room. The editor uses the 51 backgrounds included in the project.
 
 <details>
 <summary>See the room browser in Godot</summary>

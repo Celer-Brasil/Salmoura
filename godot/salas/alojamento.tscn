@@ -44,6 +44,9 @@ size = Vector3(0.6, 2, 0.6)
 [sub_resource type="BoxShape3D" id="box9"]
 size = Vector3(1, 2, 0.52)
 
+[sub_resource type="BoxShape3D" id="box10"]
+size = Vector3(0.56, 0.66, 0.58)
+
 [node name="alojamento" type="Node3D"]
 script = ExtResource("room")
 title = "ALOJAMENTO"
@@ -113,6 +116,10 @@ shape = SubResource("box8")
 [node name="Barreira09" type="CollisionShape3D" parent="Obstaculos"]
 position = Vector3(1, 1, -0.34)
 shape = SubResource("box9")
+
+[node name="Barreira10" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(5.7, 0.33, -4.1)
+shape = SubResource("box10")
 
 [node name="Luzes" type="Node3D" parent="."]
 

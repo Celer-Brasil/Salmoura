@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/leitura.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "Livro de presença"
+texto = "No meu velório havia nove velas. Se eu apagasse uma, as quatro ao redor mudavam de ideia. Ninguém percebeu que eu estava soprando.\nAssinado, Dalva."

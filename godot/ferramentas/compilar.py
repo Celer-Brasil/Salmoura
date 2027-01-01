@@ -15,7 +15,7 @@ import tempfile
 PROJECT = Path(__file__).resolve().parents[1]
 REPO = PROJECT.parent
 TOOLS = PROJECT / "ferramentas"
-PACKAGE = "SalmouraGodot"
+PACKAGE = "Salmoura"
 BUNDLED = TOOLS / "c3d"
 PORTABLE = BUNDLED.is_dir()
 SIGN_Z = 2.12
@@ -60,18 +60,18 @@ def rounded(value):
 
 
 def rules(constants):
-    methods = "reiniciar lembrar desfazer feixe fluxo peso jogar".split()
+    methods = "reiniciar lembrar desfazer feixe fluxo peso cycle_at cycle_index nivel passo avancar jogar".split()
     fields = dict(a="a", origem="from", usados="used", historico="historico", erro="error",
                   id="id", dados="dados", quantidade="count", segredo="segredo")
-    generated = compile_methods((PROJECT / "jogo/mecanismo.gd").read_text(), methods, fields, constants)
+    generated = compile_methods((PROJECT / "addons/c3d_fixed/cycles.gd").read_text()+"\n"+(PROJECT / "jogo/mecanismo.gd").read_text(), methods, fields, constants)
     adapter = (ADAPTERS / "regras.js").read_text()
     return generated + "\n" + adapter
 
 
 def actions(out, profile, controls, buttons):
     methods = ("soltar intensidade chegar orientar velocidade girar postura contato preparar_esquiva "
-               "rumo_esquiva esquivar deslizar protegido carga gatilho dano_tiro selecionar contornar "
-               "ferimento nascer ronda ferir perseguir").split()
+               "rumo_esquiva esquivar deslizar protegido carga carga_tiro gatilho dano_tiro selecionar contornar "
+               "ferimento nascer ronda ferir pausa oscilar perceber escutar perseguir assombrar reflexo").split()
     if not 1 <= profile["sondas_por_lado"] <= 8 or not 10 <= profile["arco_sonda"] <= 175:
         raise ValueError("Confira quantidade e arco das sondas de contorno")
     if profile["fim_corrida"] > profile["inicio_corrida"]:
@@ -93,8 +93,8 @@ def actions(out, profile, controls, buttons):
 def boards(out, data):
     """Compila a interface e o toque das cenas com o mesmo perfil escalar."""
     platform = C3D / "platforms/godot"
-    methods = "caixa disco traco texto dentro agir moldura botao cadeado mostrador peca optica detalhes desenhar".split()
-    fields = {k:k for k in "comandos tela cursor rodas cores id".split()}
+    methods = "caixa disco traco texto barra postal correio cursor_grade dentro agir moldura botao cadeado mostrador peca optica detalhes desenhar".split()
+    fields = {k:k for k in "comandos tela cursor rodas cores id anotacao".split()}
     gd = (PROJECT / "addons/c3d_fixed/canvas.gd").read_text() + "\n" + (PROJECT / "interface/instrumentos.gd").read_text()
     code = compile_methods(gd, methods, fields, {}, scalar=True)
     code += "\n" + (platform / "canvas.js").read_text()
@@ -107,16 +107,16 @@ def boards(out, data):
 def progression(out, data):
     profile = data["progress"]
     tower = data["tower"]
-    keys = ("rooms","wings","hints","notes","locks","games","rescue","surge","weights","capacities","edges","especiais","postais","colecao","epilogo","drenos","setores","turno")
+    keys = ("correio","sal","rooms","wings","hints","notes","locks","games","rescue","surge","weights","capacities","edges","especiais","assombros","postais","colecao","epilogo","drenos","setores","turno")
     code = "".join("var "+k+"="+compact(tower[k])+";\n" for k in keys)
     code += rules(data["constants"])
     gd = (PROJECT / "jogo/progressao.gd").read_text()
-    methods = "preparar_modo vazamento pendente aviso_dreno vestigio objetivo chave bloqueio abrir papel destaque rotulo aviso_porta destrancar examinar achado requisito coletar beber premiar inventario quadro pistas placas".split()
+    methods = "preparar_modo vazamento pendente desvios aviso_dreno vestigio objetivo chave bloqueio abrir papel destaque rotulo aviso_porta destrancar examinar achado requisito coletar beber premiar inventario quadro anotacao pistas placas".split()
     fields = {k:k for k in [*profile,"dados"]}
     code += compile_methods(gd, methods, fields, {}, prelude=False)
-    tables = ("hints","rescue","games","locks","notes","especiais","postais","colecao","epilogo","drenos","setores","turno")
+    tables = ("correio","hints","rescue","games","locks","notes","especiais","assombros","postais","colecao","epilogo","drenos","setores","turno")
     code += "\nvar progressProfile = " + compact(profile) + ";\n"
-    code += "progressProfile.dados={notas_ids:Object.keys(notes),drenos_ids:Object.keys(drenos),turno_ids:Object.keys(turno)," + ",".join(k+":"+k for k in tables) + "};\n"
+    code += "progressProfile.dados={rumos:"+compact(tower["rumos"])+",notas_ids:Object.keys(notes),drenos_ids:Object.keys(drenos),turno_ids:Object.keys(turno)," + ",".join(k+":"+k for k in tables) + "};\n"
     code += "var progress={perfil:progressProfile," + ",".join(k+":gd_"+k for k in methods) + "};\n"
     checkpoint = (PROJECT / "jogo/salvamento.gd").read_text()
     methods = "numero inteiro pose valida do_c3d ler para_c3d".split()
@@ -129,10 +129,10 @@ def progression(out, data):
     code += "\nmodule.exports.targeting=" + selection + ";\n"
     code += "module.exports.targets=" + compact({k:r["targets"] for k,r in data["rooms"].items()}) + ";\n"
     (out/"torre.js").write_text(code)
-    route = compile_methods(gd, ["caminho"], {}, {})
+    route = compile_methods((PROJECT/"addons/c3d_fixed/routes.gd").read_text(), ["shortest_path"], {}, {})
     display = (PROJECT/"addons/c3d_fixed/canvas.gd").read_text()+"\n"+(PROJECT/"interface/mostrador.gd").read_text()
     methods = ("caixa disco anel traco texto legenda triangulo linhas placa icone atalho tecla_circular vigor "
-               "municao esquiva arredondar manche base_direcional direcional base projetar piso marca jogador radar_base radar_movel radar recado faixa painel leitura")
+               "municao esquiva cadencia arredondar manche base_direcional direcional base projetar piso marca jogador radar_base radar_movel radar recado faixa painel leitura")
     route += compile_methods(display,methods.split(),{k:k for k in ("layout","pal","comandos","fundo_pronto")},{},scalar=True,prelude=False)
     route += "\n"+(C3D/"platforms/godot/canvas.js").read_text()
     route += "\nvar layout="+compact(data["controls"])+",pal="+compact(data["hud"])+ ";\n"
@@ -207,7 +207,7 @@ def campaign(out, data, scene=None):
     """Monta os modulos em ordem explicita. Nenhum arquivo de outro jogo e reescrito."""
     fx = data["fx"]
     script = (PROJECT/"addons/c3d_fixed/lighting.gd").read_text() + "\n" + (PROJECT/"efeitos/resposta.gd").read_text()
-    code = compile_methods(script, ["place","pulso","progresso","escala","pulsar"], {k:k for k in fx}, {}, scalar=True)
+    code = compile_methods(script, ["place","ofuscar","estrobo","pulso","progresso","escala","pulsar"], {k:k for k in fx}, {}, scalar=True)
     code += "\nvar fx="+compact(fx)+";\n"
     (out/"mare.js").write_text(code + (ADAPTERS/"mare.js").read_text())
     panorama = dict(data["panorama"])
@@ -279,9 +279,14 @@ def native(out):
     check = subprocess.run(["node",sdk.SDK/"tools/app_lint/lint.js",out],capture_output=True,text=True)
     failures = [line for line in check.stdout.splitlines() if "erro[" in line]
     if check.returncode and (not failures or any("(max " not in line for line in failures)):
-        raise ValueError(check.stdout + check.stderr)
+        raise ValueError(f"app_lint retornou {check.returncode}\n"+check.stdout+check.stderr)
     if failures:
         print("Somente microSD. Limites da Loja excedidos:", len(failures))
+
+
+# Motor, modelos, sala e o mapa do painel dividem um bloco de 2560 KB. Depois da
+# primeira sessao a placa fica com perto de 2610 KB contiguos (30/12/2026).
+ROOM_BYTES = 789000
 
 
 def compile_room(out, name, room, signs=False):
@@ -297,8 +302,9 @@ def compile_room(out, name, room, signs=False):
             if v["plate"]!=f"res://fundos/{name}/{i}.png" or v["depth"]!=f"res://fundos/{name}/{i}.depth":
                 raise ValueError(f"{name}/{i}: confira os caminhos do fundo e da profundidade na camera")
     packed = PROJECT / ".godot/c3d" / (name+".c3r")
+    # Fundo cru: a C3D aplica a penumbra e a lanterna pela paleta em tempo real.
     return fixed_room(room,folder,out/(name+".bin"),plates=plates,
-                      sign_z=SIGN_Z if signs else None,packed=packed,optimize_565=True)
+                      sign_z=SIGN_Z if signs else None,packed=packed,optimize_565=True,limit=ROOM_BYTES)
 
 
 def build(out, data, godot=GODOT, scene=None, status=None):
@@ -319,6 +325,8 @@ def build(out, data, godot=GODOT, scene=None, status=None):
             if door["to"] not in data["rooms"]:
                 raise ValueError(f"{name}: saida sem destino")
         info = compile_room(out,name,room,True)
+        # A assinatura do fundo depende das luzes originais, nao da exposicao dos modelos.
+        info.update(room["modelos"])
         info["signZ"] = SIGN_Z
         info["species"] = room["species"]
         for field in ("perception","patrol","props","navigation"):
@@ -445,6 +453,12 @@ def main():
         for room in data["rooms"].values():
             for key in ("solids", "lights", "doors", "foes", "spots", "surge"):
                 room[key] = rounded(room[key])
+            room["modelos"]["lights"] = rounded(room["modelos"]["lights"])
+            # Cantos e arestas da navegacao em 0,1 mm: cada caixa de colisao nova
+            # acrescenta cantos ao grafo e a matriz de custos cresce ao quadrado.
+            for key in ("navigation", "patrol", "props"):
+                if room.get(key):
+                    room[key] = rounded(room[key])
             for view in room["views"]:
                 view["zone"] = rounded(view["zone"])
         if args.bake:

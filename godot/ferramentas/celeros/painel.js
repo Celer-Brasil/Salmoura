@@ -4,7 +4,7 @@
     var path = [], mapFromBag = false, menuView, dodge, arrival = 0, evaded = 0;
     var radar = nav.create(S);
     function updatePath() {
-        path = nav.route(require("models").rooms,state.room,state.route);
+        path = nav.route(require("models").rooms,state.room,state.route,P.desvios(perfil,state.tower));
         if (!path.length) delete state.route;
     }
     function openMap(fromBag) {
@@ -27,25 +27,32 @@
     var nextHud=0, preparing=false, shotAt=-1;
     function frameHud(all) {
         // Controles e simulacao seguem a cada quadro. Priorizar alertas e acoes.
-        var prev=sides[1-side];
+        var prev=sides[1-side], aiming=!!(pad.aim && gun && !message);
+        // Sem alvo ou sem munição, o botão não tem estado pressionado.
+        var pressed=!!pad.action && (!aiming || (state.ammo>0 && !!pad.locked));
         if (!all && mode==="jogo" && !message && !prev.mensagem && prev.camera===g.current+1 &&
-            prev.vida===state.life && prev.alerta===warning && prev.toque===!!pad.action &&
-            prev.ativo===!!pad.on && prev.mira===!!(pad.aim && gun) && !pad.hitAction && !pad.dodge) {
+            prev.vida===state.life && prev.alerta===warning && prev.toque===pressed &&
+            prev.ativo===!!pad.on && prev.mira===aiming && (!pad.hitAction || aiming) && !pad.dodge &&
+            (!prev.mira || (prev.alvo===pad.locked && (prev.municao===0)===(state.ammo===0) &&
+                prev.pendente===(gatilho.ate>=gatilho.pronto) && (prev.tiro===12)===(state.time>=gatilho.pronto)))) {
             // Dividir o painel em leitura, composicao e desenho. O estado
             // ainda nao composto pode ser substituido por um alerta imediato.
-            if (g.now===shotAt || (S.millis()-lastTime>=5 && g.now<nextHud+80)) return;
+            if (g.now===shotAt) return;
             if (gun && prev.municao!==state.ammo && radar.ammo(state.ammo,prev.municao)) {
                 prev.municao=state.ammo;
                 if (preparing) sides[side].municao=state.ammo;
                 return;
             }
+            // Preservar a resposta da municao. No combate, reservar o resto
+            // do quadro para a luz do disparo e os atores antes do VSYNC.
+            if (S.millis()-lastTime >= (g.now-shotAt<180 && shotAt>=0 ? 4 : 5) && g.now<nextHud+80) return;
             if (preparing) {
                 preparing=false;
                 radar.update(sides[side],g.now,hero,hints,foes,false);
                 side=1-side;
                 return;
             }
-            if (radar.pulse(g.now,hero,hints,foes) || (g.now<nextHud && !pad.aim)) return;
+            if (radar.pulse(g.now,hero,hints,foes) || g.now<nextHud) return;
         }
         nextHud=g.now+64;
         var s=sides[side];
@@ -56,10 +63,12 @@
         s.mensagem=message ? message[0] : "";
         s.sair=s.itens=s.atalho=s.esquiva=s.apontar=s.continuar="";
         s.mover="ARRASTE";
-        s.mira=!!(pad.aim && gun && !message);
+        s.mira=aiming;
         s.alvo=s.mira && (pad.locked===undefined ? !!closest() : pad.locked);
+        s.tiro=s.mira ? A.carga_tiro(cfg,gatilho,state.time) : 12;
+        s.pendente=s.mira && gatilho.ate>=gatilho.pronto;
         s.acao=message || s.mira ? "" : interact(true) || "";
-        s.toque=!!pad.action; s.ativo=!!pad.on; s.correndo=!!pad.run;
+        s.toque=pressed; s.ativo=!!pad.on; s.correndo=!!pad.run;
         s.vetor=radar.stick(pad.x,pad.y,pad.wx||0,pad.wy||0,!!pad.guided && !message);
         s.desviou=state.time<evaded; s.chegou=state.time<arrival;
         s.rota=path.length ? rooms[path[0]] : "";

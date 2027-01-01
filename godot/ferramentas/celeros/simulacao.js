@@ -33,8 +33,12 @@
         if (hit >= 0) wound(foes[hit],aimQuery.dano);
     }
     function wound(f, n) {
-        A.ferir(cfg,f,n); f.glow = mare.hit(f.body);
+        A.ferir(cfg,f,n);
+        freeze=A.pausa(cfg,f);
+        if (f.contra) countered=state.time+900;
+        f.glow = mare.hit(f.body);
         if (f.life > 0) { f.body.play("dor", { restart: true }); return; }
+        if (pad.aim) pad.locked=!!closest();
         f.body.play("cai", { restart: true }); f.body.shadow(0);
         state.dead[f.id] = [f.body.x, f.body.y, f.body.yaw];
         if (state.practice && state.dead.corredor0 && state.dead.corredor1) {
@@ -54,14 +58,44 @@
         warning=pressure.aviso;
         if (burn) struck(Math.atan2(dy,dx)/RAD,burn);
     }
+    var haunt, ghost, circle;
+    function apparition(ms) {
+        var s = haunt;
+        if (!s.ativa) return;
+        A.reflexo(cfg,s,ms,hero.x,hero.y,dodge.safe(),state.life,state.ammo);
+        state.life += s.cura - s.dano;
+        state.ammo += s.bonus;
+        if (s.concluiu) state.tower[s.marco] = true;
+        if (s.som) sfx(s.som);
+        if (!warning) warning = s.aviso;
+        if (!s.visivel) {
+            if (ghost) { ghost.remove(); circle.remove(); ghost = circle = null; }
+            return;
+        }
+        if (!ghost) {
+            ghost = g.spawn("outra",{x:s.gx,y:s.gy}).play(s.fugir?"saltar":"ouvir",{fade:0,speed:0,mode:"once"});
+            circle = g.spawn(s.fugir?"cerco":"silencio",{x:s.tx,y:s.ty});
+        }
+        ghost.move(s.gx,s.gy,s.giro/RAD).lift(s.altura).seek(s.pose*1000).halo(s.halo,s.raio,1.47);
+        circle.move(s.tx,s.ty,s.angulo/RAD).scale(s.anel).lift(s.etapa===3?-0.3:0.045);
+    }
     function tick(ms) {
         var dt = ms / 1000, i;
         state.time += ms; warning = "";
+        if (state.time<countered) warning="CONTRAGOLPE!";
         walk(dt);
         if (mode !== "jogo" || message) return;
+        tensao.nivel=0;
         if (leak) surge(ms);
         for (i = 0; i < foes.length && state.life > 0; i++) hunt(foes[i], dt);
         if (state.life <= 0) { transition("morte"); return; }
+        apparition(ms);
+        mare.lamps(A.oscilar(cfg,lamps,ms,tensao.nivel,!!haunt.visivel));
+        if (!state.practice) {
+            var som=A.escutar(cfg,tensao,ms,state.room);
+            if (som && !haunt.aviso) sfx(som);
+            if (!warning) warning=tensao.aviso;
+        }
         mare.wake(hero);
         mare.aim(hero,!!(pad.aim && gun && !hero.busy && !dodge.active()));
         spin = (spin + perfil.giro_indicio * dt) % 360;
@@ -72,7 +106,7 @@
     function begin(s,lines) {
         if (!g) {
             title.close();
-            g = C3D.open({ dir: S.appDir(), pack: "models", kb: 2600, x: X, y: Y, w: W, h: H, gain: 0.66 });
+            g = C3D.open({ dir: S.appDir(), pack: "models", kb: 2560, x: X, y: Y, w: W, h: H, gain: 0.66 });
             mare = require("mare")(g);
         }
         state = s; dodge = A.createDodge();

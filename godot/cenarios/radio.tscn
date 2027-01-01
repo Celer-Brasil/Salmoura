@@ -3,6 +3,11 @@
 [ext_resource type="Script" path="res://addons/c3d_fixed/finish.gd" id="1_5wa08"]
 [ext_resource type="Script" path="res://addons/c3d_fixed/piece.gd" id="2_cfjrq"]
 [ext_resource type="Script" path="res://addons/c3d_fixed/area_light.gd" id="3_axe3x"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/bobina.tscn" id="cen_bobina"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/caixa.tscn" id="cen_caixa"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/ferramentas.tscn" id="cen_ferramentas"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/tambor.tscn" id="cen_tambor"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/extintor.tscn" id="cen_extintor"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qukyb"]
 resource_name = "Azulejo 52605e"
@@ -3094,3 +3099,21 @@ script = ExtResource("3_axe3x")
 tamanho = Vector2(1.32, 0.24)
 potencia = 84.0
 cor = Color(1, 0.42, 0.15, 1)
+
+[node name="bobina" parent="." instance=ExtResource("cen_bobina")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 5.8, 0, -0.5)
+
+[node name="caixa" parent="." instance=ExtResource("cen_caixa")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.8, 0, -0.4)
+
+[node name="caixa1" parent="." instance=ExtResource("cen_caixa")]
+transform = Transform3D(0.978148, 0, 0.207912, 0, 1, 0, -0.207912, 0, 0.978148, 3.75, 0.38, -0.42)
+
+[node name="ferramentas" parent="." instance=ExtResource("cen_ferramentas")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.15, 0, -0.35)
+
+[node name="tambor" parent="." instance=ExtResource("cen_tambor")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.6, 0, -6.2)
+
+[node name="extintor" parent="." instance=ExtResource("cen_extintor")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 5.6, 0, -6.35)

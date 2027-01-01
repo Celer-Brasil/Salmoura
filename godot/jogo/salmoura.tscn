@@ -23,8 +23,8 @@
 [sub_resource type="Environment" id="luz"]
 background_mode = 1
 ambient_light_source = 2
-ambient_light_color = Color(0.86, 0.9, 1, 1)
-ambient_light_energy = 0.68
+resource_local_to_scene = true
+ambient_light_energy = 1.0
 
 [sub_resource type="CapsuleShape3D" id="corpo"]
 radius = 0.27

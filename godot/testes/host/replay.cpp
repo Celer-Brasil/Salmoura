@@ -46,7 +46,13 @@ int main(int argc, char** argv) {
             if (w == 704 && stat(12)) ++wet;
             if (stat(14) || (w != 384 && stat(13))) return 6;
             reflected += stat(13); minified += stat(20);
-            if (frames % 97 == 0 || w == 384) {
+            // Comparar também a extinção dos halos nos dois buffers.
+            const auto& scene = c3d::state(h->memory.data());
+            static int check_after = 0;
+            if (scene.haloCount) check_after = 3;
+            bool sample = check_after>0 && (scene.haloCount==0 || frames%31==0);
+            if (check_after) --check_after;
+            if (frames % 97 == 0 || w == 384 || sample) {
                 // Mesmo estado, tela limpa: precisa sair identico.
                 auto partial = h->buffer[(h->frame - 1) & 1];
                 auto full = std::vector<uint16_t>(size_t(w) * t, 0x4321);

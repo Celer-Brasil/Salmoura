@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "ECOS DO RECIFE"
+instrucao = "Vire dois canais por vez e encontre os seis pares de frequências."
+resposta = "Resta um sinal vindo do recife. Responda no visor circular a leste."

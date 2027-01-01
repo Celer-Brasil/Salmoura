@@ -1,13 +1,13 @@
 {
-  "name": "SalmouraGodot",
+  "name": "Salmoura",
   "packageName": "local.c3d.salmouragodot",
-  "version": "0.28.0",
+  "version": "0.35.0",
   "api": 62,
   "author": "CelerOS",
   "type": "Game",
   "category": "Arcade",
-  "description": "Sobreviva no Ilhéu Raso. Explore 12 salas, enfrente as criaturas da maré e guie Dalva até o farol para resgatar a tripulação.",
-  "changelog": "Novo menu com atalhos ilustrados, indicação de vigor e dicas para explorar ou treinar sem alterar a campanha. Mantém as partidas anteriores.",
+  "description": "Sobreviva no Ilhéu Raso. Explore 23 salas, enfrente as criaturas da maré e guie Dalva até o farol para resgatar a tripulação.",
+  "changelog": "O último toque. Abra a escotilha do Sonar, decifre três mecanismos e sobreviva ao eco da Outra nos Sinos e na Cripta.",
   "boards": [
     "guition-s31"
   ],

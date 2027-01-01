@@ -52,6 +52,21 @@ size = Vector3(0.86, 2, 0.86)
 [sub_resource type="BoxShape3D" id="box9"]
 size = Vector3(0.96, 2, 0.96)
 
+[sub_resource type="BoxShape3D" id="box10"]
+size = Vector3(0.55, 0.33, 0.3)
+
+[sub_resource type="BoxShape3D" id="box11"]
+size = Vector3(0.62, 0.76, 0.62)
+
+[sub_resource type="BoxShape3D" id="box12"]
+size = Vector3(0.7, 0.9, 0.7)
+
+[sub_resource type="BoxShape3D" id="box13"]
+size = Vector3(0.5, 1.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="box14"]
+size = Vector3(0.6, 0.88, 0.6)
+
 [node name="oficina" type="Node3D"]
 script = ExtResource("room")
 title = "OFICINA"
@@ -156,6 +171,13 @@ spawn = Vector3(0.85, 0, -3.3)
 heading = 0
 key = &"ferro"
 
+[node name="doca" type="Marker3D" parent="Saidas"]
+position = Vector3(4.48, 0, -5.48)
+script = ExtResource("exit")
+destination = &"doca"
+spawn = Vector3(0.85, 0, -3.3)
+heading = 0
+
 [node name="Pontos" type="Node3D" parent="."]
 
 [node name="tubos" type="Marker3D" parent="Pontos"]
@@ -196,3 +218,23 @@ rotation = Vector3(0, 3.14159, 0)
 especie = "crosta"
 apos_item = -1
 mare_alta = true
+
+[node name="Barreira10" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(3.5, 0.165, -0.35)
+shape = SubResource("box10")
+
+[node name="Barreira11" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(2.4, 0.38, -0.4)
+shape = SubResource("box11")
+
+[node name="Barreira12" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(6.3, 0.45, -6.1)
+shape = SubResource("box12")
+
+[node name="Barreira13" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(0.42, 0.75, -5)
+shape = SubResource("box13")
+
+[node name="Barreira14" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(8.8, 0.44, -0.5)
+shape = SubResource("box14")

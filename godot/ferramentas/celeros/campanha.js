@@ -36,15 +36,15 @@
     }
     var puzzle;
     function challenge(id) {
-        mode="torre"; puzzle=T.create(id); desk.draw(puzzle);
+        mode="torre"; puzzle=T.create(id);
+        puzzle.anotacao=state ? P.anotacao(perfil,id,state.tower,state.bag) : "";
+        desk.draw(puzzle);
     }
     function mechanism(lens) { challenge(lens ? "otica" : "reles"); }
-    function puzzleInput() {
-        var result=desk.input(puzzle,pad), id=puzzle.id;
+    function puzzleInput(ms) {
+        var result=desk.input(puzzle,pad,ms), id=puzzle.id;
         if (result===-1) resume();
-        else if (result===-2) {
-            resume(); sfx("recusa"); say("Não abriu. "+puzzle.tela.instrucao);
-        } else if (result===2) {
+        else if (result===2) {
             if (id==="pedido") sfx(gd_painel(null,id,puzzle.lastOp,false));
             S.delay(260); resume();
             if (!state.practice) { award(id); return; }
@@ -76,7 +76,7 @@
         }
         if (id==="tanques") {
             var view=g.current;
-            g.room("bombas"); g.ambient(g.data.ambient + 0x202329);
+            g.room("bombas");
             mare.drain();
             frameRoom(view);
         }

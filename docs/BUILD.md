@@ -37,7 +37,7 @@ To compare the build with the editor in a temporary profile, run
 python3 godot/ferramentas/testar_linux.py build/Salmoura.x86_64
 ```
 
-Add `--video` for an eight-frame comparison using Xvfb and Mesa. Add `--s31 build/SalmouraGodot` to compare the exported S31 scripts with Node.js.
+Add `--video` for an eight-frame comparison using Xvfb and Mesa. Add `--s31 build/Salmoura` to compare the exported S31 scripts with Node.js.
 
 ## Guition S31
 
@@ -50,7 +50,7 @@ export C3D_PYTHON="$PWD/.venv/bin/python"
 "$C3D_PYTHON" godot/ferramentas/compilar.py
 ```
 
-The output is the complete folder `build/SalmouraGodot/`. This offline package includes all rooms on the microSD. The [Store edition](HUB.md) downloads the same data over Wi-Fi on first launch. It retains the package ID `local.c3d.salmouragodot` for existing saves. Compiling does not connect to a board. Review the [device workflow](../godot/GUIA.md#executar-na-s31-pelo-editor) before installing.
+The output is the complete folder `build/Salmoura/`. This offline package includes all rooms on the microSD. The [Store edition](HUB.md) downloads the same data over Wi-Fi on first launch. It retains the package ID `local.c3d.salmouragodot` for existing saves. Compiling does not connect to a board. Review the [device workflow](../godot/GUIA.md#executar-na-s31-pelo-editor) before installing.
 
 ## Portable Godot project
 

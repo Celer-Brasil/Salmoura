@@ -3,6 +3,10 @@
 [ext_resource type="Script" path="res://addons/c3d_fixed/finish.gd" id="1_llt8p"]
 [ext_resource type="Script" path="res://addons/c3d_fixed/piece.gd" id="2_bnmqi"]
 [ext_resource type="Script" path="res://addons/c3d_fixed/area_light.gd" id="3_jasxv"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/tambor.tscn" id="cen_tambor"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/extintor.tscn" id="cen_extintor"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/balde.tscn" id="cen_balde"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/lata.tscn" id="cen_lata"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xtwxb"]
 resource_name = "Molhado 52605e"
@@ -2297,3 +2301,21 @@ script = ExtResource("3_jasxv")
 tamanho = Vector2(1.2, 0.26)
 potencia = 96.0
 cor = Color(1, 0.32, 0.14, 1)
+
+[node name="tambor" parent="." instance=ExtResource("cen_tambor")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 5.2, 0, -6.2)
+
+[node name="tambor1" parent="." instance=ExtResource("cen_tambor")]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 5.9, 0, -6.25)
+
+[node name="extintor" parent="." instance=ExtResource("cen_extintor")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4.62, 0, -6.35)
+
+[node name="balde" parent="." instance=ExtResource("cen_balde")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 5.55, 0, -5.45)
+
+[node name="tambor2" parent="." instance=ExtResource("cen_tambor")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8.95, 0, -3.4)
+
+[node name="lata" parent="." instance=ExtResource("cen_lata")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.05, 0, -4.2)

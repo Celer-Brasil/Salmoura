@@ -3,6 +3,13 @@
 [ext_resource type="Script" path="res://addons/c3d_fixed/finish.gd" id="1_kig0e"]
 [ext_resource type="Script" path="res://addons/c3d_fixed/piece.gd" id="2_s76pa"]
 [ext_resource type="Script" path="res://addons/c3d_fixed/area_light.gd" id="3_nr0kr"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/bobina.tscn" id="cen_bobina"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/barrica.tscn" id="cen_barrica"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/caixa.tscn" id="cen_caixa"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/escada.tscn" id="cen_escada"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/tambor.tscn" id="cen_tambor"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/cabo.tscn" id="cen_cabo"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/extintor.tscn" id="cen_extintor"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bs2ji"]
 resource_name = "Azulejo 6a6458"
@@ -3040,3 +3047,30 @@ script = ExtResource("3_nr0kr")
 tamanho = Vector2(1.2, 0.22)
 potencia = 98.0
 cor = Color(0.31, 0.61, 1, 1)
+
+[node name="bobina" parent="." instance=ExtResource("cen_bobina")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8.9, 0, -0.5)
+
+[node name="barrica" parent="." instance=ExtResource("cen_barrica")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4.35, 0, -0.5)
+
+[node name="caixa" parent="." instance=ExtResource("cen_caixa")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.5, 0, -0.4)
+
+[node name="caixa1" parent="." instance=ExtResource("cen_caixa")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 3.45, 0.38, -0.42)
+
+[node name="escada" parent="." instance=ExtResource("cen_escada")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 11.45, 0, -4.75)
+
+[node name="tambor" parent="." instance=ExtResource("cen_tambor")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 11.5, 0, -3.5)
+
+[node name="caixa2" parent="." instance=ExtResource("cen_caixa")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 11.6, 0, -2.6)
+
+[node name="cabo" parent="." instance=ExtResource("cen_cabo")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 0, -3.2)
+
+[node name="extintor" parent="." instance=ExtResource("cen_extintor")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 9.85, 0, -4.5)

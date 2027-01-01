@@ -2,7 +2,7 @@
 module.exports = function (g) {
     var shells = [];
     var floor, trail, lit, splash, lastX, lastY, lastYaw, flash, burst, beacon;
-    var source, start, lastLight, actor;
+    var source, start, lastLight, actor, energy;
     function illuminate() {
         if (!source || g.now-lastLight<50) return;
         lastLight=g.now;
@@ -21,6 +21,7 @@ module.exports = function (g) {
         if (!flash) return;
         flash.remove();
         flash = burst = null;
+        g.torchFlash(0);
         g.light(5,g.data.lights[5]);
     }
     function aim(hero,on) {
@@ -39,6 +40,9 @@ module.exports = function (g) {
         room: function (wet,hero,returning,tower) {
             // g.clear() e g.room() ja liberaram os objetos e repuseram as seis luzes.
             shells = [];
+            energy=-1;
+            g.torchFlash(0);
+            g.torch(hero,fx.lanterna);
             lit=false; splash=0; trail=flash=burst=null;
             floor=wet ? ring(hero) : null;
             actor=hero; start=lastLight=g.now;
@@ -85,15 +89,29 @@ module.exports = function (g) {
             flash.start=g.now;
             burst=point(fx.Disparo,hero);
             g.light(5,burst);
+            g.torchFlash(gd_estrobo(fx,0));
         },
         update: function () {
             illuminate();
+            // A lente ofusca a camera quando Dalva olha para ela. O halo parte do quadril, a 0,93 m.
+            var r=g.data.views && g.current>=0 && g.data.views[g.current].right, a=actor.yaw*Math.PI/180;
+            var k=r ? gd_ofuscar(fx,Math.cos(a)*r[1]-Math.sin(a)*r[0]) : 0;
+            actor.halo(k ? 0x6b5636 : 0,k,0.70);
             while (shells.length && shells[0].done()) shells.shift().remove();
             if (!flash || flash.start===g.now) return;
-            var energy=gd_pulso(fx,g.now-flash.start);
-            if (energy<=0) clearFlash();
-            else g.lightPower(5,fx.Disparo.color,fx.Disparo.power*energy);
+            var pulse=gd_pulso(fx,g.now-flash.start);
+            if (pulse<=0) clearFlash();
+            else {
+                g.lightPower(5,fx.Disparo.color,fx.Disparo.power*pulse);
+                g.torchFlash(gd_estrobo(fx,g.now-flash.start));
+            }
         },
-        hit: function (body) { body.tint(fx.impacto); return g.now+fx.duracao_impacto; }
+        // Cada degrau refaz a paleta e a tela. Enviar apenas mudancas.
+        lamps: function (k) {
+            if (k===energy) return;
+            energy=k;
+            g.night(fx.penumbra,k);
+        },
+        hit: function (body) { body.tint(fx.impacto).halo(fx.impacto,44,0.15); return g.now+fx.duracao_impacto; }
     };
 };

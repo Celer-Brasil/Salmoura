@@ -14,6 +14,17 @@ const CENAS := {
 	"bombas": Vector3(3.6, 0, -3.5),
 	"radio": Vector3(4.7, 0, -0.9),
 	"vigia": Vector3(4.7, 0, -0.9),
+	"salina": Vector3(0.85, 0, -3.3),
+	"doca": Vector3(0.85, 0, -3.3),
+	"fundicao": Vector3(0.85, 0, -3.3),
+	"estufa": Vector3(0.85, 0, -3.3),
+	"aquario": Vector3(0.85, 0, -3.3),
+	"cupula": Vector3(0.85, 0, -3.3),
+	"telegrafo": Vector3(0.85, 0, -3.3),
+	"sinos": Vector3(4.7, 0, -0.9),
+	"velorio": Vector3(8.55, 0, -3.3),
+	"cripta": Vector3(4.7, 0, -0.9),
+	"sonar": Vector3(0.85, 0, -3.3),
 	"lanterna": Vector3(4.7, 0, -4.15),
 }
 

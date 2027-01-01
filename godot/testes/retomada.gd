@@ -29,6 +29,6 @@ func executar() -> void:
 		jogo.queue_free()
 		await process_frame
 	saida.close()
-	assert(salas.size() == 12)
-	print("OK: retomada de ",total," gravacoes reais do simulador nas 12 salas do Godot")
+	assert(salas.size() == 23)
+	print("OK: retomada de ",total," gravacoes reais do simulador nas 23 salas do Godot")
 	quit()

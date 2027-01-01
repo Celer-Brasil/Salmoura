@@ -8,7 +8,7 @@ import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-APP = ROOT / "build/SalmouraGodot"
+APP = ROOT / "build/Salmoura"
 REPO = "https://raw.githubusercontent.com/Celer-Brasil/Salmoura/"
 NATIVE = {"c3d.bin", "farol.bin"}
 
@@ -16,7 +16,7 @@ NATIVE = {"c3d.bin", "farol.bin"}
 def assets():
     rooms = {p.stem for p in (ROOT / "godot/salas").glob("*.tscn")}
     expected = {name + ".bin" for name in rooms | {"alagada", "panorama", "models"}}
-    if {p.name for p in APP.glob("*.bin")} != expected | NATIVE or len(rooms) != 12:
+    if {p.name for p in APP.glob("*.bin")} != expected | NATIVE or len(rooms) != 20:
         raise ValueError("Exporte a campanha completa da S31 antes de publicar.")
     return sorted(expected)
 
@@ -55,8 +55,9 @@ def build(dest, revision):
     meta = folder / "app.json"
     app = json.loads(meta.read_text())
     app["permissions"].append("net")
+    size = f"{sum(row[1] for row in index)/1048576:.1f}".replace(".", ",")
     app["description"] = ("Sobreviva no Ilhéu Raso e resgate a tripulação. "
-                          "Guition S31 com CLRN. Na primeira abertura, baixe 8,4 MiB "
+                          f"Guition S31 com CLRN. Na primeira abertura, baixe {size} MiB "
                           "por Wi-Fi para o microSD. Depois, jogue offline.")
     meta.write_text(json.dumps(app, ensure_ascii=False, indent=2) + "\n")
     # Somente nativeLoadFile recebe o diretorio dos dados. Os dois executaveis

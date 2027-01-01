@@ -1,0 +1,32 @@
+{
+  "bones": {
+    "quadril": "pelvis",
+    "ventre": "spine_01",
+    "peito": "spine_03",
+    "cabeca": "Head",
+    "coxaD": "thigh_r",
+    "canelaD": "calf_r",
+    "peD": "foot_r",
+    "coxaE": "thigh_l",
+    "canelaE": "calf_l",
+    "peE": "foot_l",
+    "bracoD": "upperarm_r",
+    "anteD": "lowerarm_r",
+    "maoD": "hand_r",
+    "bracoE": "upperarm_l",
+    "anteE": "lowerarm_l",
+    "maoE": "hand_l"
+  },
+  "down": [
+    "bracoD",
+    "bracoE",
+    "anteD",
+    "anteE",
+    "maoD",
+    "maoE",
+    "coxaD",
+    "coxaE",
+    "canelaD",
+    "canelaE"
+  ]
+}

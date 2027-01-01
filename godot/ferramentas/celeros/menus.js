@@ -71,8 +71,10 @@
             bagItem=g.spawn(UI.catalog.modelos[item] || item,{slot:20,x:0,y:0,z:0});
             if (item==="farol") {
                 bagItem.reflectionMesh("espelho").play("facho",{mode:"repeat",fade:0});
+                // Na miniatura de 384 x 288, manter as ondas e a iluminacao por
+                // vertice. O ruido por pixel custa uma sincronizacao na S31.
                 sea=g.spawn("mar",{slot:22,scale:4}).shader("water",
-                    {color:0x071b35,accent:0x188992,height:.055,frequency:1.3,foam:.65}).reflection(.8);
+                    {color:0x071b35,accent:0x188992,height:.055,frequency:1.3,foam:.65,detail:0}).reflection(.8);
                 g.light(3,{type:"directional",direction:[.5,1,-1],color:0xffe2c2,power:1.35});
             }
             if (item==="sinalizador") bagItem.move(-.12,0).tilt(-65).lift(.07);

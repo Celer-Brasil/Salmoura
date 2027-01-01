@@ -36,7 +36,7 @@
                 p=g.data.spots[a[0]];
                 hints.push({x:p[0],y:p[1],star:g.spawn("brilho",{
                     x:p[0],y:p[1],z:p[2]+perfil.altura_indicio,scale:size,yaw:spin
-                })});
+                }).halo(0x603711,17,0)});
             }
         }
     }

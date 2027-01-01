@@ -8,6 +8,95 @@ func _initialize() -> void:
 	testar.call_deferred()
 
 
+func testar_caminhada(anim: AnimationPlayer, rig: Skeleton3D) -> void:
+	# Conferir o skin que vai ao renderizador, inclusive no pacote Linux sem o conversor.
+	var modelo := rig.get_node("Modelo") as MeshInstance3D
+	var dados := modelo.mesh.surface_get_arrays(0)
+	var botas := {rig.find_bone("peD"):[],rig.find_bone("peE"):[]}
+	for i in dados[Mesh.ARRAY_VERTEX].size():
+		var indice: int = dados[Mesh.ARRAY_BONES][4*i]
+		var osso := modelo.skin.get_bind_bone(indice)
+		if osso in botas:
+			botas[osso].append(modelo.skin.get_bind_pose(indice)*dados[Mesh.ARRAY_VERTEX][i])
+	testar_passos(anim,rig,botas)
+	var ciclo := anim.get_animation("anda")
+	assert(ciclo.loop_mode==Animation.LOOP_LINEAR and Timeline.frames(ciclo)==15)
+	assert(rig.get_bone_count()==16 and ciclo.get_track_count()==17)
+	var mao := rig.find_bone("maoD")
+	var anterior: Array[Quaternion] = []
+	var minimo := INF
+	var maximo := -INF
+	anim.play("anda")
+	for i in 121:
+		anim.seek(i/120.0,true,true)
+		var piso := INF
+		for pe in botas:
+			var pose := rig.get_bone_global_pose(pe)
+			var altura := INF
+			for v: Vector3 in botas[pe]:
+				altura = minf(altura,(pose*v).y)
+			if i==roundi(ciclo.get_marker_time(rig.get_bone_name(pe))*120):
+				assert(absf(altura)<0.016 and pose.origin.x>0.15,"Apoio fora da passada")
+			piso = minf(piso,altura)
+		minimo = minf(minimo,piso)
+		maximo = maxf(maximo,piso)
+		var arma := rig.get_bone_global_pose(mao)
+		assert(arma.basis.y.y>0.55 and arma.origin.z>0.19,"Sinalizador durante a caminhada")
+		# Inclui a emenda do último quadro com o início do ciclo.
+		for b in rig.get_bone_count():
+			var q := rig.get_bone_pose_rotation(b)
+			if i==0:
+				anterior.append(q)
+			assert(q.is_normalized() and anterior[b].angle_to(q)<deg_to_rad(15))
+			anterior[b] = q
+	assert(minimo > -0.003 and maximo < 0.012,"Altura da sola fora do limite")
+	print("OK: caminhada, 121 poses, apoios e sinalizador, altura da sola em mm ",minimo*1000," a ",maximo*1000)
+
+
+func testar_passos(anim: AnimationPlayer, rig: Skeleton3D, botas: Dictionary) -> void:
+	var apoios := 0
+	for nome in ["corre","esquiva","avanca","recua","ladoE","ladoD","cobertura"]:
+		var ciclo := anim.get_animation(nome)
+		assert(ciclo.get_track_count()==17)
+		assert((ciclo.loop_mode==Animation.LOOP_NONE)==(nome=="esquiva"))
+		anim.play(nome)
+		var mais_alto := -INF
+		var mais_baixo := INF
+		var quadril := INF
+		var anterior: Array[Quaternion] = []
+		for i in roundi(ciclo.length*120)+1:
+			anim.seek(minf(i/120.0,ciclo.length),true,true)
+			var piso := INF
+			for pe in botas:
+				var pose := rig.get_bone_global_pose(pe)
+				var altura := INF
+				for v: Vector3 in botas[pe]:
+					altura = minf(altura,(pose*v).y)
+				var marca := rig.get_bone_name(pe)
+				if ciclo.has_marker(marca) and i==roundi(ciclo.get_marker_time(marca)*120):
+					assert(absf(altura)<0.012,nome)
+					apoios += 1
+				piso = minf(piso,altura)
+			mais_baixo = minf(mais_baixo,piso)
+			mais_alto = maxf(mais_alto,piso)
+			quadril = minf(quadril,rig.get_bone_global_pose(0).origin.y)
+			for b in rig.get_bone_count():
+				var q := rig.get_bone_pose_rotation(b)
+				if i==0:
+					anterior.append(q)
+				assert(q.is_normalized() and anterior[b].angle_to(q)<deg_to_rad(15),nome)
+				anterior[b] = q
+		assert(mais_baixo > -0.006,nome)
+		if nome=="corre":
+			assert(mais_alto>0.06 and mais_alto<0.20 and is_equal_approx(ciclo.length,2.0/3))
+		else:
+			assert(mais_alto<0.02,nome)
+		if nome=="esquiva":
+			assert(quadril<0.73 and is_equal_approx(ciclo.length,0.3))
+	assert(apoios==12)
+	print("OK: corrida com voo, esquiva, passos direcionais e 12 contatos das botas")
+
+
 func testar_mira(anim: AnimationPlayer, rig: Skeleton3D) -> void:
 	var direita := rig.find_bone("maoD")
 	var esquerda := rig.find_bone("maoE")
@@ -79,6 +168,7 @@ func testar() -> void:
 				assert(Vector2(p.x,-p.z).distance_to(Vector2(v[0],v[1])) < 0.001)
 				apoios += 1
 		if id == "dalva":
+			testar_caminhada(anim,rig)
 			testar_mira(anim,rig)
 			var ciclo := anim.get_animation("anda").duplicate() as Animation
 			ciclo.length = 1.02

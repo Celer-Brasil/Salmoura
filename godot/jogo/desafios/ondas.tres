@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "CARTAS AO VENTO"
+instrucao = "Desloque cada onda azul até coincidir com as marcas douradas."
+resposta = "Dalva envia os recados guardados na Doca. As respostas chegam uma a uma. A última diz que o pão ainda está quente."

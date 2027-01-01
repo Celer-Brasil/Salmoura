@@ -1,0 +1,2483 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/finish.gd" id="sal_f"]
+[ext_resource type="Script" path="res://addons/c3d_fixed/piece.gd" id="sal_p"]
+[ext_resource type="Script" path="res://addons/c3d_fixed/area_light.gd" id="sal_a"]
+
+[sub_resource type="StandardMaterial3D" id="sal_bronze"]
+resource_name = "bronze"
+albedo_color = Color(0.7098, 0.53333, 0.28235, 1)
+metallic = 0.8
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "liso"
+
+[sub_resource type="StandardMaterial3D" id="sal_chapa"]
+resource_name = "chapa"
+albedo_color = Color(0.20784, 0.2549, 0.29412, 1)
+metallic = 0.72
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "gasto"
+
+[sub_resource type="StandardMaterial3D" id="sal_ciano"]
+resource_name = "ciano"
+albedo_color = Color(0.2902, 1.0, 0.92157, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "liso"
+emission_enabled = true
+emission = Color(0.2902, 1.0, 0.92157, 1)
+emission_energy_multiplier = 3
+
+[sub_resource type="StandardMaterial3D" id="sal_ambre"]
+resource_name = "ambre"
+albedo_color = Color(1.0, 0.58431, 0.2, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "liso"
+emission_enabled = true
+emission = Color(1.0, 0.58431, 0.2, 1)
+emission_energy_multiplier = 4
+
+[sub_resource type="StandardMaterial3D" id="sal_tinta"]
+resource_name = "tinta"
+albedo_color = Color(0.07843, 0.32941, 0.33725, 1)
+metallic = 0.45
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "gasto"
+
+[sub_resource type="StandardMaterial3D" id="sal_piso"]
+resource_name = "piso"
+albedo_color = Color(0.31373, 0.27059, 0.45098, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "azulejo"
+
+[sub_resource type="StandardMaterial3D" id="sal_parede"]
+resource_name = "parede"
+albedo_color = Color(0.19216, 0.14902, 0.34902, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "gasto"
+
+[sub_resource type="StandardMaterial3D" id="sal_vermelho"]
+resource_name = "vermelho"
+albedo_color = Color(0.57255, 0.23529, 0.16471, 1)
+metallic = 0.34
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "gasto"
+
+[sub_resource type="StandardMaterial3D" id="sal_agua"]
+resource_name = "agua"
+albedo_color = Color(0.17647, 0.53333, 0.56078, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "agua"
+
+[sub_resource type="StandardMaterial3D" id="sal_sal"]
+resource_name = "sal"
+albedo_color = Color(0.89804, 0.96863, 0.92941, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "gasto"
+
+[sub_resource type="StandardMaterial3D" id="sal_tela"]
+resource_name = "tela"
+albedo_color = Color(0.05098, 0.14902, 0.16471, 1)
+metallic = 0.24
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "liso"
+
+[sub_resource type="BoxMesh" id="sal_0"]
+material = SubResource("sal_piso")
+size = Vector3(9.8, 0.2, 7)
+
+[sub_resource type="BoxMesh" id="sal_1"]
+material = SubResource("sal_chapa")
+size = Vector3(9.8, 0.2, 7)
+
+[sub_resource type="BoxMesh" id="sal_2"]
+material = SubResource("sal_parede")
+size = Vector3(9.8, 4.5, 0.2)
+
+[sub_resource type="CylinderMesh" id="sal_3"]
+material = SubResource("sal_bronze")
+top_radius = 0.068
+bottom_radius = 0.068
+height = 9.5
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_4"]
+material = SubResource("sal_chapa")
+top_radius = 0.068
+bottom_radius = 0.068
+height = 9.5
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_5"]
+material = SubResource("sal_chapa")
+top_radius = 0.16
+bottom_radius = 0.16
+height = 9.5
+radial_segments = 32
+rings = 1
+
+[sub_resource type="BoxMesh" id="sal_6"]
+material = SubResource("sal_chapa")
+size = Vector3(0.17, 4.4, 0.31)
+
+[sub_resource type="BoxMesh" id="sal_7"]
+material = SubResource("sal_bronze")
+size = Vector3(0.21, 0.13, 0.35)
+
+[sub_resource type="BoxMesh" id="sal_8"]
+material = SubResource("sal_parede")
+size = Vector3(0.2, 4.5, 7)
+
+[sub_resource type="CylinderMesh" id="sal_9"]
+material = SubResource("sal_chapa")
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.98
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_10"]
+material = SubResource("sal_chapa")
+top_radius = 0.08
+bottom_radius = 0.24
+height = 0.23
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_11"]
+material = SubResource("sal_ambre")
+top_radius = 0.105
+bottom_radius = 0.105
+height = 0.08
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_12"]
+material = SubResource("sal_ciano")
+top_radius = 0.105
+bottom_radius = 0.105
+height = 0.08
+radial_segments = 32
+rings = 1
+
+[sub_resource type="BoxMesh" id="sal_13"]
+material = SubResource("sal_chapa")
+size = Vector3(1.64, 2.4, 0.11)
+
+[sub_resource type="BoxMesh" id="sal_14"]
+material = SubResource("sal_tinta")
+size = Vector3(1.31, 2.26, 0.105)
+
+[sub_resource type="BoxMesh" id="sal_15"]
+material = SubResource("sal_bronze")
+size = Vector3(1.3, 0.09, 0.05)
+
+[sub_resource type="TorusMesh" id="sal_16"]
+material = SubResource("sal_bronze")
+inner_radius = 0.21
+outer_radius = 0.27
+rings = 48
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="sal_17"]
+material = SubResource("sal_bronze")
+size = Vector3(0.47, 0.044, 0.04)
+
+[sub_resource type="BoxMesh" id="sal_18"]
+material = SubResource("sal_ciano")
+size = Vector3(0.68, 0.066, 0.09)
+
+[sub_resource type="BoxMesh" id="sal_19"]
+material = SubResource("sal_tinta")
+size = Vector3(2.1, 1, 0.9)
+
+[sub_resource type="BoxMesh" id="sal_20"]
+material = SubResource("sal_bronze")
+size = Vector3(2.32, 0.09, 1.01)
+
+[sub_resource type="BoxMesh" id="sal_21"]
+material = SubResource("sal_chapa")
+size = Vector3(1.87, 0.78, 0.59)
+
+[sub_resource type="CylinderMesh" id="sal_22"]
+material = SubResource("sal_bronze")
+top_radius = 0.052
+bottom_radius = 0.052
+height = 0.09
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_23"]
+material = SubResource("sal_ambre")
+top_radius = 0.052
+bottom_radius = 0.052
+height = 0.09
+radial_segments = 32
+rings = 1
+
+[sub_resource type="BoxMesh" id="sal_24"]
+material = SubResource("sal_ambre")
+size = Vector3(0.151, 0.114, 0.035)
+
+[sub_resource type="BoxMesh" id="sal_25"]
+material = SubResource("sal_ciano")
+size = Vector3(0.151, 0.114, 0.035)
+
+[sub_resource type="StandardMaterial3D" id="sal_folha"]
+resource_name = "folha"
+albedo_color = Color(0.28235, 0.65882, 0.4, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "gasto"
+
+[sub_resource type="StandardMaterial3D" id="sal_lima"]
+resource_name = "lima"
+albedo_color = Color(0.7451, 1.0, 0.43922, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "liso"
+emission_enabled = true
+emission = Color(0.7451, 1.0, 0.43922, 1)
+emission_energy_multiplier = 2
+
+[sub_resource type="StandardMaterial3D" id="sal_rosa"]
+resource_name = "rosa"
+albedo_color = Color(1.0, 0.2549, 0.46667, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "liso"
+emission_enabled = true
+emission = Color(1.0, 0.2549, 0.46667, 1)
+emission_energy_multiplier = 3
+
+[sub_resource type="StandardMaterial3D" id="sal_estrela"]
+resource_name = "estrela"
+albedo_color = Color(0.69412, 0.72941, 1.0, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "liso"
+emission_enabled = true
+emission = Color(0.69412, 0.72941, 1.0, 1)
+emission_energy_multiplier = 4
+
+[sub_resource type="StandardMaterial3D" id="sal_madeira"]
+resource_name = "madeira"
+albedo_color = Color(0.67059, 0.43922, 0.22353, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "tabua"
+
+[sub_resource type="StandardMaterial3D" id="sal_corda"]
+resource_name = "corda"
+albedo_color = Color(0.8549, 0.70196, 0.47059, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "gasto"
+
+[sub_resource type="StandardMaterial3D" id="sal_abismo"]
+resource_name = "abismo"
+albedo_color = Color(0.02353, 0.08235, 0.16078, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "liso"
+
+[sub_resource type="BoxMesh" id="sal_26"]
+material = SubResource("sal_chapa")
+size = Vector3(3.35, 0.3, 1.46)
+
+[sub_resource type="BoxMesh" id="sal_27"]
+material = SubResource("sal_abismo")
+size = Vector3(3.34, 3.2, 0.32)
+
+[sub_resource type="CylinderMesh" id="sal_28"]
+material = SubResource("sal_estrela")
+top_radius = 0.02769906487687963
+bottom_radius = 0.02769906487687963
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_29"]
+material = SubResource("sal_estrela")
+top_radius = 0.030368824929973757
+bottom_radius = 0.030368824929973757
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_30"]
+material = SubResource("sal_estrela")
+top_radius = 0.030810491056964588
+bottom_radius = 0.030810491056964588
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_31"]
+material = SubResource("sal_estrela")
+top_radius = 0.013377325257716031
+bottom_radius = 0.013377325257716031
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_32"]
+material = SubResource("sal_estrela")
+top_radius = 0.02241897804395454
+bottom_radius = 0.02241897804395454
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_33"]
+material = SubResource("sal_estrela")
+top_radius = 0.01555132580974081
+bottom_radius = 0.01555132580974081
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_34"]
+material = SubResource("sal_estrela")
+top_radius = 0.027080234484211978
+bottom_radius = 0.027080234484211978
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_35"]
+material = SubResource("sal_estrela")
+top_radius = 0.013914115786376966
+bottom_radius = 0.013914115786376966
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_36"]
+material = SubResource("sal_estrela")
+top_radius = 0.011037272106253227
+bottom_radius = 0.011037272106253227
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_37"]
+material = SubResource("sal_estrela")
+top_radius = 0.015525104553719377
+bottom_radius = 0.015525104553719377
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_38"]
+material = SubResource("sal_estrela")
+top_radius = 0.017075408522685458
+bottom_radius = 0.017075408522685458
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_39"]
+material = SubResource("sal_estrela")
+top_radius = 0.02523444002226244
+bottom_radius = 0.02523444002226244
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_40"]
+material = SubResource("sal_estrela")
+top_radius = 0.025503480763245073
+bottom_radius = 0.025503480763245073
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_41"]
+material = SubResource("sal_estrela")
+top_radius = 0.01727456685493122
+bottom_radius = 0.01727456685493122
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_42"]
+material = SubResource("sal_estrela")
+top_radius = 0.014059740100354332
+bottom_radius = 0.014059740100354332
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_43"]
+material = SubResource("sal_estrela")
+top_radius = 0.023665309945560743
+bottom_radius = 0.023665309945560743
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_44"]
+material = SubResource("sal_estrela")
+top_radius = 0.018095834094185168
+bottom_radius = 0.018095834094185168
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_45"]
+material = SubResource("sal_estrela")
+top_radius = 0.021095648919230818
+bottom_radius = 0.021095648919230818
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_46"]
+material = SubResource("sal_estrela")
+top_radius = 0.025798051816959093
+bottom_radius = 0.025798051816959093
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_47"]
+material = SubResource("sal_estrela")
+top_radius = 0.011480176828307135
+bottom_radius = 0.011480176828307135
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_48"]
+material = SubResource("sal_estrela")
+top_radius = 0.011379418242949132
+bottom_radius = 0.011379418242949132
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_49"]
+material = SubResource("sal_estrela")
+top_radius = 0.023148895410194367
+bottom_radius = 0.023148895410194367
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_50"]
+material = SubResource("sal_estrela")
+top_radius = 0.014799309246972004
+bottom_radius = 0.014799309246972004
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_51"]
+material = SubResource("sal_estrela")
+top_radius = 0.02687046466147767
+bottom_radius = 0.02687046466147767
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_52"]
+material = SubResource("sal_estrela")
+top_radius = 0.018232018074113253
+bottom_radius = 0.018232018074113253
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_53"]
+material = SubResource("sal_estrela")
+top_radius = 0.027287663308678902
+bottom_radius = 0.027287663308678902
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_54"]
+material = SubResource("sal_estrela")
+top_radius = 0.02774176022941799
+bottom_radius = 0.02774176022941799
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_55"]
+material = SubResource("sal_estrela")
+top_radius = 0.03086180388588586
+bottom_radius = 0.03086180388588586
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_56"]
+material = SubResource("sal_estrela")
+top_radius = 0.023827378299945107
+bottom_radius = 0.023827378299945107
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_57"]
+material = SubResource("sal_estrela")
+top_radius = 0.030408150007983605
+bottom_radius = 0.030408150007983605
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_58"]
+material = SubResource("sal_estrela")
+top_radius = 0.01765279969893092
+bottom_radius = 0.01765279969893092
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_59"]
+material = SubResource("sal_estrela")
+top_radius = 0.014126228937088219
+bottom_radius = 0.014126228937088219
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_60"]
+material = SubResource("sal_estrela")
+top_radius = 0.014392118752916941
+bottom_radius = 0.014392118752916941
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_61"]
+material = SubResource("sal_estrela")
+top_radius = 0.02220414556857752
+bottom_radius = 0.02220414556857752
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_62"]
+material = SubResource("sal_estrela")
+top_radius = 0.023473164634559236
+bottom_radius = 0.023473164634559236
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_63"]
+material = SubResource("sal_estrela")
+top_radius = 0.019856902920143374
+bottom_radius = 0.019856902920143374
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_64"]
+material = SubResource("sal_estrela")
+top_radius = 0.011687145619354791
+bottom_radius = 0.011687145619354791
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_65"]
+material = SubResource("sal_estrela")
+top_radius = 0.01374200837021552
+bottom_radius = 0.01374200837021552
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_66"]
+material = SubResource("sal_estrela")
+top_radius = 0.024238385161954284
+bottom_radius = 0.024238385161954284
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_67"]
+material = SubResource("sal_estrela")
+top_radius = 0.02012565900260918
+bottom_radius = 0.02012565900260918
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_68"]
+material = SubResource("sal_estrela")
+top_radius = 0.017191071450451394
+bottom_radius = 0.017191071450451394
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_69"]
+material = SubResource("sal_estrela")
+top_radius = 0.0288973060887686
+bottom_radius = 0.0288973060887686
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_70"]
+material = SubResource("sal_estrela")
+top_radius = 0.02125133896965995
+bottom_radius = 0.02125133896965995
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_71"]
+material = SubResource("sal_estrela")
+top_radius = 0.017111474960086474
+bottom_radius = 0.017111474960086474
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_72"]
+material = SubResource("sal_estrela")
+top_radius = 0.018917015703493023
+bottom_radius = 0.018917015703493023
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_73"]
+material = SubResource("sal_estrela")
+top_radius = 0.024166264390051623
+bottom_radius = 0.024166264390051623
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_74"]
+material = SubResource("sal_estrela")
+top_radius = 0.012871885741718875
+bottom_radius = 0.012871885741718875
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_75"]
+material = SubResource("sal_estrela")
+top_radius = 0.029215122942323344
+bottom_radius = 0.029215122942323344
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_76"]
+material = SubResource("sal_bronze")
+top_radius = 0.17
+bottom_radius = 0.41
+height = 1
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_77"]
+material = SubResource("sal_ambre")
+top_radius = 0.32
+bottom_radius = 0.32
+height = 0.2
+radial_segments = 32
+rings = 1
+
+[sub_resource type="TorusMesh" id="sal_78"]
+material = SubResource("sal_estrela")
+inner_radius = 0.526
+outer_radius = 0.574
+rings = 48
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="sal_79"]
+material = SubResource("sal_rosa")
+top_radius = 0.091
+bottom_radius = 0.091
+height = 0.16
+radial_segments = 32
+rings = 1
+
+[sub_resource type="TorusMesh" id="sal_80"]
+material = SubResource("sal_bronze")
+inner_radius = 0.756
+outer_radius = 0.804
+rings = 48
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="sal_81"]
+material = SubResource("sal_lima")
+top_radius = 0.091
+bottom_radius = 0.091
+height = 0.16
+radial_segments = 32
+rings = 1
+
+[sub_resource type="TorusMesh" id="sal_82"]
+material = SubResource("sal_estrela")
+inner_radius = 0.986
+outer_radius = 1.034
+rings = 48
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="sal_83"]
+material = SubResource("sal_ciano")
+top_radius = 0.091
+bottom_radius = 0.091
+height = 0.16
+radial_segments = 32
+rings = 1
+
+[sub_resource type="TorusMesh" id="sal_84"]
+material = SubResource("sal_bronze")
+inner_radius = 1.216
+outer_radius = 1.264
+rings = 48
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="sal_85"]
+material = SubResource("sal_ambre")
+top_radius = 0.091
+bottom_radius = 0.091
+height = 0.16
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_86"]
+material = SubResource("sal_estrela")
+top_radius = 0.027272859934491477
+bottom_radius = 0.027272859934491477
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_87"]
+material = SubResource("sal_estrela")
+top_radius = 0.026952413465229277
+bottom_radius = 0.026952413465229277
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_88"]
+material = SubResource("sal_estrela")
+top_radius = 0.016897893172054604
+bottom_radius = 0.016897893172054604
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_89"]
+material = SubResource("sal_estrela")
+top_radius = 0.025508542083469712
+bottom_radius = 0.025508542083469712
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_90"]
+material = SubResource("sal_estrela")
+top_radius = 0.024643535135326064
+bottom_radius = 0.024643535135326064
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_91"]
+material = SubResource("sal_estrela")
+top_radius = 0.022486808734000156
+bottom_radius = 0.022486808734000156
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_92"]
+material = SubResource("sal_estrela")
+top_radius = 0.020721718766282177
+bottom_radius = 0.020721718766282177
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_93"]
+material = SubResource("sal_estrela")
+top_radius = 0.027750144880175465
+bottom_radius = 0.027750144880175465
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_94"]
+material = SubResource("sal_estrela")
+top_radius = 0.02649437440699204
+bottom_radius = 0.02649437440699204
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_95"]
+material = SubResource("sal_estrela")
+top_radius = 0.02870047133134256
+bottom_radius = 0.02870047133134256
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_96"]
+material = SubResource("sal_estrela")
+top_radius = 0.03149856595434076
+bottom_radius = 0.03149856595434076
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_97"]
+material = SubResource("sal_estrela")
+top_radius = 0.022116141696157318
+bottom_radius = 0.022116141696157318
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_98"]
+material = SubResource("sal_estrela")
+top_radius = 0.03068501551397853
+bottom_radius = 0.03068501551397853
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_99"]
+material = SubResource("sal_estrela")
+top_radius = 0.026113415994405927
+bottom_radius = 0.026113415994405927
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_100"]
+material = SubResource("sal_estrela")
+top_radius = 0.027387804192757017
+bottom_radius = 0.027387804192757017
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_101"]
+material = SubResource("sal_estrela")
+top_radius = 0.01983663264182201
+bottom_radius = 0.01983663264182201
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_102"]
+material = SubResource("sal_estrela")
+top_radius = 0.02437420003626367
+bottom_radius = 0.02437420003626367
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_103"]
+material = SubResource("sal_estrela")
+top_radius = 0.01436048442360321
+bottom_radius = 0.01436048442360321
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_104"]
+material = SubResource("sal_estrela")
+top_radius = 0.015599801450512856
+bottom_radius = 0.015599801450512856
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_105"]
+material = SubResource("sal_estrela")
+top_radius = 0.011879095813004942
+bottom_radius = 0.011879095813004942
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_106"]
+material = SubResource("sal_estrela")
+top_radius = 0.012137003226041845
+bottom_radius = 0.012137003226041845
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_107"]
+material = SubResource("sal_estrela")
+top_radius = 0.014812491477548324
+bottom_radius = 0.014812491477548324
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_108"]
+material = SubResource("sal_estrela")
+top_radius = 0.020771933439173523
+bottom_radius = 0.020771933439173523
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_109"]
+material = SubResource("sal_estrela")
+top_radius = 0.02339345244535574
+bottom_radius = 0.02339345244535574
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_110"]
+material = SubResource("sal_estrela")
+top_radius = 0.011013872931606529
+bottom_radius = 0.011013872931606529
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_111"]
+material = SubResource("sal_estrela")
+top_radius = 0.019610888609248596
+bottom_radius = 0.019610888609248596
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_112"]
+material = SubResource("sal_estrela")
+top_radius = 0.018851472774533806
+bottom_radius = 0.018851472774533806
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_113"]
+material = SubResource("sal_estrela")
+top_radius = 0.012991254942125885
+bottom_radius = 0.012991254942125885
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_114"]
+material = SubResource("sal_estrela")
+top_radius = 0.02319882100192478
+bottom_radius = 0.02319882100192478
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_115"]
+material = SubResource("sal_estrela")
+top_radius = 0.019801140461818117
+bottom_radius = 0.019801140461818117
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_116"]
+material = SubResource("sal_estrela")
+top_radius = 0.018758297114200274
+bottom_radius = 0.018758297114200274
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_117"]
+material = SubResource("sal_estrela")
+top_radius = 0.022841041907799668
+bottom_radius = 0.022841041907799668
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_118"]
+material = SubResource("sal_estrela")
+top_radius = 0.023780807755197995
+bottom_radius = 0.023780807755197995
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_119"]
+material = SubResource("sal_estrela")
+top_radius = 0.011019897043846026
+bottom_radius = 0.011019897043846026
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_120"]
+material = SubResource("sal_estrela")
+top_radius = 0.023918528820037064
+bottom_radius = 0.023918528820037064
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_121"]
+material = SubResource("sal_estrela")
+top_radius = 0.029716917387024935
+bottom_radius = 0.029716917387024935
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_122"]
+material = SubResource("sal_estrela")
+top_radius = 0.01575305315376531
+bottom_radius = 0.01575305315376531
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_123"]
+material = SubResource("sal_estrela")
+top_radius = 0.018975391209585385
+bottom_radius = 0.018975391209585385
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_124"]
+material = SubResource("sal_estrela")
+top_radius = 0.023512009542233946
+bottom_radius = 0.023512009542233946
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_125"]
+material = SubResource("sal_estrela")
+top_radius = 0.021422415601256743
+bottom_radius = 0.021422415601256743
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_126"]
+material = SubResource("sal_estrela")
+top_radius = 0.03166980677438719
+bottom_radius = 0.03166980677438719
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_127"]
+material = SubResource("sal_estrela")
+top_radius = 0.021015649694943975
+bottom_radius = 0.021015649694943975
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_128"]
+material = SubResource("sal_estrela")
+top_radius = 0.020312820309069054
+bottom_radius = 0.020312820309069054
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_129"]
+material = SubResource("sal_estrela")
+top_radius = 0.028362911382616804
+bottom_radius = 0.028362911382616804
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_130"]
+material = SubResource("sal_estrela")
+top_radius = 0.016749540009445743
+bottom_radius = 0.016749540009445743
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_131"]
+material = SubResource("sal_estrela")
+top_radius = 0.01615886382231485
+bottom_radius = 0.01615886382231485
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_132"]
+material = SubResource("sal_estrela")
+top_radius = 0.03176532928645835
+bottom_radius = 0.03176532928645835
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_133"]
+material = SubResource("sal_estrela")
+top_radius = 0.0209672599277094
+bottom_radius = 0.0209672599277094
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[node name="cupula" type="Node3D"]
+
+[node name="Estrutura" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Chao1" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(4.7, -0.1, -3.3)
+mesh = SubResource("sal_0")
+
+[node name="Teto2" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(4.7, 4.5, -3.3)
+mesh = SubResource("sal_1")
+
+[node name="Parede3" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(4.7, 2.2, 0.1)
+mesh = SubResource("sal_2")
+
+[node name="Vapor4" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(4.7, 2.62, -0.1)
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("sal_3")
+
+[node name="Vapor5" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(4.7, 2.88, -0.1)
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("sal_4")
+
+[node name="Vapor6" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(4.7, 3.37, -0.1)
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("sal_5")
+
+[node name="Pilar7" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(0.26, 2.2, -0.1)
+mesh = SubResource("sal_6")
+script = ExtResource("sal_p")
+chanfro = 0.025
+
+[node name="Cinta8" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(0.26, 0.34, -0.1)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta9" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(0.26, 2.61, -0.1)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta10" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(0.26, 3.37, -0.1)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Pilar11" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(3.8, 2.2, -0.1)
+mesh = SubResource("sal_6")
+script = ExtResource("sal_p")
+chanfro = 0.025
+
+[node name="Cinta12" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(3.8, 0.34, -0.1)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta13" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(3.8, 2.61, -0.1)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta14" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(3.8, 3.37, -0.1)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Pilar15" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(5.6, 2.2, -0.1)
+mesh = SubResource("sal_6")
+script = ExtResource("sal_p")
+chanfro = 0.025
+
+[node name="Cinta16" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(5.6, 0.34, -0.1)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta17" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(5.6, 2.61, -0.1)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta18" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(5.6, 3.37, -0.1)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Pilar19" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(9.14, 2.2, -0.1)
+mesh = SubResource("sal_6")
+script = ExtResource("sal_p")
+chanfro = 0.025
+
+[node name="Cinta20" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(9.14, 0.34, -0.1)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta21" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(9.14, 2.61, -0.1)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta22" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(9.14, 3.37, -0.1)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Parede23" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(4.7, 2.2, -6.7)
+mesh = SubResource("sal_2")
+
+[node name="Vapor24" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(4.7, 2.62, -6.5)
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("sal_3")
+
+[node name="Vapor25" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(4.7, 2.88, -6.5)
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("sal_4")
+
+[node name="Vapor26" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(4.7, 3.37, -6.5)
+rotation = Vector3(0, 0, 1.570796)
+mesh = SubResource("sal_5")
+
+[node name="Pilar27" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(0.26, 2.2, -6.5)
+mesh = SubResource("sal_6")
+script = ExtResource("sal_p")
+chanfro = 0.025
+
+[node name="Cinta28" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(0.26, 0.34, -6.5)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta29" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(0.26, 2.61, -6.5)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta30" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(0.26, 3.37, -6.5)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Pilar31" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(3.8, 2.2, -6.5)
+mesh = SubResource("sal_6")
+script = ExtResource("sal_p")
+chanfro = 0.025
+
+[node name="Cinta32" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(3.8, 0.34, -6.5)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta33" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(3.8, 2.61, -6.5)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta34" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(3.8, 3.37, -6.5)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Pilar35" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(5.6, 2.2, -6.5)
+mesh = SubResource("sal_6")
+script = ExtResource("sal_p")
+chanfro = 0.025
+
+[node name="Cinta36" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(5.6, 0.34, -6.5)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta37" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(5.6, 2.61, -6.5)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta38" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(5.6, 3.37, -6.5)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Pilar39" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(9.14, 2.2, -6.5)
+mesh = SubResource("sal_6")
+script = ExtResource("sal_p")
+chanfro = 0.025
+
+[node name="Cinta40" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(9.14, 0.34, -6.5)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta41" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(9.14, 2.61, -6.5)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Cinta42" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(9.14, 3.37, -6.5)
+mesh = SubResource("sal_7")
+script = ExtResource("sal_p")
+chanfro = 0.012
+
+[node name="Parede43" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(-0.1, 2.2, -3.3)
+mesh = SubResource("sal_8")
+
+[node name="Parede44" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(9.5, 2.2, -3.3)
+mesh = SubResource("sal_8")
+
+[node name="Fio45" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(2.6, 3.93, -4.55)
+mesh = SubResource("sal_9")
+
+[node name="Cupula46" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(2.6, 3.48, -4.55)
+mesh = SubResource("sal_10")
+
+[node name="Luz47" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(2.6, 3.33, -4.55)
+mesh = SubResource("sal_11")
+
+[node name="Fio48" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(6.9, 3.93, -2.03)
+mesh = SubResource("sal_9")
+
+[node name="Cupula49" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(6.9, 3.48, -2.03)
+mesh = SubResource("sal_10")
+
+[node name="Luz50" type="MeshInstance3D" parent="Estrutura"]
+position = Vector3(6.9, 3.33, -2.03)
+mesh = SubResource("sal_12")
+
+[node name="Saida0" type="Node3D" parent="."]
+position = Vector3(0.0, 0, -3.3)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="Marco1" type="MeshInstance3D" parent="Saida0"]
+position = Vector3(0, 1.2, 0.055)
+mesh = SubResource("sal_13")
+script = ExtResource("sal_p")
+chanfro = 0.045
+
+[node name="Porta2" type="MeshInstance3D" parent="Saida0"]
+position = Vector3(0, 1.13, 0.115)
+mesh = SubResource("sal_14")
+script = ExtResource("sal_p")
+chanfro = 0.04
+
+[node name="Travessa3" type="MeshInstance3D" parent="Saida0"]
+position = Vector3(0, 0.37, 0.192)
+mesh = SubResource("sal_15")
+script = ExtResource("sal_p")
+chanfro = 0.01
+
+[node name="Travessa4" type="MeshInstance3D" parent="Saida0"]
+position = Vector3(0, 1.96, 0.192)
+mesh = SubResource("sal_15")
+script = ExtResource("sal_p")
+chanfro = 0.01
+
+[node name="Volante5" type="MeshInstance3D" parent="Saida0"]
+position = Vector3(0, 1.21, 0.255)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_16")
+
+[node name="Raio6" type="MeshInstance3D" parent="Saida0"]
+position = Vector3(0, 1.21, 0.255)
+mesh = SubResource("sal_17")
+script = ExtResource("sal_p")
+chanfro = 0.01
+
+[node name="Raio7" type="MeshInstance3D" parent="Saida0"]
+position = Vector3(0, 1.21, 0.255)
+rotation = Vector3(0, 0, 1.047198)
+mesh = SubResource("sal_17")
+script = ExtResource("sal_p")
+chanfro = 0.01
+
+[node name="Raio8" type="MeshInstance3D" parent="Saida0"]
+position = Vector3(0, 1.21, 0.255)
+rotation = Vector3(0, 0, 2.094395)
+mesh = SubResource("sal_17")
+script = ExtResource("sal_p")
+chanfro = 0.01
+
+[node name="Indicador9" type="MeshInstance3D" parent="Saida0"]
+position = Vector3(0, 2.55, 0.12)
+mesh = SubResource("sal_18")
+
+[node name="Saida1" type="Node3D" parent="."]
+position = Vector3(9.4, 0, -3.3)
+rotation = Vector3(0, -1.570796, 0)
+
+[node name="Marco1" type="MeshInstance3D" parent="Saida1"]
+position = Vector3(0, 1.2, 0.055)
+mesh = SubResource("sal_13")
+script = ExtResource("sal_p")
+chanfro = 0.045
+
+[node name="Porta2" type="MeshInstance3D" parent="Saida1"]
+position = Vector3(0, 1.13, 0.115)
+mesh = SubResource("sal_14")
+script = ExtResource("sal_p")
+chanfro = 0.04
+
+[node name="Travessa3" type="MeshInstance3D" parent="Saida1"]
+position = Vector3(0, 0.37, 0.192)
+mesh = SubResource("sal_15")
+script = ExtResource("sal_p")
+chanfro = 0.01
+
+[node name="Travessa4" type="MeshInstance3D" parent="Saida1"]
+position = Vector3(0, 1.96, 0.192)
+mesh = SubResource("sal_15")
+script = ExtResource("sal_p")
+chanfro = 0.01
+
+[node name="Volante5" type="MeshInstance3D" parent="Saida1"]
+position = Vector3(0, 1.21, 0.255)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_16")
+
+[node name="Raio6" type="MeshInstance3D" parent="Saida1"]
+position = Vector3(0, 1.21, 0.255)
+mesh = SubResource("sal_17")
+script = ExtResource("sal_p")
+chanfro = 0.01
+
+[node name="Raio7" type="MeshInstance3D" parent="Saida1"]
+position = Vector3(0, 1.21, 0.255)
+rotation = Vector3(0, 0, 1.047198)
+mesh = SubResource("sal_17")
+script = ExtResource("sal_p")
+chanfro = 0.01
+
+[node name="Raio8" type="MeshInstance3D" parent="Saida1"]
+position = Vector3(0, 1.21, 0.255)
+rotation = Vector3(0, 0, 2.094395)
+mesh = SubResource("sal_17")
+script = ExtResource("sal_p")
+chanfro = 0.01
+
+[node name="Indicador9" type="MeshInstance3D" parent="Saida1"]
+position = Vector3(0, 2.55, 0.12)
+mesh = SubResource("sal_18")
+
+[node name="Bancada0" type="Node3D" parent="."]
+position = Vector3(2, 0, -6.6)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Base1" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(0, 0.5, 0.54)
+mesh = SubResource("sal_19")
+script = ExtResource("sal_p")
+chanfro = 0.045
+
+[node name="Borda2" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(0, 0.98, 0.55)
+mesh = SubResource("sal_20")
+script = ExtResource("sal_p")
+chanfro = 0.018
+
+[node name="Console3" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(0, 1.39, 0.44)
+mesh = SubResource("sal_21")
+script = ExtResource("sal_p")
+chanfro = 0.06
+
+[node name="Botao4" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(-0.67, 1.2, 0.76)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_22")
+
+[node name="Botao5" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(-0.67, 1.37, 0.76)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_22")
+
+[node name="Botao6" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(-0.67, 1.54, 0.76)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_23")
+
+[node name="Botao7" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(0.67, 1.2, 0.76)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_22")
+
+[node name="Botao8" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(0.67, 1.37, 0.76)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_22")
+
+[node name="Botao9" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(0.67, 1.54, 0.76)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_23")
+
+[node name="Placa10" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(-0.3075, 1.15, 0.753)
+mesh = SubResource("sal_24")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa11" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(-0.3075, 1.305, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa12" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(-0.3075, 1.46, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa13" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(-0.3075, 1.615, 0.753)
+mesh = SubResource("sal_24")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa14" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(-0.1025, 1.15, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa15" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(-0.1025, 1.305, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa16" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(-0.1025, 1.46, 0.753)
+mesh = SubResource("sal_24")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa17" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(-0.1025, 1.615, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa18" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(0.1025, 1.15, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa19" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(0.1025, 1.305, 0.753)
+mesh = SubResource("sal_24")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa20" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(0.1025, 1.46, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa21" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(0.1025, 1.615, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa22" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(0.3075, 1.15, 0.753)
+mesh = SubResource("sal_24")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa23" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(0.3075, 1.305, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa24" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(0.3075, 1.46, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa25" type="MeshInstance3D" parent="Bancada0"]
+position = Vector3(0.3075, 1.615, 0.753)
+mesh = SubResource("sal_24")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Reflexo" type="Node3D" parent="Bancada0"]
+position = Vector3(0, 2.3, 0.8)
+rotation = Vector3(-1.570796, 0, 0)
+script = ExtResource("sal_a")
+tamanho = Vector2(1.8, 0.55)
+potencia = 38
+cor = Color(1.0, 0.68235, 0.4, 1)
+
+[node name="Bancada1" type="Node3D" parent="."]
+position = Vector3(7.4, 0, 0)
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="Base1" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(0, 0.5, 0.54)
+mesh = SubResource("sal_19")
+script = ExtResource("sal_p")
+chanfro = 0.045
+
+[node name="Borda2" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(0, 0.98, 0.55)
+mesh = SubResource("sal_20")
+script = ExtResource("sal_p")
+chanfro = 0.018
+
+[node name="Console3" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(0, 1.39, 0.44)
+mesh = SubResource("sal_21")
+script = ExtResource("sal_p")
+chanfro = 0.06
+
+[node name="Botao4" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(-0.67, 1.2, 0.76)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_22")
+
+[node name="Botao5" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(-0.67, 1.37, 0.76)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_22")
+
+[node name="Botao6" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(-0.67, 1.54, 0.76)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_23")
+
+[node name="Botao7" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(0.67, 1.2, 0.76)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_22")
+
+[node name="Botao8" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(0.67, 1.37, 0.76)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_22")
+
+[node name="Botao9" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(0.67, 1.54, 0.76)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_23")
+
+[node name="Placa10" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(-0.3075, 1.15, 0.753)
+mesh = SubResource("sal_24")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa11" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(-0.3075, 1.305, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa12" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(-0.3075, 1.46, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa13" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(-0.3075, 1.615, 0.753)
+mesh = SubResource("sal_24")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa14" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(-0.1025, 1.15, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa15" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(-0.1025, 1.305, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa16" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(-0.1025, 1.46, 0.753)
+mesh = SubResource("sal_24")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa17" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(-0.1025, 1.615, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa18" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(0.1025, 1.15, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa19" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(0.1025, 1.305, 0.753)
+mesh = SubResource("sal_24")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa20" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(0.1025, 1.46, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa21" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(0.1025, 1.615, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa22" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(0.3075, 1.15, 0.753)
+mesh = SubResource("sal_24")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa23" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(0.3075, 1.305, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa24" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(0.3075, 1.46, 0.753)
+mesh = SubResource("sal_25")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Placa25" type="MeshInstance3D" parent="Bancada1"]
+position = Vector3(0.3075, 1.615, 0.753)
+mesh = SubResource("sal_24")
+script = ExtResource("sal_p")
+chanfro = 0.008
+
+[node name="Reflexo" type="Node3D" parent="Bancada1"]
+position = Vector3(0, 2.3, 0.8)
+rotation = Vector3(-1.570796, 0, 0)
+script = ExtResource("sal_a")
+tamanho = Vector2(1.8, 0.55)
+potencia = 38
+cor = Color(0.36471, 0.91373, 1.0, 1)
+
+[node name="Planetario0" type="Node3D" parent="."]
+position = Vector3(6.95, 0, -6.6)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Sapata1" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0, 0.15, 0.77)
+mesh = SubResource("sal_26")
+script = ExtResource("sal_p")
+chanfro = 0.035
+
+[node name="Ceu2" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0, 1.8, 0.18)
+mesh = SubResource("sal_27")
+
+[node name="Estrela3" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0.380995, 2.544421, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_28")
+
+[node name="Estrela4" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(1.371596, 2.539115, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_29")
+
+[node name="Estrela5" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-1.460084, 1.7684, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_30")
+
+[node name="Estrela6" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0.461821, 2.99153, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_31")
+
+[node name="Estrela7" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-0.095886, 1.15287, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_32")
+
+[node name="Estrela8" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0.229218, 0.496851, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_33")
+
+[node name="Estrela9" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-0.683605, 3.03493, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_34")
+
+[node name="Estrela10" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-1.055227, 2.699983, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_35")
+
+[node name="Estrela11" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0.364103, 0.816025, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_36")
+
+[node name="Estrela12" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(1.151355, 1.048572, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_37")
+
+[node name="Estrela13" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(1.495505, 2.911466, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_38")
+
+[node name="Estrela14" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(1.430582, 1.975218, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_39")
+
+[node name="Estrela15" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-0.915184, 3.104143, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_40")
+
+[node name="Estrela16" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(1.446349, 2.971414, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_41")
+
+[node name="Estrela17" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-0.430311, 0.926337, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_42")
+
+[node name="Estrela18" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-1.348067, 1.306819, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_43")
+
+[node name="Estrela19" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-1.539512, 2.364995, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_44")
+
+[node name="Estrela20" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-0.58913, 2.760036, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_45")
+
+[node name="Estrela21" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-0.571041, 1.812224, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_46")
+
+[node name="Estrela22" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-1.373297, 3.20003, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_47")
+
+[node name="Estrela23" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0.774365, 2.834115, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_48")
+
+[node name="Estrela24" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0.891989, 1.488978, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_49")
+
+[node name="Estrela25" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-1.521857, 0.591303, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_50")
+
+[node name="Estrela26" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(1.411058, 1.012226, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_51")
+
+[node name="Estrela27" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(1.331931, 3.107143, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_52")
+
+[node name="Estrela28" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-0.450141, 1.934412, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_53")
+
+[node name="Estrela29" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-1.215036, 2.562999, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_54")
+
+[node name="Estrela30" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(1.115052, 0.562935, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_55")
+
+[node name="Estrela31" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-1.267342, 1.417481, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_56")
+
+[node name="Estrela32" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(1.29607, 1.415286, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_57")
+
+[node name="Estrela33" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0.139947, 1.337986, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_58")
+
+[node name="Estrela34" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-0.999819, 0.679731, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_59")
+
+[node name="Estrela35" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0.586441, 3.260802, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_60")
+
+[node name="Estrela36" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-1.399488, 3.232624, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_61")
+
+[node name="Estrela37" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-0.291747, 1.126916, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_62")
+
+[node name="Estrela38" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(1.011516, 1.740419, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_63")
+
+[node name="Estrela39" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-1.377308, 3.034155, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_64")
+
+[node name="Estrela40" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-0.019951, 2.815986, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_65")
+
+[node name="Estrela41" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0.71816, 3.128934, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_66")
+
+[node name="Estrela42" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0.89283, 0.759632, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_67")
+
+[node name="Estrela43" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-1.087339, 2.833702, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_68")
+
+[node name="Estrela44" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-0.14522, 3.268033, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_69")
+
+[node name="Estrela45" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(1.475623, 1.734447, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_70")
+
+[node name="Estrela46" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0.711466, 1.806109, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_71")
+
+[node name="Estrela47" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-0.298253, 0.871683, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_72")
+
+[node name="Estrela48" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(1.514002, 3.157083, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_73")
+
+[node name="Estrela49" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-0.0021, 1.411125, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_74")
+
+[node name="Estrela50" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(-0.705839, 2.657473, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_75")
+
+[node name="Pedestal51" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0, 0.78, 0.89)
+mesh = SubResource("sal_76")
+
+[node name="Sol52" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0, 1.8, 0.89)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_77")
+
+[node name="Meridiano53" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0, 1.8, 0.86)
+rotation = Vector3(1.57, 0.29, 0.0)
+mesh = SubResource("sal_78")
+
+[node name="Planeta54" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0.0, 2.35, 1)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_79")
+
+[node name="Meridiano55" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0, 1.8, 0.86)
+rotation = Vector3(1.57, 0.237698, 0.61)
+mesh = SubResource("sal_80")
+
+[node name="Planeta56" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0.446837, 2.439325, 1)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_81")
+
+[node name="Meridiano57" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0, 1.8, 0.86)
+rotation = Vector3(1.57, 0.099657, 1.22)
+mesh = SubResource("sal_82")
+
+[node name="Planeta58" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0.94849, 2.147082, 1)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_83")
+
+[node name="Meridiano59" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(0, 1.8, 0.86)
+rotation = Vector3(1.57, -0.07433, 1.83)
+mesh = SubResource("sal_84")
+
+[node name="Planeta60" type="MeshInstance3D" parent="Planetario0"]
+position = Vector3(1.198577, 1.482174, 1)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_85")
+
+[node name="Reflexo" type="Node3D" parent="Planetario0"]
+position = Vector3(0, 2.58, 1.3)
+rotation = Vector3(-1.570796, 0, 0)
+script = ExtResource("sal_a")
+tamanho = Vector2(1.8, 0.55)
+potencia = 160
+cor = Color(0.51373, 0.43137, 1.0, 1)
+
+[node name="Planetario1" type="Node3D" parent="."]
+position = Vector3(2.45, 0, 0)
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="Sapata1" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0, 0.15, 0.77)
+mesh = SubResource("sal_26")
+script = ExtResource("sal_p")
+chanfro = 0.035
+
+[node name="Ceu2" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0, 1.8, 0.18)
+mesh = SubResource("sal_27")
+
+[node name="Estrela3" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.429889, 2.668723, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_86")
+
+[node name="Estrela4" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0.60325, 2.325892, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_87")
+
+[node name="Estrela5" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.423362, 2.43956, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_88")
+
+[node name="Estrela6" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.044376, 2.62299, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_89")
+
+[node name="Estrela7" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.639059, 3.116989, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_90")
+
+[node name="Estrela8" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0.250049, 0.492542, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_91")
+
+[node name="Estrela9" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.772854, 2.347317, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_92")
+
+[node name="Estrela10" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0.981707, 2.279298, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_93")
+
+[node name="Estrela11" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.471558, 2.269817, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_94")
+
+[node name="Estrela12" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(1.017385, 1.443627, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_95")
+
+[node name="Estrela13" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(1.146725, 2.394227, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_96")
+
+[node name="Estrela14" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(1.415201, 1.915972, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_97")
+
+[node name="Estrela15" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-1.034865, 2.810903, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_98")
+
+[node name="Estrela16" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.070559, 2.402906, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_99")
+
+[node name="Estrela17" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0.714096, 0.942833, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_100")
+
+[node name="Estrela18" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0.25062, 2.330213, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_101")
+
+[node name="Estrela19" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0.383585, 2.63692, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_102")
+
+[node name="Estrela20" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0.683285, 0.537618, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_103")
+
+[node name="Estrela21" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.182688, 2.286829, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_104")
+
+[node name="Estrela22" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0.576467, 2.232731, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_105")
+
+[node name="Estrela23" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.088085, 1.095742, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_106")
+
+[node name="Estrela24" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-1.136067, 1.351756, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_107")
+
+[node name="Estrela25" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.950584, 0.560198, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_108")
+
+[node name="Estrela26" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.371074, 2.179141, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_109")
+
+[node name="Estrela27" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.812676, 2.997942, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_110")
+
+[node name="Estrela28" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.293335, 1.242664, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_111")
+
+[node name="Estrela29" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-1.193269, 2.79615, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_112")
+
+[node name="Estrela30" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-1.438207, 2.184115, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_113")
+
+[node name="Estrela31" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0.140185, 1.413639, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_114")
+
+[node name="Estrela32" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(1.420732, 2.760047, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_115")
+
+[node name="Estrela33" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0.970269, 2.264853, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_116")
+
+[node name="Estrela34" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-1.109451, 2.134585, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_117")
+
+[node name="Estrela35" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(1.417359, 3.180071, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_118")
+
+[node name="Estrela36" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.46154, 2.970642, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_119")
+
+[node name="Estrela37" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-1.215453, 2.049932, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_120")
+
+[node name="Estrela38" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-1.113828, 2.228772, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_121")
+
+[node name="Estrela39" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.38487, 1.673031, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_122")
+
+[node name="Estrela40" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.646367, 3.192598, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_123")
+
+[node name="Estrela41" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(1.429531, 3.02763, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_124")
+
+[node name="Estrela42" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.744544, 3.216555, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_125")
+
+[node name="Estrela43" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.261976, 1.356819, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_126")
+
+[node name="Estrela44" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.02556, 1.264779, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_127")
+
+[node name="Estrela45" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-1.172153, 2.206939, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_128")
+
+[node name="Estrela46" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.64138, 2.656595, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_129")
+
+[node name="Estrela47" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-1.50907, 1.956507, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_130")
+
+[node name="Estrela48" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(1.349285, 2.657159, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_131")
+
+[node name="Estrela49" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.720166, 0.894891, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_132")
+
+[node name="Estrela50" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(-0.641116, 2.168586, 0.35)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_133")
+
+[node name="Pedestal51" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0, 0.78, 0.89)
+mesh = SubResource("sal_76")
+
+[node name="Sol52" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0, 1.8, 0.89)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_77")
+
+[node name="Meridiano53" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0, 1.8, 0.86)
+rotation = Vector3(1.57, 0.250214, 0.53)
+mesh = SubResource("sal_78")
+
+[node name="Planeta54" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0.278043, 2.274544, 1)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_79")
+
+[node name="Meridiano55" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0, 1.8, 0.86)
+rotation = Vector3(1.57, 0.121102, 1.14)
+mesh = SubResource("sal_80")
+
+[node name="Planeta56" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0.708734, 2.125724, 1)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_81")
+
+[node name="Meridiano57" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0, 1.8, 0.86)
+rotation = Vector3(1.57, -0.051691, 1.75)
+mesh = SubResource("sal_82")
+
+[node name="Planeta58" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0.993826, 1.619971, 1)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_83")
+
+[node name="Meridiano59" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0, 1.8, 0.86)
+rotation = Vector3(1.57, -0.20584, 2.36)
+mesh = SubResource("sal_84")
+
+[node name="Planeta60" type="MeshInstance3D" parent="Planetario1"]
+position = Vector3(0.873469, 0.919857, 1)
+rotation = Vector3(1.570796, 0, 0)
+mesh = SubResource("sal_85")
+
+[node name="Reflexo" type="Node3D" parent="Planetario1"]
+position = Vector3(0, 2.58, 1.3)
+rotation = Vector3(-1.570796, 0, 0)
+script = ExtResource("sal_a")
+tamanho = Vector2(1.8, 0.55)
+potencia = 160
+cor = Color(0.51373, 0.43137, 1.0, 1)

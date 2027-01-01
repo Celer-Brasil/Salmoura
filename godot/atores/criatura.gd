@@ -78,6 +78,10 @@ func perseguir(jogo, dt: float) -> void:
 		return
 	var dalva = jogo.dalva
 	var d: Vector3 = dalva.position - position
+	if jogo.modo != "treino" and not regras.perceber(f,d.length_squared(),jogo.corrida_audivel,jogo.mira,jogo.tensao):
+		if ronda:
+			seguir_ronda(dt)
+		return
 	var alvo := atan2(-d.z,d.x)
 	var visivel := livre(dalva.position)
 	if ronda and estado == "espera":
@@ -90,6 +94,7 @@ func perseguir(jogo, dt: float) -> void:
 	var ms := 0.0
 	if estado == "ataca":
 		ms = roundi((anim.current_animation_position if anim.is_playing() else anim.get_animation("ataca").length)*1000.0)
+	f.ofusca = jogo.ofuscada == self
 	regras.perseguir(f,dt,d.length(),angle_difference(rotation.y,alvo),visivel,ms,not anim.is_playing())
 	if anterior == "espera" and anterior != estado:
 		jogo.efeitos.tocar("despertar")
@@ -114,7 +119,7 @@ func perseguir(jogo, dt: float) -> void:
 		rotation.y = regras.girar(rotation.y,alvo,regras.giro_criatura,dt)
 		if anim.current_animation != "anda":
 			anim.play("anda")
-	if f.passo > 0:
+	if f.passo != 0:
 		velocity = passo_nav/dt if not passo_nav.is_zero_approx() else transform.basis.x * (f.passo/dt)
 		move_and_slide()
 	if f.acertou:

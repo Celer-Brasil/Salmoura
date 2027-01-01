@@ -90,7 +90,7 @@ func usar(id: String, p: Marker3D) -> void:
 		premiar(id)
 		return
 	else:
-		jogo.mesa.abrir(id, dados)
+		jogo.mesa.abrir(id, dados, regras.anotacao(id,f,jogo.mochila))
 	jogo.atualizar_pontos()
 
 

@@ -108,7 +108,7 @@ func verificar() -> void:
 	assert(addon.platform._run(presets[0],0,0)==OK)
 	while device.worker:
 		await get_tree().process_frame
-	assert(not device.scene.visible and "SalmouraGodot" in device.destination.text)
+	assert(not device.scene.visible and "/sd/apps/Salmoura" in device.destination.text and not "SalmouraEnsaio" in device.destination.text)
 	device.hide()
 	ProjectSettings.set_setting("c3d_fixed/compiler",compiler)
 	print("OK: preset executavel, descoberta, conferencia e instalacao simulada")
@@ -152,13 +152,13 @@ func verificar() -> void:
 	galeria.mostrar(pasta)
 	for i in 4:
 		await get_tree().process_frame
-	assert(galeria.grid.get_child_count() == 17)
+	assert(galeria.grid.get_child_count() == 36)
 	for botao in galeria.grid.get_children():
 		var cena = botao.get_child(0).get_child(0)
 		assert(botao.visible and cena.painel.tela and not cena.avisos)
 	galeria.busca.text = "canal"
 	galeria.busca.text_changed.emit("canal")
-	assert(galeria.aviso.text.strip_edges() == "1 de 17")
+	assert(galeria.aviso.text.strip_edges() == "1 de 36")
 	galeria.busca.text_submitted.emit("canal")
 	for i in 20:
 		await get_tree().process_frame
@@ -169,7 +169,7 @@ func verificar() -> void:
 	await get_tree().process_frame
 	assert(aberta.painel.tela.pecas[0][0] == inicial-36)
 	galeria.mostrar(pasta)
-	assert(galeria.grid.get_child_count()==17)
+	assert(galeria.grid.get_child_count()==36)
 	galeria.hide()
 	EditorInterface.open_scene_from_path("res://salas/corredor.tscn")
 	for i in 25:
@@ -243,6 +243,18 @@ func verificar() -> void:
 	assert(fx.teste.light_energy < fx.energia and not fx.get_node("Disparo").visible)
 	fx._process(3.0)
 	assert(not fx.clarao.visible and fx.previa.current_animation == "mira")
+	var fita = load("res://jogo/fita_ciclo.tres")
+	EditorInterface.edit_resource(fita)
+	for i in 12:
+		await get_tree().process_frame
+	var regua = EditorInterface.get_inspector().find_child("C3DCyclePreview",true,false)
+	assert(regua and regua.track.duration==3000)
+	regua.play.button_pressed = true
+	regua._process(0.55)
+	assert(regua.sampler.cycle_index(regua.track,int(regua.elapsed))==1)
+	fita.step_ms = 600
+	assert(regua.track.duration==3600 and not regua.is_processing())
+	fita.step_ms = 500
 	EditorInterface.edit_resource(load("res://efeitos/sons/disparo.tres"))
 	for i in 10:
 		await get_tree().process_frame
@@ -254,7 +266,7 @@ func verificar() -> void:
 	buttons[0].pressed.emit()
 	assert(player.stream and player.stream.mix_rate==22050)
 	buttons[1].pressed.emit()
-	assert(player.stream and player.stream.mix_rate==16000 and player.stream.data.size()==331*32)
+	assert(player.stream and player.stream.mix_rate==16000 and player.stream.data.size()==361*32)
 	buttons[2].pressed.emit()
 	assert(not player.playing)
 	var editor_som = EditorInterface.get_inspector().find_children("*","EditorProperty",true,false).filter(func(p): return p.get_edited_property()==&"tones").front()
@@ -310,7 +322,7 @@ func verificar() -> void:
     if "OK: contorno" not in log or "OK: galeria" not in log or "OK: preset executavel" not in log:
         raise RuntimeError(log)
     print("OK: painel S31, percepcao, arcos, arraste, cancelar, desfazer e refazer no editor")
-    print("OK: 26 clipes, arma na mao direita, disparo, sons do PC e da S31 no Inspetor, marcadores, velocidade, 17 miniaturas no editor, busca, alteracao de disco e gizmos do quadro e da luz, previa das bombas com e sem agua")
+    print("OK: 26 clipes, arma na mao direita, disparo, sons do PC e da S31 no Inspetor, marcadores, velocidade, 36 miniaturas no editor, busca, alteracao de disco e gizmos do quadro e da luz, previa das bombas com e sem agua")
 
 
 def check_layout(tmp, data):
@@ -471,6 +483,24 @@ def main():
 
 func _initialize() -> void:
 	var jogo = load("res://jogo/salmoura.tscn").instantiate()
+	var torre = load("res://jogo/torre.tres")
+	torre.ecos.assign([1,2,3,4,5,0,1,2,3,4,5,0])
+	torre.alvos.assign([410,805,700])
+	torre.tolerancia = 115
+	torre.boia = 5
+	torre.fases.assign([1,5,3])
+	torre.fita.step_ms = 500
+	torre.fita.channels.assign([3,1,0,2])
+	torre.fita.weights.assign([1,2,1,2])
+	assert(ResourceSaver.save(torre.fita)==OK)
+	torre.malho.channels.assign([7,8,1])
+	assert(ResourceSaver.save(torre.malho)==OK)
+	assert(ResourceSaver.save(torre)==OK)
+	var tabuleiro = load("res://interface/desafios/ecos.tscn").instantiate()
+	tabuleiro.get_node("Grade").inset = 5
+	var nova_grade := PackedScene.new()
+	assert(nova_grade.pack(tabuleiro)==OK and ResourceSaver.save(nova_grade,"res://interface/desafios/ecos.tscn")==OK)
+	tabuleiro.free()
 	var mapa_input := ConfigFile.new()
 	assert(mapa_input.load("res://project.godot")==OK)
 	var esquiva = mapa_input.get_value("input","esquiva")
@@ -598,6 +628,9 @@ func _initialize() -> void:
 		var path = "res://interface/telas/%s.tscn" % par[0]
 		var tela = load(path).instantiate()
 		tela.get_node(par[1]).position.x += 10
+		# Sem save, Jogar e Novo alinhados formam um unico alvo.
+		if par[0]=="Menu":
+			tela.get_node("Novo").position.x += 10
 		cena = PackedScene.new()
 		assert(cena.pack(tela)==OK and ResourceSaver.save(cena,path)==OK)
 		tela.free()
@@ -634,6 +667,13 @@ func _initialize() -> void:
         godot(project, "-s", "testes/sons.gd","--",tmp/"sons.jsonl")
         godot(project, "-s", "testes/mostrador.gd","--",tmp/"mostrador.jsonl")
         godot(project,"-s","testes/vigilia.gd","--quit-after","20","--",tmp/"vigilia.jsonl")
+        assert data["tower"]["sal"]["alvos"]==[410,805,700] and data["tower"]["sal"]["janela"]==115
+        assert data["tower"]["sal"]["pares"]==[1,2,3,4,5,0]*2
+        correio = data["tower"]["correio"]
+        assert correio["boia"]==5 and correio["fases"]==[1,5,3]
+        assert correio["ciclos"]["fita"]==dict(duration=3000,ends=[500,1500,2000,3000],channels=[3,1,0,2])
+        assert correio["ciclos"]["malho"]["channels"]==[7,8,1]
+        assert data["boards"]["ecos"]["pecas"][0]==[284,186,142,90]
         assert data["rooms"]["corredor"]["perception"] == {"1":2.75,"surge":5.1}
         assert data["calls"][0]["sequencia"] == [2,3,2] and data["calls"][0]["pulso"]==620
         prova = data["routes"][5]
@@ -648,7 +688,7 @@ func _initialize() -> void:
         fx = data["fx"]
         assert fx["Mira"]["outer"] == 32 and fx["Mira"]["color"] == 0xfdc481
         assert fx["duracao_clarao"] == 195 and fx["agua"]["foam"] == 1.25
-        assert data["pages"]["Menu"]["Jogar"][0]==56 and data["pages"]["Pistas"]["Voltar"][0]==154
+        assert data["pages"]["Menu"]["Jogar"][0]==data["pages"]["Menu"]["Novo"][0]==56 and data["pages"]["Pistas"]["Voltar"][0]==154
         assert data["pages"]["Pertences"]["Vitrine"][0]==560 and data["catalog"]["nomes"]["cantil"]=="Água do farol"
         relays = data["boards"]["reles"]
         assert relays["ouro"] == 0xf800 and [r[0] for r in relays["pecas"][:2]] == [308,172]
@@ -675,7 +715,7 @@ func _initialize() -> void:
         import struct
         frame = (package/"panorama.bin").read_bytes()
         assert struct.unpack("<4sI6H",frame[:20])==(b"C3P1",len(frame)-26,*pano["lens"],618,224,292,0xf800)
-        assert frame[26:]!=(compiler.OUT/"SalmouraGodot/panorama.bin").read_bytes()[26:]
+        assert frame[26:]!=(compiler.OUT/"Salmoura/panorama.bin").read_bytes()[26:]
         subprocess.run(["node",project/"testes/linha.js",package,tmp/"linha.jsonl"], check=True)
         subprocess.run(["node",project/"testes/vigilia.js",package,tmp/"vigilia.jsonl"], check=True)
         subprocess.run(["node",project/"testes/mostrador.js",package,tmp/"mostrador.jsonl"], check=True)

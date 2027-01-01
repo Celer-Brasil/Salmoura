@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://addons/c3d_fixed/finish.gd" id="1_ftx40"]
 [ext_resource type="Script" path="res://addons/c3d_fixed/piece.gd" id="2_cgxl6"]
 [ext_resource type="Script" path="res://addons/c3d_fixed/area_light.gd" id="3_ra6ri"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/mala.tscn" id="cen_mala"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/lampiao.tscn" id="cen_lampiao"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xq5hu"]
 resource_name = "Tabua 5e4630"
@@ -1926,3 +1928,9 @@ script = ExtResource("3_ra6ri")
 tamanho = Vector2(1.4, 0.6)
 potencia = 138.0
 cor = Color(0.31, 0.61, 1, 1)
+
+[node name="Mala" parent="." instance=ExtResource("cen_mala")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 5.7, 0, -4.1)
+
+[node name="Lampiao" parent="." instance=ExtResource("cen_lampiao")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 5.2, 0.975, -2.55)

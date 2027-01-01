@@ -86,7 +86,7 @@ def check(binary, app=None, video=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("executavel", type=Path, help="Exportacao do preset Linux com PCK embutido")
-    parser.add_argument("--s31", type=Path, help="Pasta do app SalmouraGodot para comparar via Node")
+    parser.add_argument("--s31", type=Path, help="Pasta do app Salmoura para comparar via Node")
     parser.add_argument("--video", action="store_true", help="Comparar o menu com Xvfb e Mesa")
     args = parser.parse_args()
     check(args.executavel.resolve(), args.s31.resolve() if args.s31 else None, args.video)

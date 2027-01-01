@@ -27,6 +27,8 @@ for (const [name, room] of Object.entries(rooms)) {
         assert.equal(right[1],261); assert.equal(up[0],80);
     }
 }
+assert.deepEqual(route(rooms,"estufa","cupula",["telegrafo"]),["fundicao","doca","aquario","cupula"]);
+assert.deepEqual(route(rooms,"estufa","cupula",[]),["telegrafo","cupula"]);
 assert.deepEqual(route(rooms,"atrio",undefined),[]);
 assert.deepEqual(route(rooms,"atrio","inexistente"),[]);
 assert.deepEqual(route(rooms,"atrio","alojamento"),["maquinas","corredor","alojamento"]);

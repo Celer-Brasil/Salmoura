@@ -40,7 +40,7 @@ def main(arena):
                 context = dict(context,title=data["boards"][context["board"]]["titulo"])
             subprocess.run(["node",Path(__file__).with_name("campanha.js"),app,app.parent/"log",
                             arena,"ensaio",json.dumps(context)],check=True,timeout=15)
-    print("OK: 12 entradas de sala com main.js, Duktape e C3D no host")
+    print("OK: 23 entradas de sala com main.js, Duktape e C3D no host")
     print("OK:",len(scenes),"cenas da S31 sem gravacao, incluindo solucao e repeticao da otica")
 
 

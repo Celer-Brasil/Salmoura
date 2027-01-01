@@ -36,7 +36,7 @@ func _ready() -> void:
 
 
 func caminho(de: String, ate: String) -> Array:
-	return jogo.progressao.caminho(grafo,de,ate)
+	return jogo.progressao.shortest_path(grafo,de,ate,jogo.progressao.desvios(jogo.feitos))
 
 
 func navegar() -> void:

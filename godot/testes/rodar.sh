@@ -3,9 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 w="$(realpath -m ../build)"
-app="$w/SalmouraGodot"
+app="$w/Salmoura"
 mkdir -p "$w/fotos"
-for test in cenarios acessos mecanismos partidas sessao interacoes controles movimento atrio animacoes patrulha navegacao efeitos audio sons iluminacao mostrador vigilia linha painel caderno pranchas telas percurso caminhada; do
+for test in cenarios acessos mecanismos partidas sessao interacoes controles movimento atrio animacoes outra patrulha navegacao efeitos audio sons iluminacao mostrador vigilia linha painel caderno pranchas telas percurso caminhada; do
     limite=500
     if [[ "$test" == navegacao ]]; then limite=1000; fi
     if [[ "$test" == percurso ]]; then limite=3500; fi
@@ -26,7 +26,7 @@ engine="$("${C3D_PYTHON:-python3}" -c 'from ferramentas.compilar import C3D; pri
 godot --headless --path . -s testes/paridade.gd -- "$w/acoes.jsonl" > "$w/paridade.log" 2>&1
 if grep -Eq 'ERROR:|WARNING:' "$w/paridade.log"; then cat "$w/paridade.log"; exit 1; fi
 node testes/paridade.js "$app" "$w/acoes.jsonl"
-godot --headless --path . -s testes/acoes.gd -- "$w/combate.jsonl" > "$w/combate.log" 2>&1
+godot --headless --path . -s testes/acoes.gd --quit-after 5 -- "$w/combate.jsonl" > "$w/combate.log" 2>&1
 if grep -Eq 'ERROR:|WARNING:' "$w/combate.log"; then cat "$w/combate.log"; exit 1; fi
 node testes/acoes.js "$app" "$w/combate.jsonl"
 godot --headless --path . -s testes/progressao.gd --quit-after 5 -- "$w/progressao.jsonl" > "$w/progressao.log" 2>&1
@@ -99,11 +99,20 @@ for (const name of ["mira","atira","avanca","cobertura","ladoE","ladoD"]) {
     console.log(name, dalva.clips[name].id, dalva.clips[name].ms);
 }
 JS
+godot --headless --path . -s testes/host/passada.gd --quit-after 5 -- "$w/passada.txt" > "$w/passada.log" 2>&1
+if grep -Eq 'ERROR:|WARNING:' "$w/passada.log"; then cat "$w/passada.log"; exit 1; fi
+g++ -I"$engine" -std=c++17 -O2 -Wall -Wextra testes/host/test_passada.cpp -o "$w/test_passada"
+node - "$app" <<'JS' | "$w/test_passada" "$app/models.bin" "$w/passada.txt"
+const dalva = require(process.argv[2] + "/models.js").meshes.dalva;
+console.log(dalva.id);
+for (const name of ["anda","corre","esquiva","avanca","ladoD","ladoE","cobertura","recua","mira","atira"])
+    console.log(name, dalva.clips[name].id);
+JS
 g++ -I"$engine" -std=c++17 -O2 -g -Wall -Wextra -fsanitize=address,undefined -fno-sanitize-recover=all testes/host/replay.cpp -o "$w/replay"
 g++ -O2 -Wall -Wextra -std=c++17 -I"$engine" -I"$duk" -I"$w/duk" testes/host/ensaio_duk.cpp "$w/duk/duktape.o" -o "$w/ensaio_duk"
 arena="$("$w/replay")"
 "${C3D_PYTHON:-python3}" testes/host/ensaio.py "$arena"
-for mode in partida treino visita cracha jato coleta ronda; do
+for mode in partida treino visita cracha jato coleta ronda anotacao; do
     node testes/host/campanha.js "$app" "$w/$mode.log" "$arena" "$mode"
 done
 "$w/replay" "$app" "$w/partida.log" "$w/fotos"

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/leitura.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "O último toque"
+texto = "A sineta de bordo tocou quatro vezes. Grave, agudo, médio, grave. O sino da terra responde de trás para a frente.\nO sino maior tem a voz mais grave."

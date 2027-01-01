@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "SALTO ORBITAL"
+instrucao = "Visite as 14 estrelas em L. Duas casas e uma para o lado."
+resposta = "A carta do céu aponta para uma boia sem nome. Use o sextante para localizar seu sinal."

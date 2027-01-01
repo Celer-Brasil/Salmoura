@@ -31,7 +31,7 @@ for (const [name, room] of Object.entries(rooms)) {
         count++;
     });
 }
-assert.equal(count, 27);
+assert.equal(count, 49);
 // O corredor nao cruza o eixo nem volta para o enquadramento anterior.
 for (const [i,v] of rooms.corredor.views.entries()) {
     close(v.right[0],1); close(v.right[1],0);
@@ -86,4 +86,4 @@ assert.ok(!steer(a,.74,0).run);
 assert.ok(!steer(a,.81,0).run);
 assert.ok(!steer(a,1,1,.68).run);
 assert.ok(steer(a,1,1,1).run);
-console.log("OK: 27 cameras, cortes, diagonais, zona morta e corrida.");
+console.log("OK: 49 cameras, cortes, diagonais, zona morta e corrida.");

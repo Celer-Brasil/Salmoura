@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "CRISTAIS DE SAL"
+instrucao = "Marque os cristais até atingir o total de cada linha e coluna."
+resposta = "A crosta se desfaz. O painel de placas a leste voltou a funcionar."

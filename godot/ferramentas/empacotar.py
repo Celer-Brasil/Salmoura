@@ -47,7 +47,7 @@ def compile_copy(project):
                           cwd=project,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=300)
     if test.returncode or "ERROR:" in test.stdout or "App: " not in test.stdout:
         raise RuntimeError(test.stdout)
-    return project.parent/(project.name+"-CelerOS")/"SalmouraGodot"
+    return project.parent/(project.name+"-CelerOS")/"Salmoura"
 
 
 def check_compiler(project, compare, linux):
@@ -56,7 +56,7 @@ def check_compiler(project, compare, linux):
     if not {"main.js","models.bin","c3d.bin","farol.bin","panorama.bin","app.json"} <= files:
         raise ValueError("Pacote portatil incompleto")
     if compare:
-        other = OUT/"SalmouraGodot"
+        other = OUT/"Salmoura"
         diff = files ^ {p.name for p in other.iterdir()}
         diff.update(f for f in files if (other/f).is_file() and (app/f).read_bytes()!=(other/f).read_bytes())
         if diff:
@@ -72,7 +72,7 @@ def check_compiler(project, compare, linux):
     if result.returncode or "ERROR:" in result.stdout or "WARNING:" in result.stdout or "C3D ZIP OK" not in result.stdout:
         raise RuntimeError(result.stdout)
     with ZipFile(zipped) as bundle:
-        expected = {"SalmouraGodot/"+name:value for name,value in before.items()}
+        expected = {"Salmoura/"+name:value for name,value in before.items()}
         if set(bundle.namelist())!=set(expected) or any(bundle.read(k)!=v for k,v in expected.items()):
             raise ValueError("Exportacao do Godot diverge do compilador")
     print("OK: preset Guition S31 no Godot, pasta e ZIP identicos",flush=True)
@@ -155,7 +155,7 @@ def main():
                             "Projeto > Exportar > Guition S31 > Exportar Projeto gera o ZIP. "
                             "Com celerctl, use Guition S31 na barra de execução para conferir ou instalar. "
                             "Projeto > Ferramentas > C3D - Compilar para CelerOS gera a pasta "
-                            "Salmoura-CelerOS/SalmouraGodot ao lado do projeto.\n")
+                            "Salmoura-CelerOS/Salmoura ao lado do projeto.\n")
         with ZipFile(archive) as bundle:
             bundle.extractall(isolated)
         project = Path(isolated) / "Salmoura"
@@ -180,7 +180,7 @@ def main():
                 expected="Ensaio de desafio: " + board.stem)
         run(project, "--editor", "res://efeitos/sinalizador.tscn", "--quit-after", "50")
         run(project, "--quit-after", "12", "res://efeitos/sinalizador.tscn", expected="Ensaio C3D: bombas")
-        for test in ("cenarios", "efeitos", "audio", "painel", "caderno", "pranchas", "telas", "partidas", "sessao", "interacoes", "controles", "atrio", "animacoes", "patrulha", "navegacao", "caminhada"):
+        for test in ("cenarios", "efeitos", "audio", "painel", "caderno", "pranchas", "telas", "partidas", "sessao", "interacoes", "controles", "atrio", "animacoes", "outra", "patrulha", "navegacao", "caminhada"):
             run(project, "--fixed-fps", "60", "-s", f"testes/{test}.gd", "--quit-after", "24000",
                 expected="OK:")
         for room in sorted((project/"salas").glob("*.tscn")):

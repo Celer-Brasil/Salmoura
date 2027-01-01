@@ -4,6 +4,14 @@
 [ext_resource type="Script" path="res://addons/c3d_fixed/piece.gd" id="2_ih5km"]
 
 [ext_resource type="Script" path="res://addons/c3d_fixed/area_light.gd" id="area"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/ancora.tscn" id="cen_ancora"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/caixa.tscn" id="cen_caixa"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/manzua.tscn" id="cen_manzua"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/tambor.tscn" id="cen_tambor"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/barrica.tscn" id="cen_barrica"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/balde.tscn" id="cen_balde"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/vaso.tscn" id="cen_vaso"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/boia.tscn" id="cen_boia"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vvb0y"]
 resource_name = "Azulejo 52605e"
@@ -2809,3 +2817,30 @@ script = ExtResource("area")
 tamanho = Vector2(2.6, 0.36)
 potencia = 128.0
 cor = Color(0.31, 0.61, 1, 1)
+
+[node name="ancora" parent="." instance=ExtResource("cen_ancora")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 2.3, 0, -6.05)
+
+[node name="caixa" parent="." instance=ExtResource("cen_caixa")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.35, 0, -6.2)
+
+[node name="caixa1" parent="." instance=ExtResource("cen_caixa")]
+transform = Transform3D(0.951057, 0, -0.309017, 0, 1, 0, 0.309017, 0, 0.951057, 3.3, 0.38, -6.22)
+
+[node name="manzua" parent="." instance=ExtResource("cen_manzua")]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 5.9, 0, -6.3)
+
+[node name="tambor" parent="." instance=ExtResource("cen_tambor")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.4, 0, -0.48)
+
+[node name="barrica" parent="." instance=ExtResource("cen_barrica")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 5.95, 0, -0.5)
+
+[node name="balde" parent="." instance=ExtResource("cen_balde")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.97, 0, -0.3)
+
+[node name="vaso" parent="." instance=ExtResource("cen_vaso")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.45, 0, -4.6)
+
+[node name="boia" parent="." instance=ExtResource("cen_boia")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 9.22, 1.1, -1.95)

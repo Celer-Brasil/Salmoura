@@ -41,6 +41,18 @@ size = Vector3(1.22, 2, 1.22)
 [sub_resource type="BoxShape3D" id="box8"]
 size = Vector3(1.6, 2, 1.6)
 
+[sub_resource type="BoxShape3D" id="box9"]
+size = Vector3(1.7, 0.88, 0.6)
+
+[sub_resource type="BoxShape3D" id="box10"]
+size = Vector3(0.3, 0.32, 0.3)
+
+[sub_resource type="BoxShape3D" id="box11"]
+size = Vector3(0.6, 0.88, 0.6)
+
+[sub_resource type="BoxShape3D" id="box12"]
+size = Vector3(0.45, 0.45, 0.3)
+
 [node name="bombas" type="Node3D"]
 script = ExtResource("room")
 title = "BOMBAS"
@@ -183,3 +195,19 @@ position = Vector3(7.2, 0.52, -5.61)
 scale = Vector3(1.9, 1.9, 1.9)
 script = ExtResource("prop")
 flag = &"tanques"
+
+[node name="Barreira09" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(5.35, 0.44, -6.2)
+shape = SubResource("box9")
+
+[node name="Barreira10" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(5.55, 0.16, -5.45)
+shape = SubResource("box10")
+
+[node name="Barreira11" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(8.95, 0.44, -3.4)
+shape = SubResource("box11")
+
+[node name="Barreira12" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(9.05, 0.225, -4.2)
+shape = SubResource("box12")

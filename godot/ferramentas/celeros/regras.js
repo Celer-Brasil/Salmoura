@@ -1,15 +1,16 @@
 // Adaptacao do estado do jogo de cameras fixas aos metodos de mecanismo.gd.
-var config = {weights:weights, edges:edges, capacities:capacities};
+var config = {correio:correio,sal:sal, weights:weights, edges:edges, capacities:capacities};
 function play(i) {
     this.cursor = i;
     return gd_jogar(this,i);
 }
+function advance(ms) { gd_avancar(this,ms); }
 function reset() { gd_reiniciar(this); }
 function undo() { gd_desfazer(this); }
 function create(id) {
     var def = gdConst.config[id];
-    var m = {id:id,count:def[0],segredo:def[1],cursor:0,historico:[],dados:config,
-             play:play,undo:undo,reset:reset};
+    var m = {id:id,anotacao:"",count:def[0],segredo:def[1],cursor:0,historico:[],dados:config,
+             advance:advance,play:play,undo:undo,reset:reset};
     m.reset();
     return m;
 }

@@ -6,7 +6,9 @@
         var point = A.contato(cfg,support,hero.clip,Math.round(hero.elapsed()%cycle.duration),dx*dx+dy*dy>0.0000001);
         if (point.length) { sfx(state.room==="bombas" && !state.tower.tanques ? "agua" : "passo"); mare.step(hero,point); }
     }
+    var tensao, corridaAudivel, dazzled, countered=0, freeze=0, lamps={fase:0}, kept={};
     function walk(dt) {
+        corridaAudivel=false; dazzled=null;
         var x = hero.x, y = hero.y;
         if (hero.busy) { if (hero.done()) hero.busy = null; else return; }
         if (pad.dodge && !dodge.active()) {
@@ -24,15 +26,16 @@
         var speed = A.velocidade(cfg,pad.on ? pad.radius : 0,!!pad.run,aiming,state.life);
         if (pad.on) yaw = A.girar(cfg,yaw*RAD,direction,cfg.giro,dt)/RAD;
         advance(pad.on ? pad.wx*speed*dt : 0,pad.on ? pad.wy*speed*dt : 0);
-        var target = aiming ? closest() : null;
+        var target = dazzled = aiming ? closest() : null;
         if (target) yaw = C3D.heading(hero.x,hero.y,target.x,target.y);
         hero.move(hero.x,hero.y,yaw);
         var clip = A.postura(cfg,aiming,!!pad.on,!!pad.run,C3D.delta(yaw,direction/RAD)*RAD);
+        corridaAudivel=clip==="corre" && (hero.x!==x || hero.y!==y);
         // Soltar a mira nao deve baixar a mao enquanto o clarao segue o cano.
         if (hero.clip !== clip && (hero.clip !== "atira" || hero.elapsed() >= cfg.intervalo_tiro)) hero.play(clip);
         if (aiming) {
             pad.locked = !!target;
-            if (A.gatilho(cfg,gatilho,state.time,!!pad.hitAction,!!target,state.ammo)) shoot();
+            if ((pad.hitAction || gatilho.ate>=0) && A.gatilho(cfg,gatilho,state.time,!!pad.hitAction,!!target,state.ammo)) shoot();
             contact(x,y);
             return;
         }
@@ -71,21 +74,23 @@
 
     function hunt(f,dt) {
         var b = f.body, dx = hero.x-b.x, dy = hero.y-b.y;
-        if (f.glow && g.now > f.glow) { f.glow = 0; b.tint(0); }
+        if (f.glow && g.now > f.glow) { f.glow = 0; b.tint(0).halo(0,0); }
         if (f.does === "morta") return;
-        // Dormindo fora do raio nao ha contagem de espera nem teste de visada.
-        if (f.does === "espera" && !f.wake && dx*dx+dy*dy >= f.raio*f.raio) {
+        var d2=dx*dx+dy*dy;
+        if (state.practice ? f.does==="espera" && !f.wake && d2>=f.raio*f.raio :
+            !A.perceber(cfg,f,d2,corridaAudivel,!!(pad.aim && gun),tensao)) {
             if (f.route) patrol(f,dt);
             return;
         }
         var prev = f.does, way = C3D.heading(b.x,b.y,hero.x,hero.y);
-        var dist = Math.sqrt(dx*dx+dy*dy), timed = prev === "ataca" || prev === "dor";
+        var dist = Math.sqrt(d2), timed = prev === "ataca" || prev === "dor";
         var ms = timed ? b.elapsed() : 0, done = timed && ms >= b.info.clips[b.clip].ms;
         var clear = prev !== "dor" && (prev !== "espera" || dist < f.raio) && g.clearLine(b.x,b.y,hero.x,hero.y);
         if (prev === "espera" && f.route) {
             if (!f.wake && !clear) { patrol(f,dt); return; }
             if (b.clip === "anda") b.play("parada");
         }
+        f.ofusca = dazzled===b;
         A.perseguir(cfg,f,dt,dist,C3D.delta(b.yaw,way)*RAD,clear,ms,done);
         if (f.alerta && !warning) warning = f.ray ? "Bote da Arraia! Esquive" : "Golpe do Crosta! Esquive";
         if (prev !== f.does) {
@@ -106,7 +111,7 @@
             } else if (!clear) heading=A.contornar(cfg,f,way*RAD,probe);
             yaw = A.girar(cfg,b.yaw*RAD,heading,cfg.giro_criatura,dt)/RAD;
         }
-        if (f.andar || f.passo > 0) {
+        if (f.andar || f.passo !== 0) {
             if (steering === undefined) steering=yaw*RAD;
             var p = g.slide(b.x+Math.cos(steering)*f.passo,b.y+Math.sin(steering)*f.passo,.28);
             if (f.andar) for (var i=0;i<foes.length;i++) if (foes[i] !== f && foes[i].does !== "morta") {

@@ -3,6 +3,11 @@
 #define C3D_BG_WIDTH 704
 #define C3D_BG_HEIGHT 528
 #define C3D_NAVIGATION
+#define C3D_FAST_PAINT
+#define C3D_HALOS
+#define C3D_LANTERN
+// A regra do proximo quadro roda enquanto o painel troca de buffer.
+#define C3D_PIPELINE
 // Reservar espaco para a agua e a textura sem ampliar a arena na S31.
 // Projecao e luz por vertice nos dois nucleos. Conferido na exportacao.
 #define C3D_MAX_VERTICES 1024

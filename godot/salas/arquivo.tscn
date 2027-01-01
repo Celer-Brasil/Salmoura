@@ -57,6 +57,21 @@ size = Vector3(2, 2, 0.58)
 [sub_resource type="BoxShape3D" id="box9"]
 size = Vector3(2, 2, 0.58)
 
+[sub_resource type="BoxShape3D" id="box10"]
+size = Vector3(0.7, 1.5, 1)
+
+[sub_resource type="BoxShape3D" id="box11"]
+size = Vector3(0.3, 0.32, 0.3)
+
+[sub_resource type="BoxShape3D" id="box12"]
+size = Vector3(0.6, 0.9, 0.5)
+
+[sub_resource type="BoxShape3D" id="box13"]
+size = Vector3(0.62, 0.38, 0.62)
+
+[sub_resource type="BoxShape3D" id="box14"]
+size = Vector3(0.5, 0.55, 0.5)
+
 [node name="arquivo" type="Node3D"]
 script = ExtResource("room")
 title = "ARQUIVO"
@@ -213,3 +228,23 @@ position = Vector3(5.6, 0.46, -4.85)
 scale = Vector3(1.6, 1.6, 1.6)
 script = ExtResource("prop")
 flag = &"dreno_arquivo"
+
+[node name="Barreira10" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(3.8, 0.75, -5.95)
+shape = SubResource("box10")
+
+[node name="Barreira11" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(4.52, 0.16, -6.3)
+shape = SubResource("box11")
+
+[node name="Barreira12" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(5.4, 0.45, -0.4)
+shape = SubResource("box12")
+
+[node name="Barreira13" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(0.42, 0.19, -1.5)
+shape = SubResource("box13")
+
+[node name="Barreira14" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(8.7, 0.275, -0.4)
+shape = SubResource("box14")

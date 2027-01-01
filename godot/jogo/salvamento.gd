@@ -8,6 +8,8 @@ func _init() -> void:
 	var torre: Dictionary = preload("res://jogo/torre.tres").dados()
 	var nomes: Dictionary = preload("res://interface/catalogo.tres").dados().nomes
 	var marcos: Array = torre.games.keys() + torre.locks.keys() + torre.notes.keys() + torre.drenos.keys() + torre.turno.keys()
+	for local in preload("res://jogo/acoes.tres").aparicoes:
+		marcos.append("outra_"+local)
 	marcos.append_array(["armario","quadro","reles","otica","luz","bau"])
 	perfil = {"salas":{}, "itens":nomes.keys(), "pontos":{}, "marcos":marcos, "ids":{}, "indices":{}, "antigos":{}}
 	# Ordem publicada antes da versao 1. Independente da ordem atual no editor.
@@ -52,7 +54,7 @@ func valida(d) -> bool:
 	var limites = perfil.salas[d.sala]
 	if not numero(d.get("x")) or not numero(d.get("z")) or not numero(d.get("angulo")):
 		return false
-	if d["x"] < 0 or d["x"] > limites[0] or d.z > 0 or -d.z > limites[1]:
+	if d["x"] < 0 or d["x"] > limites[0] or d["z"] > 0 or -d["z"] > limites[1]:
 		return false
 	if not inteiro(d.get("vida"),1,100) or not inteiro(d.get("municao"),0,99999):
 		return false
@@ -97,7 +99,7 @@ func do_c3d(s, antigo: bool) -> Dictionary:
 	d.versao = 1
 	d.sala = s.get("room")
 	d["x"] = s.get("x")
-	d.z = -s["y"]
+	d["z"] = -s["y"]
 	d.angulo = s.get("yaw")
 	d.vida = s.get("life")
 	d.municao = s.get("ammo")
@@ -151,7 +153,7 @@ func para_c3d(d) -> Dictionary:
 	var s := {}
 	s.room = d.sala
 	s["x"] = d["x"]
-	s["y"] = -d.z
+	s["y"] = -d["z"]
 	s.yaw = d.angulo
 	s.life = d.vida
 	s.ammo = d.municao

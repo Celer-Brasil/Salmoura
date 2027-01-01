@@ -50,7 +50,7 @@ func _initialize() -> void:
 		cena.free()
 	var pares := func(v): return [v.x, v.y]
 	result.constants = {"INICIAIS":Regra.INICIAIS, "ESPELHOS":Regra.ESPELHOS.map(pares),
-		"VETORES":Regra.VETORES.map(pares), "config":config}
+		"VETORES":Regra.VETORES.map(pares), "config":config, "RUMO":Regra.RUMO}
 	var sons = game.get_node("Efeitos").sons
 	if sons:
 		result.sounds = sons.dados(author.errors)
@@ -86,6 +86,13 @@ func _initialize() -> void:
 			room.plates[key] = Scenery.signature(room,key)
 		if verificar:
 			Scenery.check_plates(room,author.errors)
+		result.fx.penumbra = game.penumbra
+		var lampadas := root.get_node("Luzes").get_children().filter(func(l): return l.visible)
+		var cor: Color = game.iluminar_modelos(root.ambient,lampadas)
+		room.modelos = {"ambient":cor.to_rgba32() >> 8, "lights":room.lights.duplicate(true)}
+		for i in lampadas.size():
+			room.modelos.lights[i].color = lampadas[i].light_color.to_rgba32() >> 8
+			room.modelos.lights[i].power = lampadas[i].light_energy
 		scenery.free()
 		root.free()
 	creature.free()
@@ -98,7 +105,8 @@ func _initialize() -> void:
 	result.objects = {"estojo":estojo.model(author.errors)}
 	estojo.free()
 	var modelos := ["sinalizador","chave","fusivel","cantil","cartuchos","cobre","ferro","vidro","torre",
-			"rota","saida","volante","bilhete","brilho","clarao","farol","piso","espelho","mar"]
+			"rota","saida","volante","bilhete","brilho","clarao","farol","piso","espelho","mar",
+			"outra","cerco","silencio"]
 	result.checkpoint = preload("res://jogo/salvamento.gd").new().perfil
 	for id in result.rooms:
 		for prop in result.rooms[id].get("props",[]):

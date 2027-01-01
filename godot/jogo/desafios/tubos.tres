@@ -6,5 +6,5 @@
 script = ExtResource("1")
 titulo = "TUBOS DA OFICINA"
 instrucao = "Gire as curvas para ligar as duas pontas."
-resposta = "O vapor escapa. Você solta o volante vermelho que controla as bombas."
+resposta = "O vapor escapa. Você solta o volante vermelho que controla as bombas. A escotilha no chão leva à Doca."
 premio = "volante"

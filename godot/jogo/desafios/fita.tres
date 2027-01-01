@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "FITA PERFURADA"
+instrucao = "Memorize as luzes na ordem e repita a série nos botões."
+resposta = "O rolo guarda o endereço de cada família. Falta igualar as ondas na bancada leste."

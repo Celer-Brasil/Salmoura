@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "CORREIO DAS ILHAS"
+instrucao = "Toque um vizinho para andar. Empurre a caixa até o X."
+resposta = "Há cartas de seis invernos dentro da caixa. Um tubo desce ao Aquário, outro segue para a Fundição."

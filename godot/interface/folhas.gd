@@ -361,15 +361,14 @@ func resultado(s: Dictionary) -> void:
 
 func mapa(s: Dictionary) -> void:
 	fundo("MAPA DO ILHÉU")
-	caixa(42,111,328,132,14,pal.painel)
-	var nomes := ["Você está aqui","Caminho marcado","Sala visitada"]
+	# Faixa livre entre a torre e os alojamentos. O canto noroeste é jogável.
+	caixa(26,326,378,43,10,pal.painel)
+	var nomes := ["Você","Rota","Visitada"]
 	for i in range(3):
-		caixa(64,130+i*38,18,18,4,[pal.ouro,pal.agua,pal.escuro][i])
-		legenda(100,139+i*38,nomes[i],1,pal.gelo)
-	texto(810,124,"TRAÇAR ROTA",1,pal.agua)
-	texto(810,164,"Toque na sala ou use A",1,pal.gelo)
-	texto(810,198,"Repita para limpar",1,pal.cinza)
-	texto(810,231,"X abre as pistas",1,pal.cinza)
+		caixa(42+i*110,338,18,18,4,[pal.ouro,pal.agua,pal.escuro][i])
+		legenda(70+i*110,347,nomes[i],1,pal.gelo)
+	texto(812,335,"Toque ou A marca a rota",1,pal.gelo)
+	texto(812,360,"Repita para limpar",1,pal.cinza)
 	var a: Array = []
 	var b: Array = []
 	for par in r.linhas:

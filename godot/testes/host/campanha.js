@@ -14,6 +14,7 @@ const previous = JSON.stringify({room:"galpao", x:3.3, y:1.9, yaw:20, life:78, a
 if (practice || visit) store.jogo = previous;
 const index = JSON.parse(fs.readFileSync(dir + "/models.js", "utf8").slice(15, -2));
 let handle=0, waves=0;
+const apparitions = new Set(), gestures = new Set();
 const S = {
     getInfo: () => ({ board: "guition-s31", hasNative: true }), setNativeCanvas: () => true, screenWidth: () => 1024, screenHeight: () => 600,
     appDir: () => dir, millis: () => clock, delay: ms => { clock += ms; }, keepAwake() {}, exitApp() {}, print: m => prints.push(m),
@@ -36,7 +37,7 @@ const S = {
     },
     nativeLoadFile: (h, off, f) => {
         if (hub) {
-            assert.equal(path.dirname(f), "/sd/SalmouraGodot");
+            assert.equal(path.dirname(f), "/sd/Salmoura");
             f = path.join(dataDir, path.basename(f));
         }
         if (h===2) {
@@ -62,6 +63,7 @@ const S = {
         const op = k & 255, i = k >> 8, o = objs[i] = objs[i] || {};
         if (op === 0) return ARENA;
         if (op === 3) view = v;
+        if (op === 7 && room) assert.equal(v,index.rooms[room].ambient,"Luz ambiente em "+room);
         if (op === 32 && v < 0) { delete objs[i]; return 1; }
         if (op === 32) { objs[i] = { mesh: v, time: 0, rate: 1, x: 0, y: 0, yaw: 0 }; }
         if (op === 33) { o.x = (v << 16 >> 16) / 256; o.y = (v >> 16) / 256; }
@@ -69,6 +71,12 @@ const S = {
         if (op === 38) { o.clip = v & 255; o.time = 0; }
         if (op === 39) o.time = v;
         if (op === 40) o.rate = v / 1000;
+        if (op === 76) o.halo = v;
+        if (op === 77) {
+            o.radius = v & 65535;
+            o.height = v >> 16;
+            assert.ok(o.radius<=96);
+        }
         return 1;
     },
     nativeScreen: (h, fn, ms, a, x, y, w, hh) => {
@@ -85,7 +93,29 @@ const S = {
             assert.ok(Object.values(objs).some(o => o.mesh===index.meshes.estojo.id),"Estojo ausente");
         }
         for (const o of Object.values(objs)) if (o.rate) o.time += Math.min(200,ms)*o.rate;
-        frames++; log.push("D " + ms + " " + w + " " + hh + " " + a); return 5; }
+        frames++; log.push("D " + ms + " " + w + " " + hh + " " + a);
+        const cast = Object.values(objs);
+        const ghost = cast.find(o => o.mesh===index.meshes.outra.id);
+        if (ghost && w===704) {
+            const clips = index.meshes.outra.clips;
+            const jump = ghost.clip===clips.saltar.id;
+            assert.ok(!visit && !practice && (jump || ghost.clip===clips.ouvir.id));
+            assert.equal(ghost.rate,0);
+            assert.equal(ghost.height,1470);
+            if (ghost.time<1000) assert.ok(ghost.halo && ghost.radius>0);
+            for (const clue of cast.filter(o=>o.mesh===index.meshes.brilho.id))
+                assert.ok(clue.halo && clue.radius===17);
+            assert.ok(ghost.time>=0 && ghost.time<=1000);
+            assert.ok(cast.some(o => o.mesh===index.meshes[jump?"cerco":"silencio"].id));
+            apparitions.add(room);
+            const cue = jump?"saltar":"ouvir";
+            if (ghost.time>=500 && !gestures.has(cue)) {
+                gestures.add(cue);
+                log.push("P outra-"+cue);
+            }
+        }
+        return 5;
+    }
 };
 for (const f of ["fillGradient", "drawWideLine", "fillSmoothRoundRect", "fillSmoothCircle", "fillScreen", "fillRect", "drawLine", "fillCircle", "drawCircle", "fillTriangle", "fillRoundRect", "drawRoundRect", "setTextDatum", "setTextSize", "setTextColor", "present", "drawRect"])
     S[f] = (...a) => { for (const n of a) if (typeof n !== "number" || !isFinite(n)) throw Error(f + " " + a); };
@@ -254,12 +284,60 @@ plan.push(
         if (!visit) assert.ok(!JSON.parse(hub ? ctx.FS.readTextFile(ctx.FS.appData()+"campanha.json") : store.jogo).route);
         return true;
     },
-    go(7.25,5.05),...read(2),go(1.9,1.52),act,
+    go(7.25,5.05),...read(3),
+    // A visita confirma que ainda se pode terminar sem entrar na escotilha.
+    ...(visit ? [] : [
+        go(3.35,5.43),...door("salina"),go(2,5.05),act,
+        ...taps([1,4,5,6,8,9,10,11,13,14],i=>[413+i%4*66,207+(i>>2)*66]),...talk(1),
+        center(),go(7.4,1.62),act,
+        ...taps("741254103478",i=>[406+i%3*106,186+Math.floor(i/3)*100]),...talk(1),
+        east(),...door("sonar"),go(2,5.05),act,
+        ...taps([0,9,1,10,2,7,3,6,4,11,5,8],i=>[284+i%4*152,186+(i>>2)*100]),...talk(1),
+        ...reload(),center(),go(7.66,3.3),act,
+        tap(512,402),pause(13),tap(512,402),pause(40),tap(512,402),pause(24),tap(512,402),
+        ...talk(2),()=>{assert.ok(texts.includes("AGORA") && texts.some(s=>s.includes("Fora da faixa")));return true;},
+        center(),go(3.32,5.41),...door("sinos"),go(1.9,4.86),...read(2),
+        center(),go(7.18,3.3),act,...taps("0120",i=>[302+i*210,286]),...talk(1),
+        west(),...door("velorio"),go(1.65,4.86),...read(2),center(),
+        go(7.2,1.9),act,...taps("0247",i=>[390+i%3*122,186+Math.floor(i/3)*100]),...talk(1),
+        center(),north(),...door("cripta"),go(3.27,3.3),...read(2),...reload(),
+        go(6.23,3.3),act,...taps("342501",i=>[170+i*114,286]),...talk(2),
+        go(4.7,.67),...door("velorio"),east(),...door("sinos"),
+        go(4.7,.67),...door("sonar"),west(),...door("salina"),west(),...door("cartas")
+    ]),
+    go(1.9,1.52),act,
     ...taps("01210",i=>[[322,183],[430,285],[322,387],[214,285]][i]),...talk(1),
     east(),...door("arquivo"),east(),...door("atrio"),
     ...(visit ? [] : reload()),
     east(),...door("oficina"),go(2.4,3.3),fight,pause(25),go(2,5.1),act,
     tap(420,190),tap(510,532),...taps("0122333455678",i=>[420+(i%3)*92,190+Math.floor(i/3)*92]),...talk(1),
+    ...(visit ? [] : [
+        go(4.48,5.45),...door("doca"),
+        go(2,5.05),act,...taps([0, 3, 2, 5, 4, 5],i=>[207+i%6*122,360+Math.floor(i/6)*86]),...talk(1),
+        center(),
+        go(7.4,1.62),act,...taps([21, 22, 17, 12, 11, 6, 7],i=>[384+i%5*64,162+Math.floor(i/5)*62]),...talk(1),
+        center(),north(),...door("aquario"),
+        go(2,5.05),act,...taps([5, 13, 12, 14, 3, 1, 7, 5, 1, 9, 15, 13, 13, 5],i=>[386+i%4*84,172+Math.floor(i/4)*76]),...talk(1),
+        center(),
+        go(7.4,1.62),act,...taps([4, 1, 5, 1, 2, 4],i=>[222+i%6*116,385+Math.floor(i/6)*84]),...talk(2),
+        east(),...door("cupula"),
+        go(2,5.05),act,...taps([6, 8, 1, 7, 9, 2, 4, 13, 11, 5, 3, 10, 12],i=>[386+i%4*84,172+Math.floor(i/4)*76]),...talk(1),
+        center(),
+        go(7.4,1.62),act,...taps([0, 4, 17],i=>[384+i%5*64,162+Math.floor(i/5)*62]),...talk(1),
+        center(),west(),...door("aquario"),west(),...door("doca"),center(),east(),...door("fundicao"),
+        go(2,5.05),act,...taps([0, 1, 2, 3, 3, 4, 5, 5],i=>[207+i%6*122,348+Math.floor(i/6)*132]),...talk(1),
+        center(),
+        go(7.4,1.62),act,...taps([0, 5, 1, 6, 2, 7],i=>[390+i%3*122,186+Math.floor(i/3)*100]),...talk(2),
+        east(),...door("estufa"),
+        go(2,5.05),act,...taps([0, 7, 14, 16, 23],i=>[384+i%5*64,162+Math.floor(i/5)*62]),...talk(1),
+        center(),
+        go(7.4,1.62),act,...taps([0, 3, 1, 0, 2, 1, 2, 3, 0, 2, 0, 2, 1, 0, 1, 0, 1, 3],i=>[293+i%4*146,286+Math.floor(i/4)*260]),...talk(1),
+        east(),...door("telegrafo"),...reload(),center(),
+        go(2,5.05),act,...taps([2, 0, 3, 1, 3, 2],i=>[290+i%4*148,349+Math.floor(i/4)*110]),...talk(1),
+        center(),
+        go(7.4,1.62),act,...taps([0, 0, 0, 1, 2, 2, 2, 2],i=>[234+i%3*278,286+Math.floor(i/3)*245]),...talk(2),
+        center(),west(),...door("cupula"),west(),...door("aquario"),west(),...door("doca"),center(),west(),...door("oficina")
+    ]),
     go(7.5,5.1),...read(),east(),...door("bombas"),go(1.9,3.3),fight,pause(25),
     go(7.2,5.12),mechanism("volante",false),act,...station("01122012011220"),...talk(1),pause(4),photo("drenada"),mechanism("volante",true),west(),...door("oficina"),west(),...door("atrio"),
     north(),...door("radio"),go(1.1,1.78),...read(),go(1.9,5.1),...read(2),go(7.38,1.5),...dial("352"),
@@ -281,7 +359,7 @@ plan.push(
     go(1,1.3),...door("galpao"),fight,pause(25),go(7.6,4.9),go(1.55,5.2),go(.84,3.4),act,
     ...station("0011111"),...talk(1),go(1.6,2.1),go(4.2,2.17),act,tap(80,44),pause(3),act,
     tap(294,552),tap(294,552),tap(294,552),tap(840,550),pause(75),
-    ()=>{assert.ok(texts.includes("REBOCAR"));return true;},tap(840,550),...talk(2),pause(60)
+    ()=>{assert.ok(texts.includes("REBOCAR"));return true;},tap(840,550),...talk(visit ? 2 : 5),pause(60)
 );
 // Segunda rota com save da 0.1, cancelar novo jogo, treino, mira fixa e gamepad.
 let buttons = 0, dpad = 0;
@@ -337,14 +415,27 @@ if (scene) {
 }
 // Partidas com inimigos ja vencidos isolam o efeito da ressaca e a coleta.
 const extra = process.argv[5];
-if (extra==="cracha" || extra==="jato" || extra==="coleta" || extra==="ronda") {
+const retomada = ["cracha","jato","coleta","ronda","anotacao"].includes(extra);
+if (retomada) {
     const restored = {
         sala:"corredor",versao:1,duracao:52,vida:82,x:3.3,z:-1.2,angulo:20,
         municao:6,itens:["sinalizador"],coletados:[0],feitos:{},visitados:{corredor:true},
         mortos:{"corredor/Guarda1":[3.45,-1.2,0],"corredor/Guarda2":[10.8,-5.8,0]},destino:""
     };
     const current=()=>JSON.parse(store.jogo);
-    if (extra==="ronda") {
+    if (extra==="anotacao") {
+        // Save v1 de antes do caderno automatico. Nao ha copia da senha no save.
+        Object.assign(restored,{sala:"arquivo",x:1.9,z:-5.1,visitados:{arquivo:true},
+            feitos:{armario:true,registro:true,diario:true},mortos:{"arquivo/Guarda1":[3.3,-4,0]}});
+        const senha = require(dir+"/torre").locks.cofre[1];
+        plan=[pause(3),tap(180,440),pause(45),act,pause(3),
+            ()=>{assert.ok(texts.includes(senha)); return true;},
+            tap(602,495),pause(3),()=>{assert.ok(texts.includes("Sequência incorreta. Tente novamente."));
+                assert.ok(!current().feitos.cofre); return true;},
+            ...dial(senha).slice(1),pause(4),
+            ()=>{assert.ok(current().feitos.cofre && current().itens.includes("cobre")); return true;},
+            tap(80,72),pause(4)];
+    } else if (extra==="ronda") {
         Object.assign(restored,{sala:"arquivo",x:8.85,z:-1.35,visitados:{arquivo:true}});
         const check = (lower,upper) => () => {
             const [guard] = alive();
@@ -390,7 +481,7 @@ if (extra==="cracha" || extra==="jato" || extra==="coleta" || extra==="ronda") {
 }
 let step = 0, ticks = 0;
 function bot() {
-    if (++ticks > 15000) throw Error("tempo esgotado no passo " + step + " em " + room + " " + JSON.stringify(me())+" "+texts.slice(-4));
+    if (++ticks > 18000) throw Error("tempo esgotado no passo " + step + " em " + room + " " + JSON.stringify(me())+" "+texts.slice(-4));
     if (step < plan.length) { if (process.env.V && ticks % 500 === 0) console.log(step, room, me()); if (plan[step]()) { step++; stuck = 0; } }
     else { touches = []; if (ended++ > 5) throw "OS_EXIT"; }
 }
@@ -421,7 +512,7 @@ let failure = "";
 try { vm.runInNewContext(fs.readFileSync(dir + "/main.js", "utf8"), ctx, { filename: "main.js" }); } catch (e) { if (e !== "OS_EXIT") failure = String(e && e.stack || e); }
 fs.writeFileSync(out, log.join("\n") + "\n");
 const crash = prints.find(p => /Error|erro/i.test(p));
-if (extra==="cracha" || extra==="jato" || extra==="coleta" || extra==="ronda") {
+if (retomada) {
     assert.equal(failure || crash || "","");
     assert.equal(step,plan.length);
     assert.equal(handle,0);
@@ -438,7 +529,13 @@ if (scene) {
 }
 if (failure || crash || step < plan.length || (!practice && !texts.includes("A LUZ VOLTOU"))) { console.log("FALHOU no passo", step, "de", plan.length, room, JSON.stringify(me()), failure || crash || texts.slice(-4)); process.exit(1); }
 assert.equal(handle,0);
-if (!visit && !practice) assert.equal(waves,1);
+if (!visit && !practice) {
+    assert.equal(waves,1);
+    if (!hub && process.argv[5]==="partida") {
+        assert.deepEqual(gestures,new Set(["saltar","ouvir"]));
+        assert.deepEqual(apparitions,new Set(Object.keys(require(dir+"/movimento").perfil.aparicoes)));
+    }
+}
 if (!visit) assert.ok(radii.has(4.2), "raio herdado do perfil");
 if (!practice) assert.ok(radii.has(4.85), "raio do Retorno na mare alta");
 if (practice) {
@@ -450,9 +547,14 @@ if (practice) {
 }
 if (!practice) {
     const tower = require(dir+"/torre");
-    for (const spec of [...Object.values(tower.games), ...Object.values(tower.locks)]) {
+    for (const [id,spec] of Object.entries({...tower.games,...tower.locks})) {
+        if (visit && (["cristais","mosaico","ecos","pulso","dobre","velas","lacres"].includes(id) || Object.values(tower.correio.salas).flat().includes(id))) {
+            assert.ok(!texts.includes(spec[0]));
+            continue;
+        }
         assert.ok(texts.includes(spec[0]),spec[0]);
-        assert.ok(texts.includes(spec[2]),spec[2]);
+        if (id in tower.locks) assert.ok(texts.includes(spec[1]),"Anotação de "+id);
+        if (!["cofre","socorro","canal"].includes(id)) assert.ok(texts.includes(spec[2]),spec[2]);
     }
     assert.ok(texts.includes("FECHAR") && texts.includes("Anselmo e Lia"));
     assert.ok(texts.includes("MAPA DO ILHÉU"));

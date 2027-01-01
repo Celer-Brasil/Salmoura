@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1")
 titulo = "ROSA DOS VENTOS"
-instrucao = "Registre os cinco rumos da carta."
+instrucao = "Marque os cinco rumos da carta de navegação."
 resposta = "Uma chave de ferro sob o limbo da bússola. Na placa das cartas, {lacre2}."
 premio = "ferro"

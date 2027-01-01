@@ -1,5 +1,5 @@
 // hub.py antepoe a origem fixa e a lista [arquivo, tamanho, md5].
-var dir = "/sd/SalmouraGodot";
+var dir = "/sd/Salmoura";
 
 function preparar(S, fs, net) {
     var i, a, alvo, tmp, agora, ultimo = -200, falta = 0, feitos = 0, fila = [];

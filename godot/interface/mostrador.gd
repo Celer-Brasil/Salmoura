@@ -78,14 +78,14 @@ func tecla_circular(id: String, nome: String, tecla: String, ativo: bool) -> voi
 	var x: int = layout[id]["x"]
 	var y: int = layout[id]["y"]
 	var r: int = layout[id].r
-	var destaque := id=="Acao" and nome!="AÇÃO" and nome!="SEM ALVO"
+	var destaque := id=="Acao" and nome!="AÇÃO" and nome!="SEM ALVO" and nome!="VAZIO"
 	var tom: int = pal.metal if destaque or ativo else pal.espuma
 	var fundo: int = tom if ativo else pal.base
 	var cor: int = pal.noite if ativo else tom
 	var simbolo := id
-	if nome=="SEM ALVO":
+	if nome=="SEM ALVO" or nome=="VAZIO":
 		simbolo = "Sem"
-		cor = pal.apagado
+		cor = pal.perigo if nome=="VAZIO" else pal.apagado
 		tom = pal.linha
 	elif nome=="ATIRAR":
 		simbolo = "Tiro"
@@ -120,13 +120,13 @@ func municao(n: int, cartuchos: bool) -> void:
 	var x: int = layout.Municao["x"]
 	var y: int = layout.Municao["y"]
 	if cartuchos:
-		caixa(x-71,y-29,142,58,0,pal.noite)
+		caixa(x-71,y-29,142,49,0,pal.noite)
 		for i in range(3):
 			var cor: int = pal.metal if n>i else pal.linha
 			caixa(x-55+i*13,y-16,10,23,4,cor)
 			caixa(x-55+i*13,y+9,10,4,0,cor)
 	else:
-		caixa(x-6,y-29,77,58,0,pal.noite)
+		caixa(x-6,y-29,77,49,0,pal.noite)
 	var numero := "-" if n<0 else ("0" if n<10 else "")+str(n)
 	texto(x+28,y,numero,2,pal.perigo if n==0 else pal.papel)
 
@@ -146,6 +146,16 @@ func esquiva(n: int, tecla: String) -> void:
 	caixa(x-49,y+25,98,5,2,pal.linha)
 	if n>0:
 		caixa(x-49,y+25,int(98*n/12.0+0.5),5,2,pal.espuma)
+
+
+func cadencia(n: int, pendente: bool) -> void:
+	var x: int = layout.Municao["x"]
+	var y: int = layout.Municao["y"]+21
+	caixa(x-49,y,98,6,2,pal.linha if n>=0 else pal.noite)
+	if n>0:
+		caixa(x-49,y,int(98*n/12.0+0.5),6,2,pal.espuma if n==12 else pal.metal)
+	if pendente and n>=0:
+		caixa(x+41,y,8,6,2,pal.papel)
 
 
 func arredondar(valor: float) -> int:
@@ -290,13 +300,13 @@ func recado(s: Dictionary) -> String:
 func faixa(s: Dictionary, anterior: Dictionary, tudo: bool) -> void:
 	var ato := "ENSAIO SEM SAVE" if s.ensaio else "TREINO SEM SALVAR" if s.treino else "VISITA SEM SAVE" if s.visita else "RESGATE" if s.resgate else "ILHÉU RASO"
 	if tudo or anterior.ato!=ato:
-		caixa(160,0,300,34,0,pal.noite)
+		caixa(160,0,340,34,0,pal.noite)
 		for i in range(3):
 			caixa(174+i*10,11+i*3,5,16-i*3,1,pal.metal)
 		legenda(215,17,ato,1,pal.espuma)
 	if tudo or anterior.camera!=s.camera or anterior.sala!=s.sala:
-		caixa(460,0,404,34,0,pal.noite)
-		texto(697,17,s.sala+"    /    CÂM. "+("0" if s.camera<10 else "")+str(s.camera),1,pal.papel)
+		caixa(500,0,364,34,0,pal.noite)
+		texto(682,17,s.sala+"  /  CÂM. "+("0" if s.camera<10 else "")+str(s.camera),1,pal.papel)
 	var dica := recado(s)
 	var tom: int = pal.metal if s.alerta!="" else pal.espuma if s.chegou or s.desviou or s.rota!="" else pal.papel
 	if tudo or anterior.dica!=dica or anterior.tom!=tom or anterior.alerta!=s.alerta:
@@ -325,9 +335,21 @@ func painel(s: Dictionary, anterior: Dictionary, tudo: bool) -> void:
 		municao(s.municao,tudo or anterior.municao<3 or s.municao<3)
 	if tudo or anterior.carga!=s.carga:
 		esquiva(s.carga,s.esquiva)
-	var nome: String = "LER" if s.mensagem!="" else ("ATIRAR" if s.alvo else "SEM ALVO") if s.mira else s.acao if s.acao!="" else "AÇÃO"
-	if tudo or anterior.nome!=nome or anterior.toque!=s.toque:
-		tecla_circular("Acao",nome,s.continuar,s.toque and nome!="SEM ALVO")
+	var nome: String = "LER" if s.mensagem!="" else ("VAZIO" if s.municao==0 else "ATIRAR" if s.alvo else "SEM ALVO") if s.mira else s.acao if s.acao!="" else "AÇÃO"
+	# Dois sinais ao lado da arma confirmam o toque sem repintar três discos.
+	var atirar := nome=="ATIRAR"
+	var normal := not atirar and nome!="SEM ALVO" and nome!="VAZIO"
+	var mudou: bool = tudo or anterior.nome!=nome
+	if mudou or (normal and anterior.toque!=s.toque):
+		tecla_circular("Acao",nome,s.continuar,normal and s.toque)
+	if atirar and (mudou or anterior.toque!=s.toque):
+		var tinta: int = pal.metal if s.toque else pal.linha
+		for lado in [-1,1]:
+			caixa(layout.Acao["x"]+lado*32-3,layout.Acao["y"]-15,6,14,2,tinta)
+	var nivel: int = s.tiro if nome=="ATIRAR" else -1
+	if tudo or anterior.nivel!=nivel or anterior.pendente!=s.pendente:
+		cadencia(nivel,s.pendente)
+	s.nivel = nivel
 	s.nome = nome
 	if tudo or anterior.mira!=s.mira:
 		tecla_circular("Mira","MIRA",s.apontar,s.mira)

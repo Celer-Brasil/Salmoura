@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/room.gd" id="room"]
+[ext_resource type="Script" path="res://addons/c3d_fixed/camera.gd" id="camera"]
+[ext_resource type="Script" path="res://addons/c3d_fixed/exit.gd" id="exit"]
+[ext_resource type="Script" path="res://salas/ponto.gd" id="ponto"]
+[ext_resource type="Script" path="res://addons/c3d_fixed/floor_map.gd" id="piso"]
+
+[sub_resource type="NavigationMesh" id="nav"]
+cell_size = 0.05
+agent_radius = 0.35
+
+[sub_resource type="BoxShape3D" id="box0"]
+size = Vector3(9.8, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="box1"]
+size = Vector3(9.8, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="box2"]
+size = Vector3(0.2, 2, 7)
+
+[sub_resource type="BoxShape3D" id="box3"]
+size = Vector3(0.2, 2, 7)
+
+[sub_resource type="BoxShape3D" id="box4"]
+size = Vector3(2.3, 2, 1)
+
+[sub_resource type="BoxShape3D" id="box5"]
+size = Vector3(2.3, 2, 1)
+
+[sub_resource type="BoxShape3D" id="box6"]
+size = Vector3(3.35, 2, 1.46)
+
+[sub_resource type="BoxShape3D" id="box7"]
+size = Vector3(3.35, 2, 1.46)
+
+[node name="cupula" type="Node3D"]
+script = ExtResource("room")
+title = "CÚPULA"
+dimensions = Vector2(9.4, 6.6)
+ambient = Color(0.15, 0.19, 0.2, 1)
+
+[node name="Cameras" type="Node3D" parent="."]
+
+[node name="oeste" type="Camera3D" parent="Cameras"]
+transform = Transform3D(-0.00789900776, -0.432891548, 0.901411414, 5.38964109e-08, 0.901439548, 0.432905048, -0.999968827, 0.00341956876, -0.00712045422, 9.16, 3.86, -3.35)
+near = 0.4
+far = 100.0
+fov = 57.75088679
+script = ExtResource("camera")
+zone = Rect2(0, 0, 4.95, 6.6)
+plate = "res://fundos/cupula/0.png"
+depth = "res://fundos/cupula/0.depth"
+
+[node name="leste" type="Camera3D" parent="Cameras"]
+transform = Transform3D(-0.00789888855, 0.432891667, -0.901411355, -9.18834342e-09, 0.901439488, 0.432905167, 0.999968827, 0.00341947773, -0.00712036574, 0.24, 3.86, -3.35)
+near = 0.4
+far = 100.0
+fov = 57.75088679
+script = ExtResource("camera")
+zone = Rect2(4.45, 0, 4.95, 6.6)
+plate = "res://fundos/cupula/1.png"
+depth = "res://fundos/cupula/1.depth"
+
+[node name="Obstaculos" type="StaticBody3D" parent="."]
+
+[node name="Barreira00" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(4.7, 1, -6.7)
+shape = SubResource("box0")
+
+[node name="Barreira01" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(4.7, 1, 0.1)
+shape = SubResource("box1")
+
+[node name="Barreira02" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(-0.1, 1, -3.3)
+shape = SubResource("box2")
+
+[node name="Barreira03" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(9.5, 1, -3.3)
+shape = SubResource("box3")
+
+[node name="Barreira04" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(2.0, 1, -6.05)
+shape = SubResource("box4")
+
+[node name="Barreira05" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(7.4, 1, -0.55)
+shape = SubResource("box5")
+
+[node name="Barreira06" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(2.45, 1, -0.77)
+shape = SubResource("box6")
+
+[node name="Barreira07" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(6.95, 1, -5.83)
+shape = SubResource("box7")
+
+[node name="Luzes" type="Node3D" parent="."]
+
+[node name="Luz1" type="OmniLight3D" parent="Luzes"]
+position = Vector3(2.6, 3.18, -4.55)
+light_color = Color(0.61, 0.47, 1, 1)
+light_energy = 6.5
+omni_range = 9.0
+omni_attenuation = 1.8
+
+[node name="Luz2" type="OmniLight3D" parent="Luzes"]
+position = Vector3(6.9, 3.16, -2.03)
+light_color = Color(0.94, 0.77, 1, 1)
+light_energy = 6.0
+omni_range = 9.0
+omni_attenuation = 1.8
+
+[node name="Saidas" type="Node3D" parent="."]
+
+[node name="aquario" type="Marker3D" parent="Saidas"]
+position = Vector3(0.24, 0, -3.3)
+script = ExtResource("exit")
+destination = &"aquario"
+spawn = Vector3(8.55, 0, -3.3)
+heading = 180
+
+[node name="telegrafo" type="Marker3D" parent="Saidas"]
+position = Vector3(9.16, 0, -3.3)
+script = ExtResource("exit")
+destination = &"telegrafo"
+spawn = Vector3(0.85, 0, -3.3)
+heading = 0
+
+[node name="Pontos" type="Node3D" parent="."]
+
+[node name="orbita" type="Marker3D" parent="Pontos"]
+position = Vector3(2, 1.18, -5.47)
+script = ExtResource("ponto")
+
+[node name="sextante" type="Marker3D" parent="Pontos"]
+position = Vector3(7.4, 1.18, -1.13)
+script = ExtResource("ponto")
+
+[node name="Navegacao" type="NavigationRegion3D" parent="."]
+use_edge_connections = false
+navigation_mesh = SubResource("nav")
+script = ExtResource("piso")
+
+[node name="Encontros" type="Node3D" parent="."]

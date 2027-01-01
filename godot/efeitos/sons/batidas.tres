@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/sfx.gd" id="sfx"]
+
+[resource]
+resource_name = "Batidas"
+script = ExtResource("sfx")
+priority = 1
+protect_ms = 728
+tones = Array[Vector2i]([Vector2i(176, 21), Vector2i(91, 55), Vector2i(0, 188), Vector2i(154, 17), Vector2i(86, 47), Vector2i(0, 278), Vector2i(148, 24), Vector2i(72, 98)])

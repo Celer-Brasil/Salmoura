@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "O ÚLTIMO PEIXE"
+instrucao = "Salte sobre um peixe até uma casa vazia. Deixe apenas um."
+resposta = "O peixe mergulha no poço de inspeção. Uma luz pisca sob a superfície."

@@ -3,7 +3,7 @@
 const assert = require("node:assert/strict");
 const T = require(process.argv[2]+"/torre");
 const {rooms} = require(process.argv[2]+"/models");
-assert.equal(Object.keys(rooms).length,12);
+assert.equal(Object.keys(rooms).length,23);
 const seen = new Set();
 function visit(name) {
     if (seen.has(name)) return;
@@ -18,7 +18,7 @@ function visit(name) {
     }
 }
 visit("galpao");
-assert.equal(seen.size,12);
+assert.equal(seen.size,23);
 const routes = {tubos:"0122333455678", aneis:"02012102101202", tanques:"01122012011220",
     estrelas:"12302413", rumo:"01210", pedido:"000111000", lastro:"035", portao:"0011111",
     recife:[1,2,3,7,11,15,14,10,9,13,12,8,4]};
@@ -52,4 +52,15 @@ for(let i=0;i<200;i++) {
     assert.equal(tank.a.reduce((x,y)=>x+y),8);
     assert.ok(tank.a.every((v,j)=>v>=0 && v<=T.capacities[j]));
 }
-console.log("OK: portas reciprocas, 12 ambientes, 9 mecanismos da torre e resgate, desfazer e reiniciar.");
+// A soma dos quatro totais de cada eixo deve determinar uma unica grade.
+let solutions=0;
+for(let mask=0;mask<65536;mask++) {
+    const counts=[0,0,0,0,0,0,0,0];
+    for(let i=0;i<16;i++) if(mask & (1<<i)) {
+        counts[i>>2]++;
+        counts[4+i%4]++;
+    }
+    if(counts.every((n,i)=>n===T.sal.totais[i])) solutions++;
+}
+assert.equal(solutions,1);
+console.log("OK: portas reciprocas, 23 ambientes, desfazer, reiniciar e solucao unica dos cristais.");

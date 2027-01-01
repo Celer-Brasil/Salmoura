@@ -14,13 +14,99 @@ o treino e a visita não gravam nesse arquivo.
 | Quero… | Seções |
 |---|---|
 | Jogar e configurar a entrada | [Controles](#jogar) · [Remapeamento](#personalizar-os-controles) · [Retomar a campanha](#retomar-a-campanha) |
-| Encontrar ou editar uma sala | [Navegador](#navegador-de-salas) · [Cenário](#criar-peças-de-cenário) · [Interação 3D](#editar-uma-interação-na-vista-3d) |
+| Encontrar ou editar uma sala | [Navegador](#navegador-de-salas) · [Cenário](#criar-peças-de-cenário) · [Objetos gerados](#objetos-gerados-para-o-fundo) · [Interação 3D](#editar-uma-interação-na-vista-3d) |
 | Ajustar personagens | [Animações](#ensaiar-e-editar-animações) · [Encontros](#ajustar-um-encontro-em-3d) · [Navegação](#navegação-das-criaturas) · [Rondas](#desenhar-uma-ronda) |
 | Trabalhar a atmosfera | [Luz e maresia](#luz-e-maresia) · [Sombras](#sombras-e-estojos) · [Som](#editar-e-ouvir-os-efeitos) |
 | Criar um desafio | [Pranchas](#montar-e-ensaiar-desafios) · [Menus e inventário](#menus-e-inventário) · [Mapa](#mapa-e-validação) |
-| Entender a campanha com spoilers | [Ressaca](#ressaca) · [Linha de Vida](#linha-de-vida) · [Vigília](#vigília-do-farol) · [Progressão](#editar-a-campanha) |
+| Entender a campanha com spoilers | [Correio das Ilhas](#correio-das-ilhas) · [Três batidas](#três-batidas) · [Ressaca](#ressaca) · [Linha de Vida](#linha-de-vida) · [Vigília](#vigília-do-farol) · [Progressão](#editar-a-campanha) |
 | Compilar e validar | [Linux](#compilar-e-jogar-no-linux) · [S31 pelo ZIP portátil](#compilar-para-a-guition-s31-a-partir-do-zip) · [S31 pelos fontes](#compilar-a-partir-dos-repositórios) · [Testes](#compilar-e-testar-nos-repositórios) |
 | Usar a Guition | [Pelo editor](#executar-na-s31-pelo-editor) · [Ensaio de cena](#ensaiar-a-cena-atual-na-s31) · [Pelo terminal](#executar-o-jogo-pelo-terminal) |
+
+## Correio das Ilhas
+
+Procure a escotilha dourada no chão da [Oficina](salas/oficina.tscn).
+Na [Doca](salas/doca.tscn), libere a caixa de cartas para abrir as duas rotas.
+Você pode começar por qualquer uma e voltar à Oficina a qualquer momento.
+O mapa evita o Telégrafo como atalho até que os dois circuitos estejam ativos.
+O caderno indica qual ainda falta. O resgate original continua disponível.
+
+| Sala | Bancada oeste | Bancada leste |
+| --- | --- | --- |
+| Doca | [Amarras](interface/desafios/amarras.tscn) troca duas pontas de cada vez até desfazer os cruzamentos. | [Correio](interface/desafios/carga.tscn) move o peão azul para a casa vizinha. Empurre a caixa até o X. |
+| Aquário, ao norte da Doca | [O último peixe](interface/desafios/cardume.tscn) salta na horizontal ou vertical e retira o peixe do meio. | [Sineta](interface/desafios/mergulho.tscn) soma profundidade, corrente e impulso. Espere outra corrente se o impulso necessário faltar. |
+| Cúpula, a leste do Aquário | [Salto orbital](interface/desafios/orbita.tscn) percorre estrelas sem repetir. As casas em azul mostram os saltos possíveis. | [Boia](interface/desafios/sextante.tscn) usa a soma dos passos horizontais e verticais. Compare leituras de cantos diferentes. |
+| Fundição, a leste da Doca | [Liga](interface/desafios/liga.tscn) alterna cada barra entre os dois pratos e a bancada. Distribua todas. | [Ferro em brasa](interface/desafios/malho.tscn) pede seis acertos nos rebites quentes. Errar mantém os anteriores. |
+| Estufa, a leste da Fundição | [Canteiro](interface/desafios/viveiro.tscn) precisa de cinco mudas sem compartilhar linhas, colunas ou diagonais. | [Sementes](interface/desafios/enxerto.tscn) transfere o topo para tubos vazios ou da mesma espécie. |
+| Telégrafo, pela Cúpula ou Estufa | [Fita](interface/desafios/fita.tscn) repete os sinais até o primeiro toque. Reproduza a ordem. | [Cartas ao vento](interface/desafios/ondas.tscn) desloca cada onda até cobrir as marcas douradas. |
+
+As três recompensas de munição são únicas. O envio das cartas acrescenta uma
+passagem ao reencontro no bote. A campanha continua usando o formato de gravação v1.
+
+### Ensaiar ciclos no Inspetor
+
+Abra [fita_ciclo.tres](jogo/fita_ciclo.tres), [malho_ciclo.tres](jogo/malho_ciclo.tres)
+ou [mergulho_ciclo.tres](jogo/mergulho_ciclo.tres). Clique em **Ensaiar ciclo**.
+Clique na régua para pausar num ponto exato. **Step Ms** define a duração de um
+passo. **Weights** vazio mantém durações iguais. Com um peso por sinal, use
+valores de 1 a 16 para alongar trechos. A régua mostra a duração total.
+
+Em **Channels**, use de 3 a 9 sinais de 0 a 3 na fita, posições de 0 a 8 no
+malho e correntes 0, 1 ou 2 no mergulho. Comece o mergulho em 1, a corrente
+neutra. Em [torre.tres](jogo/torre.tres), **Correio das Ilhas** também permite
+mudar a casa da boia (0 a 24, por linhas) e as três fases do Telégrafo
+(0 a 5, com pelo menos uma diferente de zero). Salve o recurso e ensaie a
+prancha com **F6**. A compilação verifica a sequência na exportação para S31.
+
+## Três batidas
+
+Uma escotilha de bronze junto às janelas de [Cartas](salas/cartas.tscn)
+leva à [Salina](salas/salina.tscn). Leia a carta de navegação para guardar a
+pista no caderno. Quem já leu a carta pode voltar direto à escotilha.
+A saída oeste da Salina permite voltar a Cartas a qualquer momento.
+
+| Bancada | Como jogar |
+| --- | --- |
+| [Cristais de sal](interface/desafios/cristais.tscn) · Salina, oeste | Cada contador mostra quantos cristais você marcou e quantos precisa. Comece pela linha e pela coluna que pedem quatro. Toque de novo para retirar. |
+| [Placas da eclusa](interface/desafios/mosaico.tscn) · Salina, leste | Deslize uma placa vizinha para o espaço vazio. Monte as linhas de 1 a 8 com o vazio no final. O traço azul indica uma placa na posição certa. |
+| [Ecos do recife](interface/desafios/ecos.tscn) · Sonar, oeste | Revele dois canais por vez. Ondas e frequências iguais formam um par. Se errar, compare os dois canais antes de virar o próximo. |
+| [Correio das Ilhas](#correio-das-ilhas) · [Três batidas](interface/desafios/pulso.tscn) · Sonar, leste | Pressione **E**, o botão de ação ou **Emitir** quando a agulha entrar na faixa azul. Ela volta pela mesma escala. Um erro preserva os acertos anteriores. |
+
+Cada solução fica registrada na campanha. Ao responder ao recife,
+Dalva recebe um cantil e munição. O reencontro no bote ganha um trecho
+extra. O desvio não altera as condições de vitória nem a versão dos saves.
+
+Para ensaiar, abra qualquer uma das quatro pranchas e pressione **F6**.
+Em [torre.tres](jogo/torre.tres), o grupo **Sonar** permite trocar os pares
+de canais e os três instantes de emissão. Cada frequência de 0 a 5 deve
+aparecer duas vezes. **Tolerância** é a margem em milissegundos antes e
+depois do alvo. Cada passagem da agulha dura 1200 ms.
+
+O nó **Grade** usa [C3DGrade](addons/c3d_fixed/grid.gd). Mova ou redimensione
+o retângulo na vista 2D e ajuste a margem interna em **Inset**. As células
+usam os mesmos limites no desenho e no toque. O direcional circula dentro
+da linha ou coluna. A validação recusa dimensões fracionárias, células
+pequenas demais e grades incompatíveis com as regras da prancha.
+
+## O último toque
+
+Depois de [Três batidas](#três-batidas), procure a escotilha na parede norte
+do Sonar, entre a bancada e o painel. A ala é opcional e pode ser explorada
+com uma campanha anterior. A volta pelo mesmo caminho fica sempre livre.
+
+- Em [Sinos](salas/sinos.tscn), leia a carta a oeste. O toque de bordo
+  aparece na [prancha](interface/desafios/dobre.tscn) depois da leitura.
+  Os tamanhos e nomes dos sinos permitem jogar sem som.
+- No [Velório](salas/velorio.tscn), respire. A Outra ficou do lado de fora.
+  Cada sopro troca o estado da [vela](interface/desafios/velas.tscn)
+  escolhida e das vizinhas diretas. As diagonais ficam como estão.
+- Na [Cripta](salas/cripta.tscn), combine dois [lacres](interface/desafios/lacres.tscn)
+  vizinhos. Um espaço vazio deixa as duas pontas mais próximas. A última
+  peça rende munição e uma cena adicional no resgate.
+
+**Eco da Outra.** Nos Sinos e na Cripta, duas batidas durante o mergulho
+avisam que ela vai repetir o gesto mais cedo. Confira o aviso no painel.
+Na investida, espere o branco para esquivar. Na escuta, mantenha Dalva
+parada até o fim do segundo gesto. Os rastros ficam salvos no caderno.
 
 ## Navegador de salas
 
@@ -255,7 +341,7 @@ python3 ferramentas/testar_linux.py ../Salmoura.x86_64
 
 Com Xvfb e Mesa, acrescente `--video` para comparar os oito primeiros quadros
 do menu. Com Node.js e a pasta gerada pelo compilador da S31, acrescente
-`--s31 ../Salmoura-CelerOS/SalmouraGodot` para testar os módulos ES5 com
+`--s31 ../Salmoura-CelerOS/Salmoura` para testar os módulos ES5 com
 as mesmas entradas do pacote Linux. Os testes usam o perfil de referência.
 A S31 usa rasterização nativa RGB565, fontes e áudio do CelerOS. Iluminação,
 contornos e timbre podem variar mesmo com os mesmos comandos.
@@ -276,12 +362,12 @@ godot --editor --path .
 Salve as cenas. Para gerar o pacote de microSD use **Projeto → Exportar**,
 selecione **Guition S31** e clique em **Exportar Projeto**. O destino
 **CelerOS S31** usa o compilador do projeto. O ZIP contém uma pasta
-SalmouraGodot com o app completo. O comando equivalente também funciona
+Salmoura com o app completo. O comando equivalente também funciona
 sem abrir o editor, a partir da pasta com project.godot.
 
 ~~~sh
 godot --headless --import
-godot --headless --export-release "Guition S31" ../SalmouraGodot-S31.zip
+godot --headless --export-release "Guition S31" ../Salmoura-S31.zip
 ~~~
 
 O botão **Exportar PCK/ZIP** do Godot cria um pacote de recursos do motor.
@@ -291,7 +377,7 @@ confere o conteúdo antes de substituir o ZIP anterior.
 
 Para gerar uma pasta local, escolha **Projeto → Ferramentas → C3D - Compilar para
 CelerOS**. O painel de saída mostra a pasta gerada. Para a pasta padrão
-`Salmoura`, o destino é `../Salmoura-CelerOS/SalmouraGodot`. O comando
+`Salmoura`, o destino é `../Salmoura-CelerOS/Salmoura`. O comando
 equivalente no terminal é `"$C3D_PYTHON" ferramentas/compilar.py`.
 O processo gera os arquivos localmente. A instalação é separada.
 
@@ -337,15 +423,15 @@ godot --editor --path .
 4. **Conferir instalação** compila em pasta temporária e compara cada
    arquivo com a cópia do microSD. O jogo continua aberto.
 5. **Instalar e abrir** confere a pasta, atualiza os arquivos alterados, encerra
-   o aplicativo atual e solicita a abertura de SalmouraGodot. Salve o
-   progresso antes. O destino é `/sd/apps/SalmouraGodot`. A campanha
+   o aplicativo atual e solicita a abertura de Salmoura. Salve o
+   progresso antes. O destino é `/sd/apps/Salmoura`. A campanha
    fica fora dessa pasta. O painel recusa uma pasta de outro pacote ou
    com arquivos extras. Se a conexão cair, confira a instalação antes
    de repetir. O botão **Ocultar** mantém a operação em andamento.
 
 ### Ensaiar a cena atual na S31
 
-1. Abra e salve uma das 12 cenas de [salas](salas/), uma das 17 pranchas de
+1. Abra e salve uma das 23 cenas de [salas](salas/), uma das 36 pranchas de
    [desafios](interface/desafios/), [Vigília](vigilia/vigilia.tscn),
    [Linha de Vida](linha/linha.tscn) ou uma das 12 [travessias](linha/trechos/).
    F6 continua executando a cena localmente.
@@ -477,9 +563,9 @@ continua alternando a mira.
 | [interface/telas](interface/telas/) | Menu, confirmação, inventário, bilhete ampliado, pistas, quadro de marés e resultado |
 | [interface/catalogo.tres](interface/catalogo.tres) | Título, nomes e descrições, modelos de inventário, câmera e gestos |
 | [interface/folhas.gd](interface/folhas.gd) | Desenho das telas e do mapa, botões, ícones, navegação do título e seleção de itens |
-| [interface/desafios](interface/desafios/) | Áreas de toque, controles, cores de destaque e disposição dos 17 desafios |
+| [interface/desafios](interface/desafios/) | Áreas de toque, controles, cores de destaque e disposição dos 36 desafios |
 | [interface/instrumentos.gd](interface/instrumentos.gd) | Desenho e seleção das peças, seletores dos cadeados e pistas visuais |
-| [jogo/mecanismo.gd](jogo/mecanismo.gd) | Cálculo dos 17 desafios, histórico, desfazer, fluxo dos tubos e reflexão da luz |
+| [jogo/mecanismo.gd](jogo/mecanismo.gd) | Cálculo dos 36 desafios, histórico, desfazer, fluxo dos tubos e reflexão da luz |
 | [jogo/torre.tres](jogo/torre.tres) | Textos, pistas, fechaduras, desafios, notas e recompensas da torre |
 | [jogo/progressao.tres](jogo/progressao.tres) | Suprimentos, barreiras, marés, objetivos, sequência e pontos do resgate |
 | [interface/mapa.tscn](interface/mapa.tscn) | Desenho das salas, seleção pelo direcional e área de toque de cada destino |
@@ -496,7 +582,7 @@ continua alternando a mira.
    Os novos arquivos substituem os da sala em `fundos/`. A compilação verifica assinaturas para impedir fundos antigos.
 3. Volte à sala e use F6 para conferir os cortes. Teste o trajeto com F5.
    **C3D - Compilar para CelerOS** cria a pasta local
-   `../build/SalmouraGodot` para microSD na Guition S31 com CLRN.
+   `../build/Salmoura` para microSD na Guition S31 com CLRN.
    A compilação não instala nada.
 
 Os eixos do piso no Godot são X e −Z. As zonas usam essas coordenadas em
@@ -539,7 +625,98 @@ fundos desta sala** e aguarde a reimportação. Confira com **F6**. O Linux e
 o pacote da S31 usam os mesmos arquivos de cor e profundidade. Alterar só
 as zonas de corte, colisões, portas ou interações dispensa nova renderização.
 
+### Objetos gerados para o fundo
+
+Um modelo pronto pode entrar no cenário como **malha de triângulos** e ser
+assado junto com a sala, sem gastar um triângulo do orçamento da S31. O
+caminho é [cenografia.py](ferramentas/cenografia.py) no Blender e
+[cenografia.gd](ferramentas/cenografia.gd) no Godot.
+
+1. Gere uma referência de um objeto só, inteiro e em fundo liso, e converta
+   em um GLB texturizado. Guarde a referência em
+   [docs/images/conceito](../docs/images/conceito).
+2. No Blender, reduza o modelo a alguns milhares de triângulos. O conversor
+   dá a cada face a cor da textura e agrupa as cores em peças:
+   `blender -b --factory-startup -P ferramentas/cenografia.py -- modelo.glb
+   /tmp/pecas.json 6000 0.6 10` recebe triângulos, maior dimensão em metros
+   e grupos de cor. Um quinto arquivo JSON reaplica brilho ou acabamento a
+   uma peça pela cor.
+3. No Godot, monte a cena com
+   `godot --headless -s ferramentas/cenografia.gd -- /tmp/pecas.json res://cenarios/objetos/nome.tscn`.
+   Cada peça vira um **MeshInstance3D** com **C3DAcabamento**.
+4. Antes de posicionar, meça o objeto na tela. Na pasta `godot`, rode
+   `python3 ferramentas/enquadramento.py ../build/jogo.json alojamento x,y,z altura`
+   com a base no eixo do Godot. Para cada câmera da sala, a ferramenta mostra
+   o pixel da base, a distância e a altura em pixels, e avisa se o objeto sai
+   do quadro ou fica atrás do fundo. O `jogo.json` vem da última compilação
+   completa. Para achar uma posição livre, rode
+   `python3 ferramentas/candidatos.py ../build/jogo.json sala largura,profundidade,altura`:
+   a ferramenta percorre as paredes com a caixa encostada e descarta o que bate
+   em móvel, porta, ponto de interação ou canto de navegação. O exportador
+   também confere a posição da arraia de treino e as áreas de interação.
+   Depois instancie a cena em [cenarios](cenarios/) e posicione no Inspetor. Se
+   a Dalva puder atravessar o objeto, crie a colisão em [salas](salas/).
+5. Renderize os fundos da sala de novo.
+
+As câmeras ficam nos cantos, a 3 m de altura e quase horizontais. Um objeto
+de 30 cm sobre um móvel aparece com cerca de 30 pixels. Um objeto de 0,6 m no
+piso aparece com 75 pixels a 2,5 m da câmera e com 39 a 4,6 m; perto da câmera
+ele sai do quadro pela lateral, e a ferramenta avisa.
+
+A biblioteca em [objetos](cenarios/objetos/) tem 22 cenas: lampião, mala, cabo,
+caixa, barrica, tambor, lata, balde, saco, ferramentas, extintor, bóia, vaso,
+escada, arquivo, manzuá, âncora, carrinho, bobina, rolos, cesto e enxada. Elas
+estão instanciadas encostadas nas paredes das salas de madeira e tijolo. Os
+objetos de piso recebem caixas **Barreira** em [salas](salas/), uma por grupo de
+objetos vizinhos (a pilha de caixas ou os tambores lado a lado compartilham uma
+caixa); só a bóia, na parede, dispensa colisão. O índice de modelos
+(`models.js`) precisa ficar abaixo de 60 KB e cada caixa acrescenta cantos ao
+grafo de navegação da sala, cuja matriz de custos cresce ao quadrado: por isso
+`compilar.py` arredonda a navegação a 0,1 mm como já fazia com sólidos e luzes.
+O lampião está sobre o fogão do [alojamento](cenarios/alojamento.tscn) e a
+mala fica no piso da mesma sala.
+
 ## Luz e maresia
+
+Na raiz de [salmoura.tscn](jogo/salmoura.tscn), **Fotografia → Penumbra**
+controla o tom frio das sombras, a vinheta e a luz nos modelos. Dalva, as
+criaturas e os objetos recebem a cor ambiente e as lâmpadas da sala. Os
+clarões, avisos e pistas luminosas conservam seu brilho. Confira a transição
+entre duas câmeras andando com Dalva. O efeito é aplicado durante o jogo,
+pelo shader no Linux e pela C3D na S31. Para ajustar a penumbra, basta
+reexportar o jogo sem refazer os fundos.
+
+### Lanterna do capacete
+
+A lanterna segue a cabeça de Dalva e ilumina o fundo pela profundidade da
+câmera. Móveis e paredes projetam sombra no facho. Edite força, cones,
+alcance, inclinação e brilho próximo em [resposta.tres](efeitos/resposta.tres),
+no grupo **Lanterna do capacete**. **Clarao sala** define quanto o disparo
+ilumina o ambiente. Confira no Corredor, onde o efeito custa mais na S31.
+
+Em **Acoes → Luz da estação**, **Energia sala** define a força das
+luminárias. Com perigo alto a luz falha por 280 ms a cada 7,2 s, com a força
+de **Energia falha**. **Energia outra** vale enquanto a Outra está presente.
+
+Cada mudança dessas energias redesenha a tela inteira na S31 e custa cerca
+de dois quadros. Evite animações contínuas. Na placa, degraus pequenos da
+lanterna podem levar até 12 quadros para aparecer. Mudanças grandes, tiros e
+cortes de câmera entram no mesmo quadro.
+
+### Reação aos disparos
+
+O grupo **Reação aos disparos** de **Acoes** ajusta o combate. Acertar uma
+criatura enquanto ela prepara o golpe é um **contragolpe**, com dano extra e
+empurrão maior. Os acertos congelam a cena por alguns milissegundos e o
+direcional continua sendo lido. A crosta com um ponto de vida acelera
+conforme **Pressa furia**. O facho no rosto reduz seu passo conforme
+**Passo ofuscado**.
+
+Em **Acoes → Ruído e escuta**, ajuste **Passo leve** e **Eco corrida** como
+frações do raio de percepção de cada criatura. O primeiro reduz o alcance
+enquanto Dalva mira, o segundo amplia o alcance quando corre. **Ecos**
+define a mensagem de cada sala e **Distancia pulso** controla o alerta
+de proximidade na perseguição.
 
 As luzes de área ficam em `cenarios/`. Experimente selecionar **Luar** no
 Galpão ou **Claraboia** no Átrio. [fotografia.py](ferramentas/fotografia.py)
@@ -588,6 +765,137 @@ Na S31 o compilador guarda a mesma trajetória no clipe de raiz `voo`.
 Cada disparo fixa a posição e a orientação de saída. Há até três estojos
 ativos, descartados ao entrar em outra sala. A colisão usa um piso plano.
 Paredes, água e outros corpos não participam desse cálculo visual.
+
+## Converter animações no editor
+
+Abra **Projeto → Ferramentas → C3D - Esqueleto e animações**. O painel trabalha
+com cópias das cenas salvas. Ele não modifica a cena aberta.
+
+1. Em **Abrir origem**, selecione o ZIP Source da UAL2 ou o GLB do pacote.
+2. Em **Destino**, escolha **Dalva**. O plugin carrega o mapa de 16 ossos
+   de [dalva_ual2.json](ferramentas/dalva_ual2.json). Para testar o manequim
+   reduzido, escolha **Novo ator simplificado**.
+3. Filtre por `Walk_Fwd_Loop` ou `Sprint_Shield_Loop`. Use **Reproduzir**,
+   a barra de tempo e os botões **−1** e **+1** para comparar as poses.
+   Arraste sobre um modelo para girar as duas vistas e use a roda para o zoom.
+4. Marque **Ossos** e selecione uma linha da tabela para localizar o par.
+   Escolha outro osso de origem na coluna central. A coluna **↓** corrige
+   membros que apontam para baixo no repouso de um ator existente.
+   Depois de editar, use **Atualizar prévia**. É possível guardar e
+   reabrir o mapa em JSON.
+5. **Converter clipe** grava a animação exibida em um recurso `.tres`.
+   Para um ator novo, **Salvar ator** grava a cena com o modelo simplificado
+   e o clipe selecionado. Use nomes novos para os experimentos.
+
+A prévia é a transferência genérica da C3D. Para regenerar os movimentos
+finais da campanha, use o conversor específico da Dalva descrito abaixo.
+Ele ajusta botas, sinalizador, fases de contato e marcadores de som e água.
+
+## A Outra
+
+Quando seus passos continuarem depois que você parar, olhe para o piso.
+No Galpão dá para aprender sem perder vigor. O encontro começa depois
+que Dalva anda 1,1 m a partir da entrada.
+
+- **PARE**. A mão sobe até o elmo e um aro azul se fecha nos seus pés.
+  Solte o direcional. Você precisa ficar imóvel nos últimos 550 ms.
+- **FUJA**. A Outra abre os braços. Saia da marca vermelha antes do bote
+  e fique de fora até a investida. Se estiver sem saída, use **C** para
+  esquivar bem na hora do ataque.
+
+Para arriscar uma **esquiva perfeita**, espere o clarão branco do elmo
+e o aviso **ESQUIVE AGORA**. Use **C** ainda dentro da marca. O brilho fica
+verde. Complete a sequência sem errar e receba um cartucho adicional,
+mesmo com várias esquivas perfeitas na sala. Funciona até contra a parede.
+A alternativa segura é sair cedo e manter distância.
+
+A contagem no painel mostra o gesto atual e o total. O caderno pausa o
+encontro. Em **Pistas**, consulte o próximo rastro. Cada falha custa até
+8 de vigor e sempre sobra pelo menos 1. Saia da sala e volte para tentar
+de novo. Você pode passar direto pelas portas e resolver os enigmas.
+
+Acerte todos os gestos de uma sala para recuperar até 10 de vigor ou ganhar
+um cartucho se estiver com vigor cheio. A recompensa é única por sala.
+Cartas, Salina, Sonar, Sinos, Cripta, Aquário, Cúpula e Lanterna guardam um desfecho extra
+para o resgate. Treino e Visita ficam livres da aparição.
+
+Para ensaiar, abra [Cartas](salas/cartas.tscn) e use **F6**. No Inspetor de
+[jogo/acoes.tres](jogo/acoes.tres), o grupo **A Outra** controla o raio,
+o dano, o tempo inicial e a janela do clarão (400 ms por padrão). Cada sala aceita de um a cinco gestos, com 0 para
+parar e 1 para fugir. O intervalo de reação diminui 180 ms por gesto até
+o mínimo de 1.250 ms. Para regenerar a malha e os gestos a partir da fonte,
+execute `godot --headless -s ferramentas/outra.gd` na pasta do projeto.
+
+## Movimentos de Dalva
+
+Em [dalva.tscn](atores/dalva.tscn), selecione **AnimationPlayer** para
+inspecionar os clipes da *Universal Animation Library 2*, de Quaternius
+(CC0 1.0). As poses de repouso, dano, coleta e queda continuam autorais.
+
+| Estado | Clipe de origem | Adaptação |
+| --- | --- | --- |
+| anda | Walk_Fwd_Loop | Apoio das botas e mão direita baixa |
+| corre | Sprint_Shield_Loop | Passadas equilibradas, braços livres e fase aérea |
+| esquiva | Shield_Dash | Impulso de 300 ms sem deslocar o personagem pela animação |
+| mira, atira | Bow_Aim_Neutral, Bow_Shoot | Base espelhada, respiração, mão livre baixa e recuo do sinalizador |
+| avanca, cobertura | Walk_Fwd_Loop, Walk_Bwd_Loop | Tronco em posição de mira |
+| ladoD, ladoE | Walk_R_Loop, Walk_L_Loop | Deslocamento lateral com mira |
+| recua | Walk_Bwd_Loop | Passo para trás sem mirar |
+
+O arco foi adaptado porque o pacote não contém o gesto específico do sinalizador.
+A mira mantém o cano no eixo +X. Corrida e esquiva usam 60 amostras por segundo
+para acompanhar o contato entre poses, o disparo usa 30 e os demais clipes usam
+15. A S31 interpola os dados compactados em `models.bin`. As frequências de
+amostragem são independentes da taxa de quadros do jogo.
+
+Para gerar os dez recursos, execute na pasta do projeto com Godot 4.8.
+
+```sh
+pacote="$HOME/Downloads/Universal Animation Library 2[Source].zip"
+godot --headless -s ferramentas/movimentos_ual2.gd -- "$pacote" /tmp/dalva
+```
+
+O [perfil](ferramentas/dalva_ual2.json) relaciona os 16 ossos da Dalva aos
+da UAL2. O [conversor](ferramentas/movimentos_ual2.gd) usa o módulo
+[retarget.gd](addons/c3d_fixed/retarget.gd) da C3D e faz as correções de
+postura antes de salvar. Para atualizar os recursos usados no jogo, troque
+`/tmp/dalva` por `res://atores`. Isso sobrescreve `caminhada.tres` e os nove
+clipes de `movimentos/`. Para experimentar outros clipes sem as correções
+específicas da Dalva, use o comando genérico da C3D.
+
+```sh
+godot --headless -s addons/c3d_fixed/convert_animation.gd -- "$pacote" res://atores/dalva.tscn Walk_Fwd_Loop /tmp/passo.tres res://ferramentas/dalva_ual2.json 15 loop
+```
+
+## Caminhada de Dalva
+
+O estado **anda** usa [caminhada.tres](atores/caminhada.tres). Para ver o ciclo,
+abra [dalva.tscn](atores/dalva.tscn), selecione **AnimationPlayer** e toque
+**anda**. O clipe vem de **Walk_Fwd_Loop** da *Universal Animation Library 2*
+de Quaternius, distribuída com licença CC0 1.0.
+
+O [conversor](ferramentas/caminhada_ual2.gd) lê o GLB sem deslocamento de
+raiz dentro do ZIP Source. Ele transfere as rotações globais para os 16
+ossos de Dalva, converte os braços da pose T para a pose de repouso e
+compensa a inclinação de tronco e cabeça. A bota é rígida. No meio do
+apoio, a sola fica plana. O quadril acompanha a altura dos vértices da
+bota mais baixa. A mão direita mantém o cano do sinalizador para baixo.
+
+O ciclo dura um segundo e usa 15 poses. **peE** em 400 ms e **peD** em
+900 ms comandam som e água. O controle continua responsável pelo
+deslocamento. O executável e a placa não precisam do ZIP ou do manequim.
+
+Para refazer o clipe com Godot 4.8, use a pasta do projeto como diretório
+de trabalho. Gere uma cópia para inspecionar antes de trocar o recurso.
+
+```sh
+godot --headless -s ferramentas/caminhada_ual2.gd -- "$HOME/Downloads/Universal Animation Library 2[Source].zip" /tmp/dalva-anda.tres
+```
+
+Para adotar o resultado, escolha `res://atores/caminhada.tres` como caminho
+de saída. Esse comando substitui o arquivo. Depois valide os apoios, a
+continuidade do ciclo e a arma com
+`godot --headless -s testes/animacoes.gd --fixed-fps 60 --quit-after 500`.
 
 ## Ensaiar e editar animações
 
@@ -826,7 +1134,7 @@ Na S31 o painel reaproveita o último desenho e verifica o minimapa a cada
 ## Montar e ensaiar desafios
 
 Em **Projeto → Ferramentas → C3D - Galeria de desafios**, encontre as
-17 cenas pelas miniaturas. Busque pelo título ou nome do arquivo, clique
+36 cenas pelas miniaturas. Busque pelo título ou nome do arquivo, clique
 na prévia ou pressione Enter para abrir o primeiro resultado. A galeria
 lê as cenas salvas. Feche e reabra para atualizar as miniaturas.
 
@@ -896,11 +1204,19 @@ uma única barreira. O teste de caminhada confere a rota entre as interações.
 ## Editar a campanha
 
 Abra [torre.tres](jogo/torre.tres) no Inspetor para escolher as salas, editar
-bloqueios e ajustar o epílogo. As 17 [fichas](jogo/desafios/) contêm títulos,
+bloqueios e ajustar o epílogo. As 36 [fichas](jogo/desafios/) contêm títulos,
 instruções, respostas e recompensas. Nos cinco cadeados, **Código** conserva
 zeros à esquerda. As [leituras](jogo/leituras/) usam campos como `{cofre1}`
 para o primeiro algarismo e `{sinais}` para a transmissão do rádio. Ao trocar
 a combinação, as pistas acompanham a mudança.
+
+O diário do Átrio anota a combinação do socorro, o livro de bordo do
+Arquivo anota a do cofre com a chave de cobre e a carta de navegação
+guarda os rumos da bússola. A transmissão registra a sequência do rádio.
+O armário precisa do bilhete e do quadro. No lacre e no guincho cada
+etapa revela um dígito. Um **?** indica uma pista ainda ausente.
+O jogo usa as leituras e conquistas já salvas. Errar a combinação mantém
+os discos na posição escolhida para facilitar a correção.
 
 Para editar uma leitura, selecione o marcador em **Pontos** na sala e abra
 **Leitura**. Cada linha do texto é uma página. O nome do marcador identifica a
@@ -971,7 +1287,7 @@ sobreposições e destinos que deixaram de ser selecionáveis.
 
 Salve e execute **Projeto → Ferramentas → C3D - Verificar campanha**.
 Essa ferramenta também funciona no pacote portátil, sem Python ou placa.
-Ela confere o painel, o mapa, o catálogo, as sete telas e as 17 cenas de desafios, percorre as salas a partir do Galpão,
+Ela confere o painel, o mapa, o catálogo, as sete telas e as 36 cenas de desafios, percorre as salas a partir do Galpão,
 recolhe itens e aplica as regras de acesso e recompensas até o resgate.
 Assume que a jogadora consegue chegar aos pontos da sala e resolver os
 desafios. Confira colisões, trajetos e soluções com os testes de jogo.
@@ -1012,15 +1328,15 @@ A campanha de F5 roda em GDScript. A C3D converte regras de
 [mecanismo.gd](jogo/mecanismo.gd), [acoes.gd](jogo/acoes.gd),
 [progressao.gd](jogo/progressao.gd), [salvamento.gd](jogo/salvamento.gd) e
 [sessao.gd](jogo/sessao.gd) em ES5. A compilação compara com o
-Godot as 22 saídas, as 144 rotas e os controles do mapa no pacote. A
+Godot as 40 saídas, as 400 rotas e os controles do mapa no pacote. A
 bateria completa também confere os módulos minificados no Duktape do
-firmware compilado no PC. O perfil de referência cobre 5.229 transições
-dos desafios, 13.293 de controles, movimento, passos e combate e 12.101 de campanha, seleção de alvos e salvamento.
+firmware compilado no PC. O perfil de referência cobre 11.383 transições
+dos desafios, 13.318 de controles, movimento, passos e combate e 19.064 de campanha, seleção de alvos e salvamento.
 [pranchas.gd](testes/pranchas.gd) também resolve os desafios por toque
-e direcional. No perfil original, compara 4.993 entradas e 991 listas
+e direcional. No perfil original, compara 9.794 entradas e 2.055 listas
 de comandos de desenho com as chamadas do pacote. A fonte e a suavização
 dos contornos dependem do dispositivo. [telas.gd](testes/telas.gd)
-compara 7.973 casos, incluindo 45 quadros de interface, limites de
+compara 7.890 casos, incluindo 42 quadros de interface, limites de
 botões, navegação, giro, pinça, toque prolongado, decisões da sessão e
 curvas de brilho com passos de 16, 22, 73 e 10.000 ms.
 
@@ -1032,11 +1348,11 @@ do painel do gerador, marcadores da corrida e do golpe, parâmetros de combate, 
 de uma passagem, três controles de tela e uma fórmula.
 O teste de som edita a frequência, o tempo e a prioridade do disparo e
 desativa os passos na água em uma cópia. O Inspetor é exercitado com
-prévia, alteração, desfazer, duplicação e remoção. O teste compara 9.216
+prévia, alteração, desfazer, duplicação e remoção. O teste compara 14.400
 casos de seleção e de prioridade com o ES5 e o Duktape.
 Com `--painel`, repete o treino com Mira e Ação trocadas e Esquiva no clique
 do analógico esquerdo. Depois abre no Godot
-as 72 gravações do percurso simulado. [Retomada](testes/retomada.gd) instancia
+as 84 gravações do percurso simulado. [Retomada](testes/retomada.gd) instancia
 cada partida e devolve o estado para comparação no código da S31.
 
 A S31 usa os dados do painel e do mapa para desenhar e reconhecer toques.
@@ -1054,12 +1370,12 @@ quando reutiliza um fundo. C3D e Farol executam a
 renderização e operações de geometria nativas. Scripts arbitrários do
 Godot ficam fora da conversão.
 
-A exportação completa inclui os dados para jogar offline. Na Loja, procure **SalmouraGodot**. Essa edição baixa os dados da ilha no primeiro uso. Para teste local,
+A exportação completa inclui os dados para jogar offline. Na Loja, procure **Salmoura**. Essa edição baixa os dados da ilha no primeiro uso. Para teste local,
 confira o destino pelo celerctl e instale **a pasta completa**. A operação
-sincroniza `/sd/apps/SalmouraGodot` e encerra o aplicativo atual.
+sincroniza `/sd/apps/Salmoura` e encerra o aplicativo atual.
 
 ```sh
 ctl="$(python3 ../tools/sdk.py)/tools/celerctl.py"
 "$C3D_PYTHON" "$ctl" devices -l
-"$C3D_PYTHON" "$ctl" -p "$PORT" apps install --sd --pula-lint --run ../build/SalmouraGodot
+"$C3D_PYTHON" "$ctl" -p "$PORT" apps install --sd --pula-lint --run ../build/Salmoura
 ```

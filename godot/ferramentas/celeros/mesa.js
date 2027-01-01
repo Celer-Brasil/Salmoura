@@ -16,18 +16,35 @@ function create(ui) {
         return m.comandos;
     }
     function draw(m) { c3dCanvas(S,frame(m)); S.present(); }
-    function input(m,pad) {
+    function input(m,pad,ms) {
         if (pad.back) return -1;
         var point=pad.tap, won=false, op;
         if (pad.reset) op=-3;
         else if (pad.hitBag && !m.segredo) op=-2;
         else op=gd_agir(m,pad.dx,pad.dy,pad.hitAction,point?point.x:-1,point?point.y:-1);
-        if (op===-6) { S.delay(20); return 0; }
         if (op===-1) return -1;
+        // O tempo desde o último quadro também conta na hora de acionar a peça.
+        var changed=false;
+        if (ms && (m.id==="pulso" || m.dados.correio.ciclos[m.id])) {
+            var index=m.id==="pulso" ? 0 : 1, channel=m.a[index];
+            m.advance(ms);
+            changed=channel!==m.a[index];
+        }
+        if (op===-6) {
+            if (changed) draw(m);
+            else S.delay(20);
+            return 0;
+        }
         m.lastOp=op;
         if (op===-2) m.undo();
         if (op===-3) { m.reset(); m.rodas=[0,0,0]; }
-        if (op===-4) return T.checkDial(m.id,m.rodas) ? 2 : -2;
+        if (op===-4) {
+            var cursor=m.cursor; m.reset();
+            for (var j=0;j<3;j++) won=m.play(m.rodas[j]);
+            m.cursor=cursor;
+            if (won) return 2;
+        }
+        if (op===-5 && m.segredo) m.error="";
         if (op>=0) won=m.play(op);
         draw(m);
         return won ? 2 : 1;

@@ -10,9 +10,11 @@
 
 **O farol apagou. Seis pessoas trabalharam no último turno.** Na pele de Dalva Reis, siga os rastros da equipe pela estação de marés alagada. Decifre sinais de rádio, drene a sala de bombas e reacenda a lente. Depois, encontre o caminho de volta ao bote.
 
-Salmoura é uma aventura de câmeras fixas em português brasileiro. As mesmas 12 salas e os 17 desafios rodam no **Godot 4.8** no computador e no motor **C3D** na Guition S31.
+Salmoura é uma aventura de câmeras fixas em português brasileiro. As mesmas 23 salas e os 36 desafios rodam no **Godot 4.8** no computador e no motor **C3D** na Guition S31.
 
-**[Baixe Salmoura](https://github.com/Celer-Brasil/Salmoura/releases/latest)** para Linux x86-64, o projeto portátil do Godot ou o pacote offline da Guition S31. Na S31, você também pode buscar **SalmouraGodot** na [Loja do CelerOS](docs/HUB.md).
+**[Baixe Salmoura](https://github.com/Celer-Brasil/Salmoura/releases/latest)** para Linux x86-64, o projeto portátil do Godot ou o pacote offline da Guition S31. Veja a [instalação na S31](docs/HUB.md) e as [medições de desempenho na placa](docs/S31.md).
+
+No Galpão, pare de andar e escute. Se os passos continuarem, [A Outra](godot/GUIA.md#a-outra) está perto. Vença os oito encontros opcionais para descobrir o que voltou no bote.
 
 ## Jogar no Godot
 
@@ -36,6 +38,12 @@ Também é possível jogar por toque ou com controle. [Veja como personalizar os
 
 ## Por dentro da estação
 
+Em [Correio das Ilhas](godot/GUIA.md#correio-das-ilhas), desça pela escotilha da Oficina até a [Doca](godot/salas/doca.tscn). Recupere as cartas perdidas, escolha qual dos dois circuitos ligar primeiro e use o Telégrafo para falar com as famílias. Pressione **F6** em uma das doze novas pranchas para jogar diretamente.
+
+Em [O último toque](godot/GUIA.md#o-último-toque), suba do Sonar até os Sinos. Uma carta explica como responder ao toque vindo do mar. A Outra aprendeu a repetir os ataques.
+
+Em [Três batidas](godot/GUIA.md#três-batidas), procure a escotilha no chão da Sala de Cartas. Regule a concentração de sal, restaure a eclusa e descubra quem está respondendo aos pulsos do sonar. Para ensaiar o desvio, abra [a Salina](godot/salas/salina.tscn) e pressione **F6**.
+
 | [Átrio](godot/salas/atrio.tscn) | [Bombas](godot/salas/bombas.tscn) |
 |:---:|:---:|
 | ![Dalva junto à rosa dos ventos no piso do Átrio](docs/images/atrio.png) | ![Uma criatura com espinhos se aproxima de Dalva na sala de bombas alagada](docs/images/bombas.png) |
@@ -48,7 +56,7 @@ Também é possível jogar por toque ou com controle. [Veja como personalizar os
 
 ## Explorar o projeto
 
-Abra **Projeto → Ferramentas → Salmoura - Navegador de salas** e busque `bote`. Confira as câmeras do Galpão, abra o cenário ou escolha **Ensaiar no computador** para jogar naquela sala. O editor usa os 29 fundos que acompanham o projeto.
+Abra **Projeto → Ferramentas → Salmoura - Navegador de salas** e busque `bote`. Confira as câmeras do Galpão, abra o cenário ou escolha **Ensaiar no computador** para jogar naquela sala. O editor usa os 51 fundos que acompanham o projeto.
 
 <details>
 <summary>Ver o navegador de salas no Godot</summary>

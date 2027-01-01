@@ -32,10 +32,40 @@
 [ext_resource type="Resource" path="res://jogo/desafios/reles.tres" id="f_reles"]
 [ext_resource type="Resource" path="res://jogo/desafios/otica.tres" id="f_otica"]
 
+[ext_resource type="PackedScene" path="res://salas/salina.tscn" id="salina"]
+[ext_resource type="PackedScene" path="res://salas/sonar.tscn" id="sonar"]
+[ext_resource type="Resource" path="res://jogo/desafios/cristais.tres" id="f_cristais"]
+[ext_resource type="Resource" path="res://jogo/desafios/mosaico.tres" id="f_mosaico"]
+[ext_resource type="Resource" path="res://jogo/desafios/ecos.tres" id="f_ecos"]
+[ext_resource type="Resource" path="res://jogo/desafios/pulso.tres" id="f_pulso"]
+[ext_resource type="PackedScene" path="res://salas/doca.tscn" id="doca"]
+[ext_resource type="PackedScene" path="res://salas/fundicao.tscn" id="fundicao"]
+[ext_resource type="PackedScene" path="res://salas/estufa.tscn" id="estufa"]
+[ext_resource type="PackedScene" path="res://salas/aquario.tscn" id="aquario"]
+[ext_resource type="PackedScene" path="res://salas/cupula.tscn" id="cupula"]
+[ext_resource type="PackedScene" path="res://salas/telegrafo.tscn" id="telegrafo"]
+[ext_resource type="Resource" path="res://jogo/desafios/amarras.tres" id="f_amarras"]
+[ext_resource type="Resource" path="res://jogo/desafios/carga.tres" id="f_carga"]
+[ext_resource type="Resource" path="res://jogo/desafios/liga.tres" id="f_liga"]
+[ext_resource type="Resource" path="res://jogo/desafios/malho.tres" id="f_malho"]
+[ext_resource type="Resource" path="res://jogo/desafios/viveiro.tres" id="f_viveiro"]
+[ext_resource type="Resource" path="res://jogo/desafios/enxerto.tres" id="f_enxerto"]
+[ext_resource type="Resource" path="res://jogo/desafios/cardume.tres" id="f_cardume"]
+[ext_resource type="Resource" path="res://jogo/desafios/mergulho.tres" id="f_mergulho"]
+[ext_resource type="Resource" path="res://jogo/desafios/orbita.tres" id="f_orbita"]
+[ext_resource type="Resource" path="res://jogo/desafios/sextante.tres" id="f_sextante"]
+[ext_resource type="Resource" path="res://jogo/desafios/fita.tres" id="f_fita"]
+[ext_resource type="Resource" path="res://jogo/desafios/ondas.tres" id="f_ondas"]
+[ext_resource type="PackedScene" path="res://salas/sinos.tscn" id="sinos"]
+[ext_resource type="PackedScene" path="res://salas/velorio.tscn" id="velorio"]
+[ext_resource type="PackedScene" path="res://salas/cripta.tscn" id="cripta"]
+[ext_resource type="Resource" path="res://jogo/desafios/dobre.tres" id="f_dobre"]
+[ext_resource type="Resource" path="res://jogo/desafios/velas.tres" id="f_velas"]
+[ext_resource type="Resource" path="res://jogo/desafios/lacres.tres" id="f_lacres"]
 [resource]
 script = ExtResource("base")
-salas = Array[PackedScene]([ExtResource("galpao"), ExtResource("corredor"), ExtResource("alojamento"), ExtResource("maquinas"), ExtResource("atrio"), ExtResource("arquivo"), ExtResource("cartas"), ExtResource("oficina"), ExtResource("bombas"), ExtResource("radio"), ExtResource("vigia"), ExtResource("lanterna")])
-alas = Array[String](["atrio", "arquivo", "cartas", "oficina", "bombas", "radio", "vigia", "lanterna"])
+salas = Array[PackedScene]([ExtResource("galpao"), ExtResource("corredor"), ExtResource("alojamento"), ExtResource("maquinas"), ExtResource("atrio"), ExtResource("arquivo"), ExtResource("cartas"), ExtResource("oficina"), ExtResource("bombas"), ExtResource("radio"), ExtResource("vigia"), ExtResource("lanterna"), ExtResource("salina"), ExtResource("sonar"), ExtResource("doca"), ExtResource("fundicao"), ExtResource("estufa"), ExtResource("aquario"), ExtResource("cupula"), ExtResource("telegrafo"), ExtResource("sinos"), ExtResource("velorio"), ExtResource("cripta")])
+alas = Array[String](["atrio", "arquivo", "cartas", "oficina", "bombas", "radio", "vigia", "lanterna", "salina", "sonar", "doca", "fundicao", "estufa", "aquario", "cupula", "telegrafo", "sinos", "velorio", "cripta"])
 bloqueios = Dictionary[String, String]({"chave": "Escotilha trancada. Falta a chave de latão.", "cobre": "A sala de cartas está trancada. Procure a chave de cobre no cofre do arquivo.", "ferro": "O portão de ferro protege as bombas. A chave fica na sala de cartas, além do arquivo.", "vidro": "A fechadura reflete uma luz verde. Destranque o receptor da sala de rádio.", "torre": "A porta do farol exige a chave branca da vigia."})
 desafios = Dictionary[String, ExtResource("tipo")]({
 "guincho": ExtResource("f_guincho"),
@@ -54,5 +84,24 @@ desafios = Dictionary[String, ExtResource("tipo")]({
 "aneis": ExtResource("f_aneis"),
 "armario": ExtResource("f_armario"),
 "reles": ExtResource("f_reles"),
+"cristais": ExtResource("f_cristais"),
+"mosaico": ExtResource("f_mosaico"),
+"ecos": ExtResource("f_ecos"),
+"pulso": ExtResource("f_pulso"),
+"amarras": ExtResource("f_amarras"),
+"carga": ExtResource("f_carga"),
+"liga": ExtResource("f_liga"),
+"malho": ExtResource("f_malho"),
+"viveiro": ExtResource("f_viveiro"),
+"enxerto": ExtResource("f_enxerto"),
+"cardume": ExtResource("f_cardume"),
+"mergulho": ExtResource("f_mergulho"),
+"orbita": ExtResource("f_orbita"),
+"sextante": ExtResource("f_sextante"),
+"fita": ExtResource("f_fita"),
+"ondas": ExtResource("f_ondas"),
+"dobre": ExtResource("f_dobre"),
+"velas": ExtResource("f_velas"),
+"lacres": ExtResource("f_lacres"),
 "otica": ExtResource("f_otica")
 })

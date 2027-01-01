@@ -104,6 +104,83 @@ offset_right = 842.0
 offset_bottom = 433.0
 mouse_filter = 2
 
+[node name="salina" type="Control" parent="."]
+offset_left = 21.0
+offset_top = 208.0
+offset_right = 211.0
+offset_bottom = 262.0
+mouse_filter = 2
+
+[node name="sonar" type="Control" parent="."]
+offset_left = 219.0
+offset_top = 208.0
+offset_right = 409.0
+offset_bottom = 262.0
+mouse_filter = 2
+
+[node name="doca" type="Control" parent="."]
+offset_left = 615.0
+offset_top = 208.0
+offset_right = 805.0
+offset_bottom = 262.0
+mouse_filter = 2
+
+[node name="fundicao" type="Control" parent="."]
+offset_left = 813.0
+offset_top = 208.0
+offset_right = 1003.0
+offset_bottom = 262.0
+mouse_filter = 2
+
+[node name="estufa" type="Control" parent="."]
+offset_left = 813.0
+offset_top = 151.0
+offset_right = 1003.0
+offset_bottom = 205.0
+mouse_filter = 2
+
+[node name="aquario" type="Control" parent="."]
+offset_left = 615.0
+offset_top = 151.0
+offset_right = 805.0
+offset_bottom = 205.0
+mouse_filter = 2
+
+[node name="cupula" type="Control" parent="."]
+offset_left = 615.0
+offset_top = 94.0
+offset_right = 805.0
+offset_bottom = 148.0
+mouse_filter = 2
+
+[node name="telegrafo" type="Control" parent="."]
+offset_left = 813.0
+offset_top = 94.0
+offset_right = 1003.0
+offset_bottom = 148.0
+mouse_filter = 2
+
+[node name="sinos" type="Control" parent="."]
+offset_left = 219.0
+offset_top = 151.0
+offset_right = 409.0
+offset_bottom = 205.0
+mouse_filter = 2
+
+[node name="velorio" type="Control" parent="."]
+offset_left = 21.0
+offset_top = 151.0
+offset_right = 211.0
+offset_bottom = 205.0
+mouse_filter = 2
+
+[node name="cripta" type="Control" parent="."]
+offset_left = 21.0
+offset_top = 94.0
+offset_right = 211.0
+offset_bottom = 148.0
+mouse_filter = 2
+
 [node name="Pistas" type="Control" parent="."]
 offset_left = 611.0
 offset_top = 515.0

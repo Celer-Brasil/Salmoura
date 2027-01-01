@@ -12,8 +12,13 @@
         }
     }
     function enter(name, x, y, yaw) {
+        tensao={intervalo:0,nivel:0,restante:0,aviso:"",eco:3200};
+        countered = freeze = lamps.fase = 0; kept.hitAction = kept.dodge = false;
         warning = ""; gatilho.ate = -1; gatilho.pronto = 0; sight = {}; movement.reset();
         g.clear(); signs = []; leak=null; pressure.tempo=0;
+        haunt = {}; ghost = circle = null;
+        A.assombrar(cfg,haunt,name,x,y,state.tower,sessionMode());
+        if (name==="galpao" && state.took[6]) haunt.ativa=false;
         state.room = name; state.x = x; state.y = y; state.yaw = yaw;
         var wet = name==="bombas" && !state.tower.tanques;
         g.room(wet ? "alagada" : name);
@@ -22,11 +27,10 @@
         arrival = state.route === name ? state.time + 1600 : 0;
         evaded = 0;
         updatePath();
-        // Luz difusa do ceu sobre as faces que ficam de costas para as lampadas.
-        g.ambient(g.data.ambient + 0x202329);
         hero = g.spawn("dalva", { x: x, y: y, yaw: yaw, clip: "parada", shadow: 0.36 });
         gun = null; arm();
         mare.room(wet,hero,state.tower.luz && !state.practice,name==="lanterna");
+        mare.lamps(cfg.energia_sala);
         support.clipe = "";
         foes = []; hints.length = 0; spin = 0;
         var i, f, tide=state.tower.luz && T.surge[name], roster=g.data.foes;

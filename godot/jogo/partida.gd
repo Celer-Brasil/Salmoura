@@ -11,6 +11,9 @@ const Interacao = preload("res://addons/c3d_fixed/targeting.gd")
 var passagem := {}
 var reboque
 var registro: Marker3D
+var outra := preload("outra.gd").new()
+var tensao := {}
+var corrida_audivel := false
 var pressao := {"tempo":0.0,"aviso":""}
 var sirene: OmniLight3D
 var espuma: Node3D
@@ -26,6 +29,9 @@ var ensaio := ""
 var destino_rota := ""
 @export var inicio := Vector3(3.3, 0.0, -1.9)
 @export var angulo_inicial := 20.0
+@export_group("Fotografia")
+## Graduação do fundo e das luzes de cena. Preserva sinais, disparos e interface.
+@export_range(0.0,1.0,0.01) var penumbra := 0.85
 @export_group("Ensaio de sala")
 ## F6 e ensaio remoto apos o acendimento, com os encontros da volta e vazamentos.
 @export var ensaiar_ressaca := false
@@ -44,6 +50,12 @@ var sala
 var controle := {}
 var inimigos := []
 var luzes_sombra := []
+const Lanterna = preload("res://efeitos/lanterna.gd")
+var lanterna: Lanterna
+var ofuscada: Node3D
+var pausa := 0.0
+var contragolpe := 0.0
+var falha := {"fase":0.0}
 var mortos := {}
 var mensagem := ""
 var mira := false
@@ -84,6 +96,7 @@ func _ready() -> void:
 		set_process_input(false)
 		return
 	dalva.regras = acoes
+	lanterna = Lanterna.new(dalva,sinalizador.resposta)
 	efeitos.resposta = sinalizador.resposta
 	transicao.trocar.connect(trocar_sala)
 	transicao.concluida.connect(concluir)
@@ -91,7 +104,6 @@ func _ready() -> void:
 	campanha = preload("campanha.gd").new(self)
 	mesa.resolvido.connect(resolver)
 	mesa.pulso.connect(efeitos.painel)
-	mesa.recusou.connect(func(dica: String): mensagem = dica)
 	if retomada and not ensaio:
 		restaurar(retomada)
 	elif ensaio or modo in ["visita","treino"]:
@@ -138,6 +150,31 @@ func ensaio_sala(destino: String, tabela: Dictionary) -> Dictionary:
 		marcos = {"armario":true, "reles":true, "otica":true}
 	if destino in ["radio","vigia","lanterna"]:
 		marcos.tanques = true
+	# F6 preserva as bancadas da sala escolhida e libera as portas de volta.
+	if destino in ["aquario","cupula","fundicao","estufa","telegrafo"]:
+		marcos.amarras = true
+		marcos.carga = true
+	if destino in ["cupula","telegrafo"]:
+		marcos.cardume = true
+		marcos.mergulho = true
+	if destino in ["estufa","telegrafo"]:
+		marcos.liga = true
+		marcos.malho = true
+	if destino=="telegrafo":
+		marcos.viveiro = true
+		marcos.enxerto = true
+		marcos.orbita = true
+		marcos.sextante = true
+	if destino=="cripta":
+		marcos.velas = true
+	if destino in ["velorio","cripta"]:
+		marcos.dobre = true
+	if destino in ["sinos","velorio","cripta"]:
+		marcos.pulso = true
+		marcos.ecos = true
+	if destino in ["sonar","sinos","velorio","cripta"]:
+		marcos.cristais = true
+		marcos.mosaico = true
 	if ensaiar_ressaca:
 		marcos.luz = true
 		marcos.reles = true
@@ -210,6 +247,18 @@ func concluir(tipo: String) -> void:
 		voltar.emit()
 
 
+## A mesma exposição acompanha os modelos em todas as câmeras da sala.
+## Aplicar uma vez, na instância nova, depois de assinar as luzes originais do bake.
+func iluminar_modelos(ambiente: Color, lampadas: Array) -> Color:
+	var ceu := ambiente.lerp(Color(0.23,0.32,0.43),0.45)
+	var difusa := ceu * lerpf(1.28,0.79,penumbra)
+	for lampada in lampadas:
+		var cor: Color = lampada.light_color
+		lampada.light_color = cor.lerp(Color(cor.get_luminance(),cor.get_luminance(),cor.get_luminance()),0.24*penumbra)
+		lampada.light_energy *= lerpf(1.0,0.30,penumbra)
+	return Color(difusa.r,difusa.g,difusa.b)
+
+
 func entrar(id: String, pos: Vector3, graus: float) -> void:
 	var destino := load("res://salas/%s.tscn" % id) as PackedScene
 	assert(destino)
@@ -219,8 +268,19 @@ func entrar(id: String, pos: Vector3, graus: float) -> void:
 		sala.queue_free()
 	sala = destino.instantiate()
 	salas.add_child(sala)
+	var fundo := sala.get_node("Fundo").material_override as ShaderMaterial
+	fundo.shader = preload("res://efeitos/penumbra.gdshader")
+	lanterna.entrar(sala,fundo,penumbra)
+	pausa = 0.0
+	contragolpe = 0.0
+	falha.fase = 0.0
+	ofuscada = null
 	luzes_sombra = sala.get_node("Luzes").get_children()
+	var ambiente: Environment = $Janela/Mundo/Ambiente.environment
+	ambiente.ambient_light_color = iluminar_modelos(sala.ambient,luzes_sombra)
 	luzes_sombra.append_array([sinalizador.get_node("Disparo"),sinalizador.get_node("Retorno"),sinalizador.get_node("Reflexo")])
+	tensao = {"intervalo":0.0,"nivel":0,"restante":0.0,"aviso":"","eco":3200.0}
+	corrida_audivel = false
 	visitados[id] = true
 	painel.chegada = duracao+1.6 if id==destino_rota else 0.0
 	painel.desvio = 0.0
@@ -238,6 +298,7 @@ func entrar(id: String, pos: Vector3, graus: float) -> void:
 		efeitos.preparar_agua(sala,pos)
 	inimigos.clear()
 	encontros()
+	outra.entrar(self)
 	sombras()
 	registro = null
 	sirene = null
@@ -328,6 +389,7 @@ func variante() -> String:
 func marcar(ponto: Marker3D) -> void:
 	var brilho := preload("res://objetos/brilho.tscn").instantiate() as Node3D
 	ponto.add_child(brilho)
+	preload("res://efeitos/halo.gd").acender(brilho,0x603711,17,0.0)
 	brilho.position.y = progressao.altura_indicio
 	brilho.rotation.y = giro
 	indicios[ponto] = brilho
@@ -585,11 +647,16 @@ func _physics_process(dt: float) -> void:
 	if not mesa.visible and not caderno.visible:
 		sinalizador.atualizar_luz(dt*1000.0)
 	if not mensagem and not mesa.visible and not caderno.visible and not feitos.has("fim"):
+		if pausa > 0.0:
+			pausa -= dt*1000.0
+			atualizar_painel()
+			return
 		duracao += dt
 		sinalizador.avancar_estojos(dt)
 		dalva.orientar(v, sala.view, dt)
 		var antes: Vector3 = dalva.position
-		dalva.mover(dt, mira, mais_perto() if mira else null)
+		ofuscada = mais_perto() if mira else null
+		dalva.mover(dt, mira, ofuscada)
 		if mira and disparo.ate >= 0:
 			disparar(false)
 		var clipe: String = dalva.anim.current_animation
@@ -598,14 +665,23 @@ func _physics_process(dt: float) -> void:
 		var ponto := acoes.contato(apoio, clipe, fase, moveu)
 		if ponto:
 			efeitos.passo(dalva, sala, ponto, variante() != "")
+		corrida_audivel = moveu and clipe=="corre"
+		tensao.nivel = 0
 		if registro:
 			ressaca(dt)
 		for inimigo in inimigos:
 			if not dalva.vida:
 				break
 			inimigo.perseguir(self,dt)
+		if dalva.vida:
+			outra.avancar(self,dt)
+		if modo != "treino" and dalva.vida:
+			var som := acoes.escutar(tensao,dt*1000.0,str(sala.name))
+			if som and not outra.estado.aviso:
+				efeitos.tocar(som)
 		sombras()
 		sala.follow(dalva.position, variante())
+		lanterna.energia = acoes.oscilar(falha,dt*1000.0,tensao.nivel,outra.estado.get("visivel",false))
 		giro = fmod(giro + deg_to_rad(progressao.giro_indicio) * dt,TAU)
 		for brilho in indicios.values():
 			brilho.rotation.y = giro
@@ -613,6 +689,7 @@ func _physics_process(dt: float) -> void:
 
 
 func sombras() -> void:
+	lanterna.atualizar(sala.view,inimigos,sinalizador)
 	var projecao = preload("res://addons/c3d_fixed/shadow.gd")
 	projecao.project_floor(dalva, luzes_sombra, 0.36)
 	for inimigo in inimigos:
@@ -653,7 +730,11 @@ func atualizar_painel() -> void:
 		var destino := str(saida_proxima.destination)
 		painel.porta = destino
 		painel.aviso = progressao.aviso_porta(str(sala.name),destino,torre.rooms[destino])
-	painel.alerta = pressao.aviso
+	painel.alerta = pressao.aviso if pressao.aviso else tensao.aviso
+	if duracao < contragolpe:
+		painel.alerta = "CONTRAGOLPE!"
+	if outra.estado.aviso:
+		painel.alerta = outra.estado.aviso
 	for criatura in inimigos:
 		if criatura.f.get("alerta",false):
 			painel.alerta = "Bote da Arraia! Esquive" if criatura.arraia else "Golpe do Crosta! Esquive"
@@ -717,7 +798,6 @@ func disparar(pressionou: bool) -> void:
 		return
 	if municao == 0:
 		efeitos.tocar("vazio")
-		mensagem = "Sem cartuchos."
 		return
 	municao -= 1
 	var d: Vector3 = alvo.position - dalva.position
@@ -732,6 +812,9 @@ func disparar(pressionou: bool) -> void:
 		return
 	alvo = inimigos[i]
 	alvo.ferir(mira_alvo.dano)
+	pausa = acoes.pausa(alvo.f)
+	if alvo.f.contra:
+		contragolpe = duracao+0.9
 	efeitos.impacto(alvo.anim.get_node("../Esqueleto/Modelo"))
 	if not alvo.vida:
 		mortos[alvo.id] = [alvo.position.x, alvo.position.z, alvo.rotation.y]

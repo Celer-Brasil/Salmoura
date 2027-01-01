@@ -8,8 +8,9 @@ function comparar(a,b) {
     throw Error(JSON.stringify(a)+" diferente de "+JSON.stringify(b));
 }
 function conferir(create,line) {
-    var r=JSON.parse(line), hero={x:3.7,y:5.1,yaw:r[0]}, lights=[], ring, star, removed=false;
-    var g={now:0,data:{lights:[]},light:function(i,l){lights[i]=l;},lightPower:function(i,color,p){lights[i].color=color;lights[i].power=p;},spawn:function(mesh,props){
+    var r=JSON.parse(line), hero={x:3.7,y:5.1,yaw:r[0],halo:function(){return this;}}, lights=[], ring, star, removed=false;
+    var torch, burst=0, night=[];
+    var g={now:0,data:{lights:[]},torch:function(t,o){if(t!==hero) throw Error("Lanterna");torch=o;},torchFlash:function(k){burst=k;},night:function(a,b){night.push(b);},light:function(i,l){lights[i]=l;},lightPower:function(i,color,p){lights[i].color=color;lights[i].power=p;},spawn:function(mesh,props){
         if (mesh==="estojo") {
             comparar([props.x,props.y,props.yaw],[hero.x,hero.y,hero.yaw]);
             if (props.clip!=="voo") throw Error("Trajetoria");
@@ -32,6 +33,9 @@ function conferir(create,line) {
     fx.aim(hero,true);
     fx.step(hero,[0.2,0.1]);
     fx.fire(hero);
+    if (!torch || torch.bone!=="cabeca" || !(burst>0)) throw Error("Clarao da sala");
+    fx.lamps(0.5); fx.lamps(0.5); fx.lamps(0.25);
+    comparar(night,[0.5,0.25]);
     comparar(lights[3].at,r[2]);
     comparar(lights[3].direction,r[3]);
     comparar(lights[3].color,r[11]);
@@ -50,6 +54,7 @@ function conferir(create,line) {
     g.now=r[1]; fx.update(); fx.wake(hero);
     comparar(ring.k,r[7]);
     comparar(lights[5]?lights[5].power:0,r[5]);
+    if (!lights[5] && burst) throw Error("Sala clara apos o disparo");
     if (removed!==!lights[5]) throw Error("Clarao sem luz");
     if (r[1]>=50) comparar(lights[4].power,r[15]);
     fx.suspend();

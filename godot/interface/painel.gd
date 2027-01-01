@@ -225,6 +225,7 @@ func _previa() -> Dictionary:
 	var tecla := mostrar_teclas
 	var destinos: Dictionary = preload("res://jogo/torre.tres").dados().rooms
 	return {"sala":dados.title,"camera":idx+1,"treino":situacao==4,"ensaio":false,"visita":false,"resgate":false,
+		"tiro":8 if alvo else 12,"pendente":alvo,
 		"vida":20 if alvo else 84,"municao":3 if alvo else 8,"carga":4 if alvo else 12,
 		"mensagem":"O farol apagou há três noites. A maré ainda está subindo." if situacao==5 else "",
 		"sair":"Esc" if tecla else "","itens":"I" if tecla else "","atalho":"M" if tecla else "",
@@ -261,6 +262,7 @@ func _partida() -> Dictionary:
 	var salas: Dictionary = jogo.torre.rooms
 	return {"sala":jogo.sala.title,"camera":camera.get_index()+1,"treino":jogo.modo=="treino",
 		"ensaio":jogo.modo=="ensaio","visita":jogo.modo=="visita","resgate":jogo.feitos.has("luz"),"vida":jogo.dalva.vida,
+		"tiro":jogo.acoes.carga_tiro(jogo.disparo,jogo.dalva.relogio),"pendente":jogo.disparo.ate>=jogo.disparo.pronto,
 		"municao":jogo.municao if jogo.tem_arma() else -1,"carga":jogo.acoes.carga(jogo.dalva.salto,jogo.dalva.relogio),
 		"mensagem":jogo.mensagem if not jogo.transicao.ativa else "","sair":jogo.entrada.rotulo("sair"),
 		"itens":jogo.entrada.rotulo("itens"),"atalho":jogo.entrada.rotulo("mapa"),"esquiva":jogo.entrada.rotulo("esquiva"),

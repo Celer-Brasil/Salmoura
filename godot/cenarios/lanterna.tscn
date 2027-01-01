@@ -3,6 +3,10 @@
 [ext_resource type="Script" path="res://addons/c3d_fixed/finish.gd" id="1_xulgi"]
 [ext_resource type="Script" path="res://addons/c3d_fixed/piece.gd" id="2_yilgm"]
 [ext_resource type="Script" path="res://addons/c3d_fixed/area_light.gd" id="3_opkm3"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/balde.tscn" id="cen_balde"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/ferramentas.tscn" id="cen_ferramentas"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/lata.tscn" id="cen_lata"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/tambor.tscn" id="cen_tambor"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0tr4w"]
 resource_name = "Molhado 52605e"
@@ -2941,3 +2945,15 @@ script = ExtResource("3_opkm3")
 tamanho = Vector2(1.72, 0.24)
 potencia = 123.0
 cor = Color(1, 0.43, 0.13, 1)
+
+[node name="balde" parent="." instance=ExtResource("cen_balde")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.12, 0, -0.35)
+
+[node name="ferramentas" parent="." instance=ExtResource("cen_ferramentas")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.6, 0, -0.35)
+
+[node name="lata" parent="." instance=ExtResource("cen_lata")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 5.6, 0, -0.4)
+
+[node name="tambor" parent="." instance=ExtResource("cen_tambor")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8.95, 0, -2.6)

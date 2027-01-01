@@ -14,6 +14,10 @@ const Sound = preload("res://addons/c3d_fixed/sfx.gd")
 @export var vazio: Sound
 @export var golpe: Sound
 @export var despertar: Sound
+@export var pulso: Sound
+@export var batidas: Sound
+@export var folego: Sound
+@export var rasgo: Sound
 
 @export_group("Exploração")
 @export var coleta: Sound
@@ -26,7 +30,7 @@ const Sound = preload("res://addons/c3d_fixed/sfx.gd")
 @export var breve: Sound
 @export var longo: Sound
 
-const IDS := ["passo","agua","porta","disparo","impacto","vazio","golpe","despertar","coleta","cantil","tecla","recusa","mecanismo","breve","longo"]
+const IDS := ["passo","agua","porta","disparo","impacto","vazio","golpe","despertar","pulso","batidas","coleta","cantil","tecla","recusa","mecanismo","breve","longo","folego","rasgo"]
 
 
 func dados(erros: PackedStringArray) -> Dictionary:
@@ -62,6 +66,14 @@ func permitir(atual: int, decorrido: int, janela: int, proximo: int) -> bool:
 func painel(id: String, op: int, erro: bool) -> String:
 	if erro:
 		return "recusa"
+	if id=="dobre" and op>=0 and op<3:
+		return ["impacto","tecla","breve"][op]
+	if id=="velas" and op>=0:
+		return "folego"
+	if id=="lacres" and op>=0:
+		return "vazio"
+	if id == "pulso" and op >= 0:
+		return "breve"
 	if id == "pedido" and op >= 0:
 		return "longo" if op == 1 else "breve"
 	return "tecla"
@@ -70,6 +82,8 @@ func painel(id: String, op: int, erro: bool) -> String:
 func premio(id: String, sucesso: bool) -> String:
 	if not sucesso:
 		return "recusa"
+	if id == "pulso":
+		return "batidas"
 	# No SOS o ultimo sinal ja confirma o envio.
 	if id == "pedido":
 		return ""

@@ -11,6 +11,12 @@ func _initialize() -> void:
 	var torre: Dictionary = preload("res://jogo/torre.tres").dados()
 	assert(torre.erros.is_empty() and torre.postais.size()==3)
 	var copia = preload("res://jogo/torre.tres").duplicate(true)
+	copia.alvos[0] = copia.tolerancia
+	assert(not copia.dados().erros.is_empty())
+	copia.alvos[0] = 330
+	copia.ecos[0] = 5
+	assert(not copia.dados().erros.is_empty())
+	copia.ecos[0] = 2
 	copia.desafios.canal = copia.desafios.canal.duplicate()
 	copia.desafios.canal.codigo = "104"
 	var editada: Dictionary = copia.dados()

@@ -1,8 +1,17 @@
 [gd_scene format=3]
 
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/finish.gd" id="sal_f"]
+[ext_resource type="Script" path="res://addons/c3d_fixed/piece.gd" id="sal_p"]
+[ext_resource type="Script" path="res://addons/c3d_fixed/area_light.gd" id="sal_a"]
+
+
 [ext_resource type="Script" path="res://addons/c3d_fixed/finish.gd" id="1_1yp7g"]
 [ext_resource type="Script" path="res://addons/c3d_fixed/piece.gd" id="2_exo5v"]
 [ext_resource type="Script" path="res://addons/c3d_fixed/area_light.gd" id="3_jpwen"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/rolos.tscn" id="cen_rolos"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/vaso.tscn" id="cen_vaso"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/caixa.tscn" id="cen_caixa"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5yqww"]
 resource_name = "Tabua 765a3c"
@@ -1204,6 +1213,95 @@ height = 0.09
 radial_segments = 24
 rings = 13
 
+[sub_resource type="StandardMaterial3D" id="sal_bronze"]
+resource_name = "bronze"
+albedo_color = Color(0.7098, 0.53333, 0.28235, 1)
+metallic = 0.8
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "liso"
+
+[sub_resource type="StandardMaterial3D" id="sal_chapa"]
+resource_name = "chapa"
+albedo_color = Color(0.20784, 0.2549, 0.29412, 1)
+metallic = 0.72
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "gasto"
+
+[sub_resource type="StandardMaterial3D" id="sal_ciano"]
+resource_name = "ciano"
+albedo_color = Color(0.2902, 1.0, 0.92157, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "liso"
+emission_enabled = true
+emission = Color(0.2902, 1.0, 0.92157, 1)
+emission_energy_multiplier = 3
+
+[sub_resource type="StandardMaterial3D" id="sal_ambre"]
+resource_name = "ambre"
+albedo_color = Color(1.0, 0.58431, 0.2, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "liso"
+emission_enabled = true
+emission = Color(1.0, 0.58431, 0.2, 1)
+emission_energy_multiplier = 4
+
+[sub_resource type="StandardMaterial3D" id="sal_tinta"]
+resource_name = "tinta"
+albedo_color = Color(0.07843, 0.32941, 0.33725, 1)
+metallic = 0.45
+roughness = 0.42
+script = ExtResource("sal_f")
+acabamento = "gasto"
+
+[sub_resource type="CylinderMesh" id="sal_0"]
+material = SubResource("sal_bronze")
+top_radius = 0.72
+bottom_radius = 0.72
+height = 0.03
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_1"]
+material = SubResource("sal_tinta")
+top_radius = 0.655
+bottom_radius = 0.655
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="TorusMesh" id="sal_2"]
+material = SubResource("sal_chapa")
+inner_radius = 0.534
+outer_radius = 0.586
+rings = 48
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="sal_3"]
+material = SubResource("sal_ciano")
+top_radius = 0.029
+bottom_radius = 0.029
+height = 0.026
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="sal_4"]
+material = SubResource("sal_bronze")
+top_radius = 0.029
+bottom_radius = 0.029
+height = 0.026
+radial_segments = 32
+rings = 1
+
+[sub_resource type="BoxMesh" id="sal_5"]
+material = SubResource("sal_bronze")
+size = Vector3(0.49, 0.035, 0.046)
+
 [node name="cartas" type="Node3D" unique_id=862588926]
 
 [node name="Tabua_caixa" type="MeshInstance3D" parent="." unique_id=1548114137]
@@ -2336,3 +2434,78 @@ script = ExtResource("3_jpwen")
 tamanho = Vector2(1.3, 0.2)
 potencia = 64.0
 cor = Color(1, 0.48, 0.18, 1)
+
+[node name="EscotilhaSalina" type="Node3D" parent="."]
+position = Vector3(3.35, 0, -5.45)
+rotation = Vector3(0, 0, 0)
+
+[node name="Aro1" type="MeshInstance3D" parent="EscotilhaSalina"]
+position = Vector3(0, 0.014, 0)
+mesh = SubResource("sal_0")
+
+[node name="Tampa2" type="MeshInstance3D" parent="EscotilhaSalina"]
+position = Vector3(0, 0.036, 0)
+mesh = SubResource("sal_1")
+
+[node name="Junta3" type="MeshInstance3D" parent="EscotilhaSalina"]
+position = Vector3(0, 0.046, 0)
+mesh = SubResource("sal_2")
+
+[node name="Parafuso4" type="MeshInstance3D" parent="EscotilhaSalina"]
+position = Vector3(0.0, 0.065, 0.56)
+mesh = SubResource("sal_3")
+
+[node name="Parafuso5" type="MeshInstance3D" parent="EscotilhaSalina"]
+position = Vector3(0.39598, 0.065, 0.39598)
+mesh = SubResource("sal_4")
+
+[node name="Parafuso6" type="MeshInstance3D" parent="EscotilhaSalina"]
+position = Vector3(0.56, 0.065, 0.0)
+mesh = SubResource("sal_3")
+
+[node name="Parafuso7" type="MeshInstance3D" parent="EscotilhaSalina"]
+position = Vector3(0.39598, 0.065, -0.39598)
+mesh = SubResource("sal_4")
+
+[node name="Parafuso8" type="MeshInstance3D" parent="EscotilhaSalina"]
+position = Vector3(0.0, 0.065, -0.56)
+mesh = SubResource("sal_3")
+
+[node name="Parafuso9" type="MeshInstance3D" parent="EscotilhaSalina"]
+position = Vector3(-0.39598, 0.065, -0.39598)
+mesh = SubResource("sal_4")
+
+[node name="Parafuso10" type="MeshInstance3D" parent="EscotilhaSalina"]
+position = Vector3(-0.56, 0.065, -0.0)
+mesh = SubResource("sal_3")
+
+[node name="Parafuso11" type="MeshInstance3D" parent="EscotilhaSalina"]
+position = Vector3(-0.39598, 0.065, 0.39598)
+mesh = SubResource("sal_4")
+
+[node name="Degrau12" type="MeshInstance3D" parent="EscotilhaSalina"]
+position = Vector3(0, 0.06, -0.16)
+mesh = SubResource("sal_5")
+script = ExtResource("sal_p")
+chanfro = 0.009
+
+[node name="Degrau13" type="MeshInstance3D" parent="EscotilhaSalina"]
+position = Vector3(0, 0.06, 0.0)
+mesh = SubResource("sal_5")
+script = ExtResource("sal_p")
+chanfro = 0.009
+
+[node name="Degrau14" type="MeshInstance3D" parent="EscotilhaSalina"]
+position = Vector3(0, 0.06, 0.16)
+mesh = SubResource("sal_5")
+script = ExtResource("sal_p")
+chanfro = 0.009
+
+[node name="rolos" parent="." instance=ExtResource("cen_rolos")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 5.2, 0, -0.35)
+
+[node name="vaso" parent="." instance=ExtResource("cen_vaso")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4.25, 0, -6.25)
+
+[node name="caixa" parent="." instance=ExtResource("cen_caixa")]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 5.25, 0, -6.25)

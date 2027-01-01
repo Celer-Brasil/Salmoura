@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://jogo/ficha.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "O NOME QUE SOBROU"
+instrucao = "Retire pares vizinhos que somem 7. Ignore os espaços vazios."
+resposta = "Sobra um lacre. Dalva raspa o chumbo. Do outro lado lê seu nome e a data de amanhã."

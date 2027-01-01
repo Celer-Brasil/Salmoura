@@ -5,7 +5,7 @@ const {createHash} = require("node:crypto");
 
 module.exports = function testar(app, dados) {
     const setup = require(path.resolve(app, "dados.js"));
-    const sd = new Map(), raiz = "/sd/SalmouraGodot", save = "/local/dados/";
+    const sd = new Map(), raiz = "/sd/Salmoura", save = "/local/dados/";
     const chamadas = [], diretorios = new Set();
     const tela = new Proxy({ millis: () => 0, getInfo: () => ({hasNative:true}) }, {
         get: (obj, k) => obj[k] || (() => {})
@@ -50,23 +50,23 @@ module.exports = function testar(app, dados) {
     assert.throws(iniciar, /interrompido/);
     assert.equal(sd.size, 2);
     iniciar();
-    assert.equal(chamadas.length, 16);
-    assert.equal(new Set(chamadas).size, 15);
-    assert.equal(sd.size, 15);
+    assert.equal(chamadas.length, 24);
+    assert.equal(new Set(chamadas).size, 23);
+    assert.equal(sd.size, 23);
     const alvo = raiz + "/atrio.bin";
     sd.get(alvo)[0] ^= 1;
     const anterior = sd.get(alvo);
     corromper = true;
     assert.throws(iniciar, /Falha ao gravar/);
     assert.equal(sd.get(alvo), anterior);
-    assert.equal(sd.size, 15);
+    assert.equal(sd.size, 23);
     corromper = false;
     iniciar();
-    assert.deepEqual(chamadas.slice(16), ["atrio.bin", "atrio.bin"]);
+    assert.deepEqual(chamadas.slice(24), ["atrio.bin", "atrio.bin"]);
     online = false;
     iniciar();
-    assert.equal(chamadas.length, 18);
-    console.log("OK: 15 arquivos, falta de espaco, retomada, reparo e abertura offline");
+    assert.equal(chamadas.length, 26);
+    console.log("OK: 23 arquivos, falta de espaco, retomada, reparo e abertura offline");
     return {FS, Net};
 };
 if (require.main === module) module.exports(process.argv[2], process.argv[3]);

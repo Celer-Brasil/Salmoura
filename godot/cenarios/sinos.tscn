@@ -1,0 +1,1848 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/c3d_fixed/finish.gd" id="f"]
+[ext_resource type="Script" path="res://addons/c3d_fixed/piece.gd" id="p"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/caixa.tscn" id="cen_caixa"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/ferramentas.tscn" id="cen_ferramentas"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/barrica.tscn" id="cen_barrica"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/escada.tscn" id="cen_escada"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/cabo.tscn" id="cen_cabo"]
+[ext_resource type="PackedScene" path="res://cenarios/objetos/extintor.tscn" id="cen_extintor"]
+
+[sub_resource type="StandardMaterial3D" id="Piso"]
+resource_name = "Piso"
+albedo_color = Color(0.2627, 0.3412, 0.3647, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("f")
+acabamento = "molhado"
+
+[sub_resource type="StandardMaterial3D" id="Nave"]
+resource_name = "Nave"
+albedo_color = Color(0.2824, 0.4000, 0.4510, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("f")
+acabamento = "tijolo"
+
+[sub_resource type="StandardMaterial3D" id="Ouro"]
+resource_name = "Ouro"
+albedo_color = Color(0.7804, 0.5529, 0.2588, 1)
+metallic = 0.66
+roughness = 0.42
+script = ExtResource("f")
+acabamento = "gasto"
+
+[sub_resource type="StandardMaterial3D" id="Bronze"]
+resource_name = "Bronze"
+albedo_color = Color(0.5216, 0.3765, 0.2314, 1)
+metallic = 0.7
+roughness = 0.42
+script = ExtResource("f")
+acabamento = "gasto"
+
+[sub_resource type="StandardMaterial3D" id="Ferro"]
+resource_name = "Ferro"
+albedo_color = Color(0.1333, 0.1490, 0.1882, 1)
+metallic = 0.58
+roughness = 0.42
+script = ExtResource("f")
+acabamento = "gasto"
+
+[sub_resource type="StandardMaterial3D" id="Madeira"]
+resource_name = "Madeira"
+albedo_color = Color(0.3294, 0.1922, 0.1529, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("f")
+acabamento = "tabua"
+
+[sub_resource type="StandardMaterial3D" id="Cal"]
+resource_name = "Cal"
+albedo_color = Color(0.6706, 0.6353, 0.5451, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("f")
+acabamento = "gasto"
+
+[sub_resource type="StandardMaterial3D" id="Osso"]
+resource_name = "Osso"
+albedo_color = Color(0.8667, 0.8235, 0.6863, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("f")
+acabamento = "gasto"
+
+[sub_resource type="StandardMaterial3D" id="Sangue"]
+resource_name = "Sangue"
+albedo_color = Color(0.4392, 0.1294, 0.1333, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("f")
+acabamento = "gasto"
+
+[sub_resource type="StandardMaterial3D" id="Chama"]
+resource_name = "Chama"
+albedo_color = Color(1.0000, 0.6039, 0.2196, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("f")
+acabamento = "liso"
+emission_enabled = true
+emission = Color(1.0000, 0.6039, 0.2196, 1)
+emission_energy_multiplier = 6
+
+[sub_resource type="StandardMaterial3D" id="Vidro"]
+resource_name = "Vidro"
+albedo_color = Color(0.2784, 0.7725, 0.9255, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("f")
+acabamento = "liso"
+emission_enabled = true
+emission = Color(0.2784, 0.7725, 0.9255, 1)
+emission_energy_multiplier = 2.6
+
+[sub_resource type="StandardMaterial3D" id="Sal"]
+resource_name = "Sal"
+albedo_color = Color(0.9843, 0.8667, 0.5373, 1)
+metallic = 0
+roughness = 0.42
+script = ExtResource("f")
+acabamento = "liso"
+emission_enabled = true
+emission = Color(0.9843, 0.8667, 0.5373, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="BoxMesh" id="s0"]
+material = SubResource("Piso")
+size = Vector3(9.8, 0.2, 7)
+
+[sub_resource type="BoxMesh" id="s1"]
+material = SubResource("Madeira")
+size = Vector3(9.8, 0.2, 7)
+
+[sub_resource type="BoxMesh" id="s2"]
+material = SubResource("Nave")
+size = Vector3(0.2, 4.6, 7)
+
+[sub_resource type="CylinderMesh" id="s3"]
+material = SubResource("Ferro")
+bottom_radius = 1.15
+top_radius = 1.15
+height = 0.086
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s4"]
+material = SubResource("Ouro")
+bottom_radius = 1.07
+top_radius = 1.07
+height = 0.086
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s5"]
+material = SubResource("Vidro")
+bottom_radius = 0.98
+top_radius = 0.98
+height = 0.086
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s6"]
+material = SubResource("Ferro")
+bottom_radius = 0.8
+top_radius = 0.8
+height = 0.086
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s7"]
+material = SubResource("Vidro")
+bottom_radius = 0.72
+top_radius = 0.72
+height = 0.086
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s8"]
+material = SubResource("Bronze")
+bottom_radius = 0.28
+top_radius = 0.28
+height = 0.086
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s9"]
+material = SubResource("Sal")
+bottom_radius = 0.21
+top_radius = 0.21
+height = 0.086
+radial_segments = 32
+
+[sub_resource type="BoxMesh" id="s10"]
+material = SubResource("Ferro")
+size = Vector3(0.05, 0.77, 0.044)
+
+[sub_resource type="CylinderMesh" id="s11"]
+material = SubResource("Ouro")
+bottom_radius = 0.034
+top_radius = 0.034
+height = 0.05
+radial_segments = 32
+
+[sub_resource type="BoxMesh" id="s12"]
+material = SubResource("Nave")
+size = Vector3(9.4, 4.6, 0.2)
+
+[sub_resource type="BoxMesh" id="s13"]
+material = SubResource("Bronze")
+size = Vector3(9.4, 0.12, 0.105)
+
+[sub_resource type="BoxMesh" id="s14"]
+material = SubResource("Ferro")
+size = Vector3(0.27, 4.5, 0.29)
+
+[sub_resource type="BoxMesh" id="s15"]
+material = SubResource("Ouro")
+size = Vector3(0.33, 0.12, 0.35)
+
+[sub_resource type="BoxMesh" id="s16"]
+material = SubResource("Madeira")
+size = Vector3(0.32, 0.32, 6.6)
+
+[sub_resource type="BoxMesh" id="s17"]
+material = SubResource("Bronze")
+size = Vector3(0.22, 2.27, 0.22)
+
+[sub_resource type="BoxMesh" id="s18"]
+material = SubResource("Ouro")
+size = Vector3(9.35, 0.006, 0.036)
+
+[sub_resource type="BoxMesh" id="s19"]
+material = SubResource("Vidro")
+size = Vector3(0.14, 1.36, 0.038)
+
+[sub_resource type="BoxMesh" id="s20"]
+material = SubResource("Vidro")
+size = Vector3(0.14, 1.55, 0.038)
+
+[sub_resource type="BoxMesh" id="s21"]
+material = SubResource("Sal")
+size = Vector3(0.14, 1.74, 0.038)
+
+[sub_resource type="BoxMesh" id="s22"]
+material = SubResource("Ferro")
+size = Vector3(1.14, 0.066, 0.075)
+
+[sub_resource type="BoxMesh" id="s23"]
+material = SubResource("Ouro")
+size = Vector3(0.135, 2.46, 0.18)
+
+[sub_resource type="BoxMesh" id="s24"]
+material = SubResource("Madeira")
+size = Vector3(1.29, 2.38, 0.15)
+
+[sub_resource type="BoxMesh" id="s25"]
+material = SubResource("Vidro")
+size = Vector3(1.46, 0.08, 0.18)
+
+[sub_resource type="BoxMesh" id="s26"]
+material = SubResource("Bronze")
+size = Vector3(1.22, 0.1, 0.2)
+
+[sub_resource type="BoxMesh" id="s27"]
+material = SubResource("Bronze")
+size = Vector3(2.4, 0.24, 1.22)
+
+[sub_resource type="BoxMesh" id="s28"]
+material = SubResource("Madeira")
+size = Vector3(2.27, 0.76, 1.09)
+
+[sub_resource type="BoxMesh" id="s29"]
+material = SubResource("Ouro")
+size = Vector3(2.4, 0.14, 1.22)
+
+[sub_resource type="BoxMesh" id="s30"]
+material = SubResource("Ferro")
+size = Vector3(2.34, 0.05, 1.16)
+
+[sub_resource type="CylinderMesh" id="s31"]
+material = SubResource("Osso")
+bottom_radius = 0.052
+top_radius = 0.052
+height = 0.28
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s32"]
+material = SubResource("Chama")
+bottom_radius = 0.034
+top_radius = 0
+height = 0.135
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s33"]
+material = SubResource("Osso")
+bottom_radius = 0.052
+top_radius = 0.052
+height = 0.37
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s34"]
+material = SubResource("Osso")
+bottom_radius = 0.052
+top_radius = 0.052
+height = 0.19
+radial_segments = 32
+
+[sub_resource type="BoxMesh" id="s35"]
+material = SubResource("Osso")
+size = Vector3(0.47, 0.02, 0.34)
+
+[sub_resource type="BoxMesh" id="s36"]
+material = SubResource("Bronze")
+size = Vector3(1.54, 0.24, 2.6)
+
+[sub_resource type="BoxMesh" id="s37"]
+material = SubResource("Madeira")
+size = Vector3(1.41, 0.76, 2.47)
+
+[sub_resource type="BoxMesh" id="s38"]
+material = SubResource("Ouro")
+size = Vector3(1.54, 0.14, 2.6)
+
+[sub_resource type="BoxMesh" id="s39"]
+material = SubResource("Ferro")
+size = Vector3(1.48, 0.05, 2.54)
+
+[sub_resource type="CylinderMesh" id="s40"]
+material = SubResource("Bronze")
+bottom_radius = 0.035
+top_radius = 0.035
+height = 2.9800000000000004
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s41"]
+material = SubResource("Ouro")
+bottom_radius = 0.52
+top_radius = 0.43
+height = 0.13
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s42"]
+material = SubResource("Bronze")
+bottom_radius = 0.43
+top_radius = 0.28
+height = 0.65
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s43"]
+material = SubResource("Ouro")
+bottom_radius = 0.305
+top_radius = 0.29
+height = 0.076
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s44"]
+material = SubResource("Bronze")
+bottom_radius = 0.28
+top_radius = 0.12
+height = 0.15
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s45"]
+material = SubResource("Ouro")
+bottom_radius = 0.075
+top_radius = 0.064
+height = 0.13
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s46"]
+material = SubResource("Ouro")
+bottom_radius = 0.4212
+top_radius = 0.3483
+height = 0.1053
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s47"]
+material = SubResource("Bronze")
+bottom_radius = 0.3483
+top_radius = 0.22680000000000003
+height = 0.5265000000000001
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s48"]
+material = SubResource("Ouro")
+bottom_radius = 0.24705000000000002
+top_radius = 0.2349
+height = 0.061560000000000004
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s49"]
+material = SubResource("Bronze")
+bottom_radius = 0.22680000000000003
+top_radius = 0.09720000000000001
+height = 0.1215
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s50"]
+material = SubResource("Ouro")
+bottom_radius = 0.06075
+top_radius = 0.051840000000000004
+height = 0.1053
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s51"]
+material = SubResource("Ouro")
+bottom_radius = 0.3224
+top_radius = 0.2666
+height = 0.0806
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s52"]
+material = SubResource("Bronze")
+bottom_radius = 0.2666
+top_radius = 0.1736
+height = 0.403
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s53"]
+material = SubResource("Ouro")
+bottom_radius = 0.1891
+top_radius = 0.1798
+height = 0.047119999999999995
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s54"]
+material = SubResource("Bronze")
+bottom_radius = 0.1736
+top_radius = 0.0744
+height = 0.093
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s55"]
+material = SubResource("Ouro")
+bottom_radius = 0.0465
+top_radius = 0.03968
+height = 0.0806
+radial_segments = 32
+
+[sub_resource type="BoxMesh" id="s56"]
+material = SubResource("Madeira")
+size = Vector3(1.65, 0.64, 1.25)
+
+[sub_resource type="CylinderMesh" id="s57"]
+material = SubResource("Bronze")
+bottom_radius = 0.035
+top_radius = 0.035
+height = 3.3400000000000007
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s58"]
+material = SubResource("Ouro")
+bottom_radius = 0.8424
+top_radius = 0.6966
+height = 0.2106
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s59"]
+material = SubResource("Bronze")
+bottom_radius = 0.6966
+top_radius = 0.45360000000000006
+height = 1.0530000000000002
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s60"]
+material = SubResource("Ouro")
+bottom_radius = 0.49410000000000004
+top_radius = 0.4698
+height = 0.12312000000000001
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s61"]
+material = SubResource("Bronze")
+bottom_radius = 0.45360000000000006
+top_radius = 0.19440000000000002
+height = 0.243
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="s62"]
+material = SubResource("Ouro")
+bottom_radius = 0.1215
+top_radius = 0.10368000000000001
+height = 0.2106
+radial_segments = 32
+
+[node name="sinos" type="Node3D"]
+
+[node name="Chao1" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, -0.1, -3.3)
+mesh = SubResource("s0")
+
+[node name="Forro2" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 4.65, -3.3)
+mesh = SubResource("s1")
+
+[node name="Parede3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.1, 2.3, -3.3)
+mesh = SubResource("s2")
+
+[node name="Oculo4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.1, 2.6, -3.3)
+mesh = SubResource("s3")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Oculo5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.02, 2.6, -3.3)
+mesh = SubResource("s4")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Oculo6" type="MeshInstance3D" parent="."]
+position = Vector3(0.03, 2.6, -3.3)
+mesh = SubResource("s5")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Oculo7" type="MeshInstance3D" parent="."]
+position = Vector3(0.07, 2.6, -3.3)
+mesh = SubResource("s6")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Oculo8" type="MeshInstance3D" parent="."]
+position = Vector3(0.09, 2.6, -3.3)
+mesh = SubResource("s7")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Oculo9" type="MeshInstance3D" parent="."]
+position = Vector3(0.11, 2.6, -3.3)
+mesh = SubResource("s8")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Oculo10" type="MeshInstance3D" parent="."]
+position = Vector3(0.14, 2.6, -3.3)
+mesh = SubResource("s9")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio11" type="MeshInstance3D" parent="."]
+position = Vector3(0.165, 3.17, -3.3)
+mesh = SubResource("s10")
+
+[node name="Prego12" type="MeshInstance3D" parent="."]
+position = Vector3(0.175, 3.45, -3.3)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio13" type="MeshInstance3D" parent="."]
+position = Vector3(0.165, 3.0936, -3.585)
+mesh = SubResource("s10")
+rotation = Vector3(-0.5236, 0, 0)
+
+[node name="Prego14" type="MeshInstance3D" parent="."]
+position = Vector3(0.175, 3.3361, -3.725)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio15" type="MeshInstance3D" parent="."]
+position = Vector3(0.165, 2.885, -3.7936)
+mesh = SubResource("s10")
+rotation = Vector3(-1.0472, 0, 0)
+
+[node name="Prego16" type="MeshInstance3D" parent="."]
+position = Vector3(0.175, 3.025, -4.0361)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio17" type="MeshInstance3D" parent="."]
+position = Vector3(0.165, 2.6, -3.87)
+mesh = SubResource("s10")
+rotation = Vector3(-1.5708, 0, 0)
+
+[node name="Prego18" type="MeshInstance3D" parent="."]
+position = Vector3(0.175, 2.6, -4.15)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio19" type="MeshInstance3D" parent="."]
+position = Vector3(0.165, 2.315, -3.7936)
+mesh = SubResource("s10")
+rotation = Vector3(-2.0944, 0, 0)
+
+[node name="Prego20" type="MeshInstance3D" parent="."]
+position = Vector3(0.175, 2.175, -4.0361)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio21" type="MeshInstance3D" parent="."]
+position = Vector3(0.165, 2.1064, -3.585)
+mesh = SubResource("s10")
+rotation = Vector3(-2.618, 0, 0)
+
+[node name="Prego22" type="MeshInstance3D" parent="."]
+position = Vector3(0.175, 1.8639, -3.725)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio23" type="MeshInstance3D" parent="."]
+position = Vector3(0.165, 2.03, -3.3)
+mesh = SubResource("s10")
+rotation = Vector3(-3.1416, 0, 0)
+
+[node name="Prego24" type="MeshInstance3D" parent="."]
+position = Vector3(0.175, 1.75, -3.3)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio25" type="MeshInstance3D" parent="."]
+position = Vector3(0.165, 2.1064, -3.015)
+mesh = SubResource("s10")
+rotation = Vector3(-3.6652, 0, 0)
+
+[node name="Prego26" type="MeshInstance3D" parent="."]
+position = Vector3(0.175, 1.8639, -2.875)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio27" type="MeshInstance3D" parent="."]
+position = Vector3(0.165, 2.315, -2.8064)
+mesh = SubResource("s10")
+rotation = Vector3(-4.1888, 0, 0)
+
+[node name="Prego28" type="MeshInstance3D" parent="."]
+position = Vector3(0.175, 2.175, -2.5639)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio29" type="MeshInstance3D" parent="."]
+position = Vector3(0.165, 2.6, -2.73)
+mesh = SubResource("s10")
+rotation = Vector3(-4.7124, 0, 0)
+
+[node name="Prego30" type="MeshInstance3D" parent="."]
+position = Vector3(0.175, 2.6, -2.45)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio31" type="MeshInstance3D" parent="."]
+position = Vector3(0.165, 2.885, -2.8064)
+mesh = SubResource("s10")
+rotation = Vector3(-5.236, 0, 0)
+
+[node name="Prego32" type="MeshInstance3D" parent="."]
+position = Vector3(0.175, 3.025, -2.5639)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio33" type="MeshInstance3D" parent="."]
+position = Vector3(0.165, 3.0936, -3.015)
+mesh = SubResource("s10")
+rotation = Vector3(-5.7596, 0, 0)
+
+[node name="Prego34" type="MeshInstance3D" parent="."]
+position = Vector3(0.175, 3.3361, -2.875)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Parede35" type="MeshInstance3D" parent="."]
+position = Vector3(9.5, 2.3, -3.3)
+mesh = SubResource("s2")
+
+[node name="Oculo36" type="MeshInstance3D" parent="."]
+position = Vector3(9.5, 2.6, -3.3)
+mesh = SubResource("s3")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Oculo37" type="MeshInstance3D" parent="."]
+position = Vector3(9.42, 2.6, -3.3)
+mesh = SubResource("s4")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Oculo38" type="MeshInstance3D" parent="."]
+position = Vector3(9.37, 2.6, -3.3)
+mesh = SubResource("s5")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Oculo39" type="MeshInstance3D" parent="."]
+position = Vector3(9.33, 2.6, -3.3)
+mesh = SubResource("s6")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Oculo40" type="MeshInstance3D" parent="."]
+position = Vector3(9.31, 2.6, -3.3)
+mesh = SubResource("s7")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Oculo41" type="MeshInstance3D" parent="."]
+position = Vector3(9.29, 2.6, -3.3)
+mesh = SubResource("s8")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Oculo42" type="MeshInstance3D" parent="."]
+position = Vector3(9.26, 2.6, -3.3)
+mesh = SubResource("s9")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio43" type="MeshInstance3D" parent="."]
+position = Vector3(9.235, 3.17, -3.3)
+mesh = SubResource("s10")
+
+[node name="Prego44" type="MeshInstance3D" parent="."]
+position = Vector3(9.225, 3.45, -3.3)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio45" type="MeshInstance3D" parent="."]
+position = Vector3(9.235, 3.0936, -3.585)
+mesh = SubResource("s10")
+rotation = Vector3(-0.5236, 0, 0)
+
+[node name="Prego46" type="MeshInstance3D" parent="."]
+position = Vector3(9.225, 3.3361, -3.725)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio47" type="MeshInstance3D" parent="."]
+position = Vector3(9.235, 2.885, -3.7936)
+mesh = SubResource("s10")
+rotation = Vector3(-1.0472, 0, 0)
+
+[node name="Prego48" type="MeshInstance3D" parent="."]
+position = Vector3(9.225, 3.025, -4.0361)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio49" type="MeshInstance3D" parent="."]
+position = Vector3(9.235, 2.6, -3.87)
+mesh = SubResource("s10")
+rotation = Vector3(-1.5708, 0, 0)
+
+[node name="Prego50" type="MeshInstance3D" parent="."]
+position = Vector3(9.225, 2.6, -4.15)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio51" type="MeshInstance3D" parent="."]
+position = Vector3(9.235, 2.315, -3.7936)
+mesh = SubResource("s10")
+rotation = Vector3(-2.0944, 0, 0)
+
+[node name="Prego52" type="MeshInstance3D" parent="."]
+position = Vector3(9.225, 2.175, -4.0361)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio53" type="MeshInstance3D" parent="."]
+position = Vector3(9.235, 2.1064, -3.585)
+mesh = SubResource("s10")
+rotation = Vector3(-2.618, 0, 0)
+
+[node name="Prego54" type="MeshInstance3D" parent="."]
+position = Vector3(9.225, 1.8639, -3.725)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio55" type="MeshInstance3D" parent="."]
+position = Vector3(9.235, 2.03, -3.3)
+mesh = SubResource("s10")
+rotation = Vector3(-3.1416, 0, 0)
+
+[node name="Prego56" type="MeshInstance3D" parent="."]
+position = Vector3(9.225, 1.75, -3.3)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio57" type="MeshInstance3D" parent="."]
+position = Vector3(9.235, 2.1064, -3.015)
+mesh = SubResource("s10")
+rotation = Vector3(-3.6652, 0, 0)
+
+[node name="Prego58" type="MeshInstance3D" parent="."]
+position = Vector3(9.225, 1.8639, -2.875)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio59" type="MeshInstance3D" parent="."]
+position = Vector3(9.235, 2.315, -2.8064)
+mesh = SubResource("s10")
+rotation = Vector3(-4.1888, 0, 0)
+
+[node name="Prego60" type="MeshInstance3D" parent="."]
+position = Vector3(9.225, 2.175, -2.5639)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio61" type="MeshInstance3D" parent="."]
+position = Vector3(9.235, 2.6, -2.73)
+mesh = SubResource("s10")
+rotation = Vector3(-4.7124, 0, 0)
+
+[node name="Prego62" type="MeshInstance3D" parent="."]
+position = Vector3(9.225, 2.6, -2.45)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio63" type="MeshInstance3D" parent="."]
+position = Vector3(9.235, 2.885, -2.8064)
+mesh = SubResource("s10")
+rotation = Vector3(-5.236, 0, 0)
+
+[node name="Prego64" type="MeshInstance3D" parent="."]
+position = Vector3(9.225, 3.025, -2.5639)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Raio65" type="MeshInstance3D" parent="."]
+position = Vector3(9.235, 3.0936, -3.015)
+mesh = SubResource("s10")
+rotation = Vector3(-5.7596, 0, 0)
+
+[node name="Prego66" type="MeshInstance3D" parent="."]
+position = Vector3(9.225, 3.3361, -2.875)
+mesh = SubResource("s11")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Muro67" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 2.3, 0.1)
+mesh = SubResource("s12")
+
+[node name="Friso68" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 0.18, -0.025)
+mesh = SubResource("s13")
+script = ExtResource("p")
+chanfro = 0.015
+
+[node name="Friso69" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 1.22, -0.025)
+mesh = SubResource("s13")
+script = ExtResource("p")
+chanfro = 0.015
+
+[node name="Friso70" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 3.65, -0.025)
+mesh = SubResource("s13")
+script = ExtResource("p")
+chanfro = 0.015
+
+[node name="Muro71" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 2.3, -6.7)
+mesh = SubResource("s12")
+
+[node name="Friso72" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 0.18, -6.575)
+mesh = SubResource("s13")
+script = ExtResource("p")
+chanfro = 0.015
+
+[node name="Friso73" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 1.22, -6.575)
+mesh = SubResource("s13")
+script = ExtResource("p")
+chanfro = 0.015
+
+[node name="Friso74" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 3.65, -6.575)
+mesh = SubResource("s13")
+script = ExtResource("p")
+chanfro = 0.015
+
+[node name="Pilar75" type="MeshInstance3D" parent="."]
+position = Vector3(0.38, 2.25, -0.16)
+mesh = SubResource("s14")
+script = ExtResource("p")
+chanfro = 0.035
+
+[node name="Capitel76" type="MeshInstance3D" parent="."]
+position = Vector3(0.38, 0.22, -0.16)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel77" type="MeshInstance3D" parent="."]
+position = Vector3(0.38, 1.25, -0.16)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel78" type="MeshInstance3D" parent="."]
+position = Vector3(0.38, 3.5, -0.16)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Pilar79" type="MeshInstance3D" parent="."]
+position = Vector3(0.38, 2.25, -6.44)
+mesh = SubResource("s14")
+script = ExtResource("p")
+chanfro = 0.035
+
+[node name="Capitel80" type="MeshInstance3D" parent="."]
+position = Vector3(0.38, 0.22, -6.44)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel81" type="MeshInstance3D" parent="."]
+position = Vector3(0.38, 1.25, -6.44)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel82" type="MeshInstance3D" parent="."]
+position = Vector3(0.38, 3.5, -6.44)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Trave83" type="MeshInstance3D" parent="."]
+position = Vector3(0.38, 4.25, -3.3)
+mesh = SubResource("s16")
+
+[node name="Arco84" type="MeshInstance3D" parent="."]
+position = Vector3(0.38, 3.48, -1)
+mesh = SubResource("s17")
+rotation = Vector3(-0.7, 0, 0)
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Arco85" type="MeshInstance3D" parent="."]
+position = Vector3(0.38, 3.48, -5.6)
+mesh = SubResource("s17")
+rotation = Vector3(0.7, 0, 0)
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Pilar86" type="MeshInstance3D" parent="."]
+position = Vector3(2.65, 2.25, -0.16)
+mesh = SubResource("s14")
+script = ExtResource("p")
+chanfro = 0.035
+
+[node name="Capitel87" type="MeshInstance3D" parent="."]
+position = Vector3(2.65, 0.22, -0.16)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel88" type="MeshInstance3D" parent="."]
+position = Vector3(2.65, 1.25, -0.16)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel89" type="MeshInstance3D" parent="."]
+position = Vector3(2.65, 3.5, -0.16)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Pilar90" type="MeshInstance3D" parent="."]
+position = Vector3(2.65, 2.25, -6.44)
+mesh = SubResource("s14")
+script = ExtResource("p")
+chanfro = 0.035
+
+[node name="Capitel91" type="MeshInstance3D" parent="."]
+position = Vector3(2.65, 0.22, -6.44)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel92" type="MeshInstance3D" parent="."]
+position = Vector3(2.65, 1.25, -6.44)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel93" type="MeshInstance3D" parent="."]
+position = Vector3(2.65, 3.5, -6.44)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Trave94" type="MeshInstance3D" parent="."]
+position = Vector3(2.65, 4.25, -3.3)
+mesh = SubResource("s16")
+
+[node name="Arco95" type="MeshInstance3D" parent="."]
+position = Vector3(2.65, 3.48, -1)
+mesh = SubResource("s17")
+rotation = Vector3(-0.7, 0, 0)
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Arco96" type="MeshInstance3D" parent="."]
+position = Vector3(2.65, 3.48, -5.6)
+mesh = SubResource("s17")
+rotation = Vector3(0.7, 0, 0)
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Pilar97" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 2.25, -0.16)
+mesh = SubResource("s14")
+script = ExtResource("p")
+chanfro = 0.035
+
+[node name="Capitel98" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 0.22, -0.16)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel99" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 1.25, -0.16)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel100" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 3.5, -0.16)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Pilar101" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 2.25, -6.44)
+mesh = SubResource("s14")
+script = ExtResource("p")
+chanfro = 0.035
+
+[node name="Capitel102" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 0.22, -6.44)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel103" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 1.25, -6.44)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel104" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 3.5, -6.44)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Trave105" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 4.25, -3.3)
+mesh = SubResource("s16")
+
+[node name="Arco106" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 3.48, -1)
+mesh = SubResource("s17")
+rotation = Vector3(-0.7, 0, 0)
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Arco107" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 3.48, -5.6)
+mesh = SubResource("s17")
+rotation = Vector3(0.7, 0, 0)
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Pilar108" type="MeshInstance3D" parent="."]
+position = Vector3(6.75, 2.25, -0.16)
+mesh = SubResource("s14")
+script = ExtResource("p")
+chanfro = 0.035
+
+[node name="Capitel109" type="MeshInstance3D" parent="."]
+position = Vector3(6.75, 0.22, -0.16)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel110" type="MeshInstance3D" parent="."]
+position = Vector3(6.75, 1.25, -0.16)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel111" type="MeshInstance3D" parent="."]
+position = Vector3(6.75, 3.5, -0.16)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Pilar112" type="MeshInstance3D" parent="."]
+position = Vector3(6.75, 2.25, -6.44)
+mesh = SubResource("s14")
+script = ExtResource("p")
+chanfro = 0.035
+
+[node name="Capitel113" type="MeshInstance3D" parent="."]
+position = Vector3(6.75, 0.22, -6.44)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel114" type="MeshInstance3D" parent="."]
+position = Vector3(6.75, 1.25, -6.44)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel115" type="MeshInstance3D" parent="."]
+position = Vector3(6.75, 3.5, -6.44)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Trave116" type="MeshInstance3D" parent="."]
+position = Vector3(6.75, 4.25, -3.3)
+mesh = SubResource("s16")
+
+[node name="Arco117" type="MeshInstance3D" parent="."]
+position = Vector3(6.75, 3.48, -1)
+mesh = SubResource("s17")
+rotation = Vector3(-0.7, 0, 0)
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Arco118" type="MeshInstance3D" parent="."]
+position = Vector3(6.75, 3.48, -5.6)
+mesh = SubResource("s17")
+rotation = Vector3(0.7, 0, 0)
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Pilar119" type="MeshInstance3D" parent="."]
+position = Vector3(9.02, 2.25, -0.16)
+mesh = SubResource("s14")
+script = ExtResource("p")
+chanfro = 0.035
+
+[node name="Capitel120" type="MeshInstance3D" parent="."]
+position = Vector3(9.02, 0.22, -0.16)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel121" type="MeshInstance3D" parent="."]
+position = Vector3(9.02, 1.25, -0.16)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel122" type="MeshInstance3D" parent="."]
+position = Vector3(9.02, 3.5, -0.16)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Pilar123" type="MeshInstance3D" parent="."]
+position = Vector3(9.02, 2.25, -6.44)
+mesh = SubResource("s14")
+script = ExtResource("p")
+chanfro = 0.035
+
+[node name="Capitel124" type="MeshInstance3D" parent="."]
+position = Vector3(9.02, 0.22, -6.44)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel125" type="MeshInstance3D" parent="."]
+position = Vector3(9.02, 1.25, -6.44)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Capitel126" type="MeshInstance3D" parent="."]
+position = Vector3(9.02, 3.5, -6.44)
+mesh = SubResource("s15")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Trave127" type="MeshInstance3D" parent="."]
+position = Vector3(9.02, 4.25, -3.3)
+mesh = SubResource("s16")
+
+[node name="Arco128" type="MeshInstance3D" parent="."]
+position = Vector3(9.02, 3.48, -1)
+mesh = SubResource("s17")
+rotation = Vector3(-0.7, 0, 0)
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Arco129" type="MeshInstance3D" parent="."]
+position = Vector3(9.02, 3.48, -5.6)
+mesh = SubResource("s17")
+rotation = Vector3(0.7, 0, 0)
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Guia130" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 0.003, -2.34)
+mesh = SubResource("s18")
+
+[node name="Guia131" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 0.003, -4.26)
+mesh = SubResource("s18")
+
+[node name="Vitral132" type="MeshInstance3D" parent="."]
+position = Vector3(1.13, 2.37, -0.065)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral133" type="MeshInstance3D" parent="."]
+position = Vector3(1.315, 2.37, -0.065)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral134" type="MeshInstance3D" parent="."]
+position = Vector3(1.5, 2.37, -0.065)
+mesh = SubResource("s21")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral135" type="MeshInstance3D" parent="."]
+position = Vector3(1.685, 2.37, -0.065)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral136" type="MeshInstance3D" parent="."]
+position = Vector3(1.87, 2.37, -0.065)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Grade137" type="MeshInstance3D" parent="."]
+position = Vector3(1.5, 2, -0.065)
+mesh = SubResource("s22")
+
+[node name="Grade138" type="MeshInstance3D" parent="."]
+position = Vector3(1.5, 2.72, -0.065)
+mesh = SubResource("s22")
+
+[node name="Vitral139" type="MeshInstance3D" parent="."]
+position = Vector3(1.13, 2.37, -6.535)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral140" type="MeshInstance3D" parent="."]
+position = Vector3(1.315, 2.37, -6.535)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral141" type="MeshInstance3D" parent="."]
+position = Vector3(1.5, 2.37, -6.535)
+mesh = SubResource("s21")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral142" type="MeshInstance3D" parent="."]
+position = Vector3(1.685, 2.37, -6.535)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral143" type="MeshInstance3D" parent="."]
+position = Vector3(1.87, 2.37, -6.535)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Grade144" type="MeshInstance3D" parent="."]
+position = Vector3(1.5, 2, -6.535)
+mesh = SubResource("s22")
+
+[node name="Grade145" type="MeshInstance3D" parent="."]
+position = Vector3(1.5, 2.72, -6.535)
+mesh = SubResource("s22")
+
+[node name="Vitral146" type="MeshInstance3D" parent="."]
+position = Vector3(3.18, 2.37, -0.065)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral147" type="MeshInstance3D" parent="."]
+position = Vector3(3.365, 2.37, -0.065)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral148" type="MeshInstance3D" parent="."]
+position = Vector3(3.55, 2.37, -0.065)
+mesh = SubResource("s21")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral149" type="MeshInstance3D" parent="."]
+position = Vector3(3.735, 2.37, -0.065)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral150" type="MeshInstance3D" parent="."]
+position = Vector3(3.92, 2.37, -0.065)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Grade151" type="MeshInstance3D" parent="."]
+position = Vector3(3.55, 2, -0.065)
+mesh = SubResource("s22")
+
+[node name="Grade152" type="MeshInstance3D" parent="."]
+position = Vector3(3.55, 2.72, -0.065)
+mesh = SubResource("s22")
+
+[node name="Vitral153" type="MeshInstance3D" parent="."]
+position = Vector3(3.18, 2.37, -6.535)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral154" type="MeshInstance3D" parent="."]
+position = Vector3(3.365, 2.37, -6.535)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral155" type="MeshInstance3D" parent="."]
+position = Vector3(3.55, 2.37, -6.535)
+mesh = SubResource("s21")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral156" type="MeshInstance3D" parent="."]
+position = Vector3(3.735, 2.37, -6.535)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral157" type="MeshInstance3D" parent="."]
+position = Vector3(3.92, 2.37, -6.535)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Grade158" type="MeshInstance3D" parent="."]
+position = Vector3(3.55, 2, -6.535)
+mesh = SubResource("s22")
+
+[node name="Grade159" type="MeshInstance3D" parent="."]
+position = Vector3(3.55, 2.72, -6.535)
+mesh = SubResource("s22")
+
+[node name="Vitral160" type="MeshInstance3D" parent="."]
+position = Vector3(5.48, 2.37, -0.065)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral161" type="MeshInstance3D" parent="."]
+position = Vector3(5.665, 2.37, -0.065)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral162" type="MeshInstance3D" parent="."]
+position = Vector3(5.85, 2.37, -0.065)
+mesh = SubResource("s21")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral163" type="MeshInstance3D" parent="."]
+position = Vector3(6.035, 2.37, -0.065)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral164" type="MeshInstance3D" parent="."]
+position = Vector3(6.22, 2.37, -0.065)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Grade165" type="MeshInstance3D" parent="."]
+position = Vector3(5.85, 2, -0.065)
+mesh = SubResource("s22")
+
+[node name="Grade166" type="MeshInstance3D" parent="."]
+position = Vector3(5.85, 2.72, -0.065)
+mesh = SubResource("s22")
+
+[node name="Vitral167" type="MeshInstance3D" parent="."]
+position = Vector3(5.48, 2.37, -6.535)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral168" type="MeshInstance3D" parent="."]
+position = Vector3(5.665, 2.37, -6.535)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral169" type="MeshInstance3D" parent="."]
+position = Vector3(5.85, 2.37, -6.535)
+mesh = SubResource("s21")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral170" type="MeshInstance3D" parent="."]
+position = Vector3(6.035, 2.37, -6.535)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral171" type="MeshInstance3D" parent="."]
+position = Vector3(6.22, 2.37, -6.535)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Grade172" type="MeshInstance3D" parent="."]
+position = Vector3(5.85, 2, -6.535)
+mesh = SubResource("s22")
+
+[node name="Grade173" type="MeshInstance3D" parent="."]
+position = Vector3(5.85, 2.72, -6.535)
+mesh = SubResource("s22")
+
+[node name="Vitral174" type="MeshInstance3D" parent="."]
+position = Vector3(7.53, 2.37, -0.065)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral175" type="MeshInstance3D" parent="."]
+position = Vector3(7.715, 2.37, -0.065)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral176" type="MeshInstance3D" parent="."]
+position = Vector3(7.9, 2.37, -0.065)
+mesh = SubResource("s21")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral177" type="MeshInstance3D" parent="."]
+position = Vector3(8.085, 2.37, -0.065)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral178" type="MeshInstance3D" parent="."]
+position = Vector3(8.27, 2.37, -0.065)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Grade179" type="MeshInstance3D" parent="."]
+position = Vector3(7.9, 2, -0.065)
+mesh = SubResource("s22")
+
+[node name="Grade180" type="MeshInstance3D" parent="."]
+position = Vector3(7.9, 2.72, -0.065)
+mesh = SubResource("s22")
+
+[node name="Vitral181" type="MeshInstance3D" parent="."]
+position = Vector3(7.53, 2.37, -6.535)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral182" type="MeshInstance3D" parent="."]
+position = Vector3(7.715, 2.37, -6.535)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral183" type="MeshInstance3D" parent="."]
+position = Vector3(7.9, 2.37, -6.535)
+mesh = SubResource("s21")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral184" type="MeshInstance3D" parent="."]
+position = Vector3(8.085, 2.37, -6.535)
+mesh = SubResource("s20")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Vitral185" type="MeshInstance3D" parent="."]
+position = Vector3(8.27, 2.37, -6.535)
+mesh = SubResource("s19")
+script = ExtResource("p")
+chanfro = 0.01
+
+[node name="Grade186" type="MeshInstance3D" parent="."]
+position = Vector3(7.9, 2, -6.535)
+mesh = SubResource("s22")
+
+[node name="Grade187" type="MeshInstance3D" parent="."]
+position = Vector3(7.9, 2.72, -6.535)
+mesh = SubResource("s22")
+
+[node name="Batente188" type="MeshInstance3D" parent="."]
+position = Vector3(4.02, 1.23, -0.18)
+mesh = SubResource("s23")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Batente189" type="MeshInstance3D" parent="."]
+position = Vector3(5.38, 1.23, -0.18)
+mesh = SubResource("s23")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Porta190" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 1.19, -0.18)
+mesh = SubResource("s24")
+script = ExtResource("p")
+chanfro = 0.035
+
+[node name="Saida191" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 2.47, -0.18)
+mesh = SubResource("s25")
+script = ExtResource("p")
+chanfro = 0.012
+
+[node name="Trinco192" type="MeshInstance3D" parent="."]
+position = Vector3(4.7, 0.98, -0.18)
+mesh = SubResource("s26")
+script = ExtResource("p")
+chanfro = 0.015
+
+[node name="Batente193" type="MeshInstance3D" parent="."]
+position = Vector3(0.19, 1.23, -2.62)
+mesh = SubResource("s23")
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Batente194" type="MeshInstance3D" parent="."]
+position = Vector3(0.19, 1.23, -3.98)
+mesh = SubResource("s23")
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Porta195" type="MeshInstance3D" parent="."]
+position = Vector3(0.19, 1.19, -3.3)
+mesh = SubResource("s24")
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("p")
+chanfro = 0.035
+
+[node name="Saida196" type="MeshInstance3D" parent="."]
+position = Vector3(0.19, 2.47, -3.3)
+mesh = SubResource("s25")
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("p")
+chanfro = 0.012
+
+[node name="Trinco197" type="MeshInstance3D" parent="."]
+position = Vector3(0.19, 0.98, -3.3)
+mesh = SubResource("s26")
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("p")
+chanfro = 0.015
+
+[node name="Altar198" type="MeshInstance3D" parent="."]
+position = Vector3(1.9, 0.12, -5.89)
+mesh = SubResource("s27")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Altar199" type="MeshInstance3D" parent="."]
+position = Vector3(1.9, 0.55, -5.89)
+mesh = SubResource("s28")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Altar200" type="MeshInstance3D" parent="."]
+position = Vector3(1.9, 0.96, -5.89)
+mesh = SubResource("s29")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Altar201" type="MeshInstance3D" parent="."]
+position = Vector3(1.9, 1.045, -5.89)
+mesh = SubResource("s30")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Cera202" type="MeshInstance3D" parent="."]
+position = Vector3(0.87, 1.21, -5.73)
+mesh = SubResource("s31")
+
+[node name="Pavio203" type="MeshInstance3D" parent="."]
+position = Vector3(0.87, 1.427, -5.73)
+mesh = SubResource("s32")
+
+[node name="Cera204" type="MeshInstance3D" parent="."]
+position = Vector3(0.87, 1.255, -5.89)
+mesh = SubResource("s33")
+
+[node name="Pavio205" type="MeshInstance3D" parent="."]
+position = Vector3(0.87, 1.517, -5.89)
+mesh = SubResource("s32")
+
+[node name="Cera206" type="MeshInstance3D" parent="."]
+position = Vector3(0.87, 1.165, -6.05)
+mesh = SubResource("s34")
+
+[node name="Pavio207" type="MeshInstance3D" parent="."]
+position = Vector3(0.87, 1.337, -6.05)
+mesh = SubResource("s32")
+
+[node name="Cera208" type="MeshInstance3D" parent="."]
+position = Vector3(2.93, 1.255, -5.73)
+mesh = SubResource("s33")
+
+[node name="Pavio209" type="MeshInstance3D" parent="."]
+position = Vector3(2.93, 1.517, -5.73)
+mesh = SubResource("s32")
+
+[node name="Cera210" type="MeshInstance3D" parent="."]
+position = Vector3(2.93, 1.165, -5.89)
+mesh = SubResource("s34")
+
+[node name="Pavio211" type="MeshInstance3D" parent="."]
+position = Vector3(2.93, 1.337, -5.89)
+mesh = SubResource("s32")
+
+[node name="Cera212" type="MeshInstance3D" parent="."]
+position = Vector3(2.93, 1.21, -6.05)
+mesh = SubResource("s31")
+
+[node name="Pavio213" type="MeshInstance3D" parent="."]
+position = Vector3(2.93, 1.427, -6.05)
+mesh = SubResource("s32")
+
+[node name="Carta214" type="MeshInstance3D" parent="."]
+position = Vector3(1.9, 1.08, -5.65)
+mesh = SubResource("s35")
+rotation = Vector3(0, 0.32, 0)
+
+[node name="Altar215" type="MeshInstance3D" parent="."]
+position = Vector3(8.45, 0.12, -3.3)
+mesh = SubResource("s36")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Altar216" type="MeshInstance3D" parent="."]
+position = Vector3(8.45, 0.55, -3.3)
+mesh = SubResource("s37")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Altar217" type="MeshInstance3D" parent="."]
+position = Vector3(8.45, 0.96, -3.3)
+mesh = SubResource("s38")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Altar218" type="MeshInstance3D" parent="."]
+position = Vector3(8.45, 1.045, -3.3)
+mesh = SubResource("s39")
+script = ExtResource("p")
+chanfro = 0.02
+
+[node name="Cera219" type="MeshInstance3D" parent="."]
+position = Vector3(7.85, 1.21, -3.14)
+mesh = SubResource("s31")
+
+[node name="Pavio220" type="MeshInstance3D" parent="."]
+position = Vector3(7.85, 1.427, -3.14)
+mesh = SubResource("s32")
+
+[node name="Cera221" type="MeshInstance3D" parent="."]
+position = Vector3(7.85, 1.255, -3.3)
+mesh = SubResource("s33")
+
+[node name="Pavio222" type="MeshInstance3D" parent="."]
+position = Vector3(7.85, 1.517, -3.3)
+mesh = SubResource("s32")
+
+[node name="Cera223" type="MeshInstance3D" parent="."]
+position = Vector3(7.85, 1.165, -3.46)
+mesh = SubResource("s34")
+
+[node name="Pavio224" type="MeshInstance3D" parent="."]
+position = Vector3(7.85, 1.337, -3.46)
+mesh = SubResource("s32")
+
+[node name="Cera225" type="MeshInstance3D" parent="."]
+position = Vector3(9.05, 1.255, -3.14)
+mesh = SubResource("s33")
+
+[node name="Pavio226" type="MeshInstance3D" parent="."]
+position = Vector3(9.05, 1.517, -3.14)
+mesh = SubResource("s32")
+
+[node name="Cera227" type="MeshInstance3D" parent="."]
+position = Vector3(9.05, 1.165, -3.3)
+mesh = SubResource("s34")
+
+[node name="Pavio228" type="MeshInstance3D" parent="."]
+position = Vector3(9.05, 1.337, -3.3)
+mesh = SubResource("s32")
+
+[node name="Cera229" type="MeshInstance3D" parent="."]
+position = Vector3(9.05, 1.21, -3.46)
+mesh = SubResource("s31")
+
+[node name="Pavio230" type="MeshInstance3D" parent="."]
+position = Vector3(9.05, 1.427, -3.46)
+mesh = SubResource("s32")
+
+[node name="Cabo231" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 2.99, -2.48)
+mesh = SubResource("s40")
+
+[node name="Sino232" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 1.5, -2.48)
+mesh = SubResource("s41")
+
+[node name="Sino233" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 1.886, -2.48)
+mesh = SubResource("s42")
+
+[node name="Sino234" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 2.227, -2.48)
+mesh = SubResource("s43")
+
+[node name="Sino235" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 2.325, -2.48)
+mesh = SubResource("s44")
+
+[node name="Sino236" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 1.405, -2.48)
+mesh = SubResource("s45")
+
+[node name="Cabo237" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 2.99, -3.3)
+mesh = SubResource("s40")
+
+[node name="Sino238" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 1.5, -3.3)
+mesh = SubResource("s46")
+
+[node name="Sino239" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 1.8127, -3.3)
+mesh = SubResource("s47")
+
+[node name="Sino240" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 2.0889, -3.3)
+mesh = SubResource("s48")
+
+[node name="Sino241" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 2.1683, -3.3)
+mesh = SubResource("s49")
+
+[node name="Sino242" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 1.423, -3.3)
+mesh = SubResource("s50")
+
+[node name="Cabo243" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 2.99, -4.12)
+mesh = SubResource("s40")
+
+[node name="Sino244" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 1.5, -4.12)
+mesh = SubResource("s51")
+
+[node name="Sino245" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 1.7393, -4.12)
+mesh = SubResource("s52")
+
+[node name="Sino246" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 1.9507, -4.12)
+mesh = SubResource("s53")
+
+[node name="Sino247" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 2.0115, -4.12)
+mesh = SubResource("s54")
+
+[node name="Sino248" type="MeshInstance3D" parent="."]
+position = Vector3(8.15, 1.4411, -4.12)
+mesh = SubResource("s55")
+
+[node name="Base249" type="MeshInstance3D" parent="."]
+position = Vector3(1.42, 0.32, -0.83)
+mesh = SubResource("s56")
+script = ExtResource("p")
+chanfro = 0.04
+
+[node name="Cabo250" type="MeshInstance3D" parent="."]
+position = Vector3(1.42, 2.81, -0.83)
+mesh = SubResource("s57")
+
+[node name="Sino251" type="MeshInstance3D" parent="."]
+position = Vector3(1.42, 1.14, -0.83)
+mesh = SubResource("s58")
+
+[node name="Sino252" type="MeshInstance3D" parent="."]
+position = Vector3(1.42, 1.7653, -0.83)
+mesh = SubResource("s59")
+
+[node name="Sino253" type="MeshInstance3D" parent="."]
+position = Vector3(1.42, 2.3177, -0.83)
+mesh = SubResource("s60")
+
+[node name="Sino254" type="MeshInstance3D" parent="."]
+position = Vector3(1.42, 2.4765, -0.83)
+mesh = SubResource("s61")
+
+[node name="Sino255" type="MeshInstance3D" parent="."]
+position = Vector3(1.42, 0.9861, -0.83)
+mesh = SubResource("s62")
+
+[node name="Base256" type="MeshInstance3D" parent="."]
+position = Vector3(6.86, 0.32, -5.74)
+mesh = SubResource("s56")
+script = ExtResource("p")
+chanfro = 0.04
+
+[node name="Cabo257" type="MeshInstance3D" parent="."]
+position = Vector3(6.86, 2.81, -5.74)
+mesh = SubResource("s57")
+
+[node name="Sino258" type="MeshInstance3D" parent="."]
+position = Vector3(6.86, 1.14, -5.74)
+mesh = SubResource("s58")
+
+[node name="Sino259" type="MeshInstance3D" parent="."]
+position = Vector3(6.86, 1.7653, -5.74)
+mesh = SubResource("s59")
+
+[node name="Sino260" type="MeshInstance3D" parent="."]
+position = Vector3(6.86, 2.3177, -5.74)
+mesh = SubResource("s60")
+
+[node name="Sino261" type="MeshInstance3D" parent="."]
+position = Vector3(6.86, 2.4765, -5.74)
+mesh = SubResource("s61")
+
+[node name="Sino262" type="MeshInstance3D" parent="."]
+position = Vector3(6.86, 0.9861, -5.74)
+mesh = SubResource("s62")
+
+[node name="caixa" parent="." instance=ExtResource("cen_caixa")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.8, 0, -0.4)
+
+[node name="caixa1" parent="." instance=ExtResource("cen_caixa")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 3.75, 0.38, -0.42)
+
+[node name="ferramentas" parent="." instance=ExtResource("cen_ferramentas")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 5.5, 0, -0.35)
+
+[node name="barrica" parent="." instance=ExtResource("cen_barrica")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.6, 0, -6.12)
+
+[node name="escada" parent="." instance=ExtResource("cen_escada")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4.45, 0, -5.95)
+
+[node name="cabo" parent="." instance=ExtResource("cen_cabo")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 5.2, 0, -6.3)
+
+[node name="extintor" parent="." instance=ExtResource("cen_extintor")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 9, 0, -0.6)

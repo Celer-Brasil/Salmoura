@@ -30,7 +30,7 @@ func _prova() -> void:
 		await get_tree().process_frame
 	janela.abrir()
 	await get_tree().process_frame
-	assert(janela.lista.item_count == 12)
+	assert(janela.lista.item_count == 23)
 	var total := 0
 	for i in janela.lista.item_count:
 		janela._selecionar(i)
@@ -39,7 +39,7 @@ func _prova() -> void:
 			janela._mostrar(j)
 			assert(janela.previa.texture != null)
 			total += 1
-	assert(total == 29)
+	assert(total == 51)
 	janela._filtrar("alagada")
 	assert(janela.atual == "bombas" and janela.cameras.item_count == 2)
 	janela._filtrar("inexistente")
@@ -70,7 +70,7 @@ func _prova() -> void:
 		assert(EditorInterface.is_playing_scene())
 		assert(EditorInterface.get_playing_scene() == "res://salas/galpao.tscn")
 		EditorInterface.stop_playing_scene()
-	print("OK: navegador, 12 salas, 29 fundos, busca e troca de cena")
+	print("OK: navegador, 23 salas, 51 fundos, busca e troca de cena")
 ''')
     mode = ["--audio-driver", "Dummy"] if env.get("SALMOURA_CAPTURA") else ["--headless"]
     result = run(*mode, "--editor", "--quit-after", "125")

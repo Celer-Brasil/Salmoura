@@ -45,6 +45,6 @@ if (typeof process!=="undefined") {
         conferir(A,line);
         names[JSON.parse(line)[0]]=true;
     });
-    if(Object.keys(names).length!==(campanha?28:25) || rows.length<4300) throw Error("Trajeto incompleto");
+    if(Object.keys(names).length!==(campanha?30:32) || rows.length<4300) throw Error("Trajeto incompleto");
     console.log("OK: "+rows.length+" amostras de "+(campanha?"campanha":"controles, movimento e combate")+" identicas no Godot e ES5");
 }

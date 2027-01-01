@@ -35,6 +35,22 @@ function conferir(nav,line) {
     var delta=display.update(s,110,hero,items,foes,false);
     if (!calls || delta.length>=r[8].length) throw Error("Atualizacao parcial de vigor");
 
+    if (s.mira && s.alvo) {
+        if (s.nome!=="ATIRAR" || s.nivel!==8 || !s.pendente) throw Error("Cadencia");
+        var press=JSON.parse(JSON.stringify(s));
+        press.toque=true;
+        var touch=display.update(press,112,hero,items,foes,false);
+        if (touch.length!==2 || touch[0][0]!==0) throw Error("Redesenho desnecessario do gatilho");
+        var empty=JSON.parse(JSON.stringify(s));
+        empty.municao=0; empty.pendente=false; empty.toque=true; empty.alerta="";
+        var redraw=display.update(empty,115,hero,items,foes,false);
+        if (empty.nome!=="VAZIO" || empty.nivel!==-1 ||
+            !redraw.some(function(c){return c[3]==="Sem cartuchos";})) throw Error("Ultimo cartucho");
+        var ready=JSON.parse(JSON.stringify(empty));
+        ready.tiro=12; ready.municao=1;
+        display.update(ready,120,hero,items,foes,false);
+        if (ready.nivel!==12 || ready.nome!=="ATIRAR") throw Error("Sinalizador pronto");
+    }
     // O carimbo acompanha coletas e cortes, mas um giro so muda a seta.
     var saved=0, restored=0, game={handle:7,roomTail:function(n){
         if (n>140*138*2) return -1;

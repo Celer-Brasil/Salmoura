@@ -17,8 +17,16 @@
 [ext_resource type="Resource" path="res://efeitos/sons/breve.tres" id="breve"]
 [ext_resource type="Resource" path="res://efeitos/sons/longo.tres" id="longo"]
 
+[ext_resource type="Resource" path="res://efeitos/sons/pulso.tres" id="pulso"]
+[ext_resource type="Resource" path="res://efeitos/sons/batidas.tres" id="batidas"]
+[ext_resource type="Resource" path="res://efeitos/sons/folego.tres" id="folego"]
+[ext_resource type="Resource" path="res://efeitos/sons/rasgo.tres" id="rasgo"]
 [resource]
 script = ExtResource("banco")
+pulso = ExtResource("pulso")
+batidas = ExtResource("batidas")
+rasgo = ExtResource("rasgo")
+folego = ExtResource("folego")
 passo = ExtResource("passo")
 agua = ExtResource("agua")
 porta = ExtResource("porta")

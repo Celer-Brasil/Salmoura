@@ -48,6 +48,21 @@ size = Vector3(0.66, 2, 0.66)
 [sub_resource type="BoxShape3D" id="box10"]
 size = Vector3(0.58, 2, 0.58)
 
+[sub_resource type="BoxShape3D" id="box11"]
+size = Vector3(0.7, 0.9, 0.7)
+
+[sub_resource type="BoxShape3D" id="box12"]
+size = Vector3(1.56, 0.9, 0.81)
+
+[sub_resource type="BoxShape3D" id="box13"]
+size = Vector3(1, 1.5, 2.81)
+
+[sub_resource type="BoxShape3D" id="box14"]
+size = Vector3(0.55, 0.19, 0.55)
+
+[sub_resource type="BoxShape3D" id="box15"]
+size = Vector3(0.25, 0.62, 0.25)
+
 [node name="corredor" type="Node3D"]
 script = ExtResource("room")
 title = "CORREDOR"
@@ -243,3 +258,23 @@ position = Vector3(3.6, 0.46, -1.75)
 scale = Vector3(1.6, 1.6, 1.6)
 script = ExtResource("prop")
 flag = &"dreno_corredor"
+
+[node name="Barreira11" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(8.9, 0.45, -0.5)
+shape = SubResource("box11")
+
+[node name="Barreira12" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(3.97, 0.45, -0.495)
+shape = SubResource("box12")
+
+[node name="Barreira13" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(11.45, 0.75, -3.695)
+shape = SubResource("box13")
+
+[node name="Barreira14" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(10, 0.095, -3.2)
+shape = SubResource("box14")
+
+[node name="Barreira15" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(9.85, 0.31, -4.5)
+shape = SubResource("box15")

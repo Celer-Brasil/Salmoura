@@ -1,4 +1,4 @@
-function route(rooms, from, to) {
+function route(rooms, from, to, blocked) {
     if (!to || from===to) return [];
     var graph={}, id, i, doors;
     for (id in rooms) {
@@ -6,7 +6,7 @@ function route(rooms, from, to) {
         doors=rooms[id].doors;
         for (i=0;i<doors.length;i++) graph[id].push(doors[i].to);
     }
-    return gd_caminho(null,graph,from,to);
+    return gd_shortest_path(null,graph,from,to,blocked || []);
 }
 
 // A planta so muda nos cortes. Os simbolos usam coordenadas quantizadas do painel.
@@ -145,7 +145,8 @@ function create(S) {
         if (m.comandos.length) {
             if (!refresh && !m.fundo_pronto && previous && offset>=0 && !s.mensagem && !previous.mensagem &&
                 s.alerta===previous.alerta && s.vida===previous.vida && s.toque===previous.toque &&
-                s.ativo===previous.ativo && s.mira===previous.mira) {
+                s.ativo===previous.ativo && s.mira===previous.mira && s.nome===previous.nome &&
+                s.pendente===previous.pendente && (s.tiro===12)===(previous.tiro===12)) {
                 queued=m.comandos;
                 m.comandos=[];
             } else c3dCanvas(S,m.comandos,true);

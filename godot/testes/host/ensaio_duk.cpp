@@ -30,7 +30,7 @@ static duk_ret_t loadFile(duk_context* ctx) {
     const unsigned offset = duk_require_uint(ctx,1);
     std::string path = dir+duk_require_string(ctx,2);
     std::ifstream file(path,std::ios::ate|std::ios::binary);
-    if (!file || offset >= 2600*1024 || file.tellg()>2600*1024-offset || !host.file(path,offset))
+    if (!file || offset >= 2560*1024 || file.tellg()>2560*1024-offset || !host.file(path,offset))
         return DUK_RET_ERROR;
     duk_push_uint(ctx,unsigned(file.tellg()));
     return 1;

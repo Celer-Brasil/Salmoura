@@ -11,7 +11,42 @@ const Instrumentos = preload("instrumentos.gd")
 const LIMITES := Rect2(18,125,988,322)
 const TAMANHOS := {"portao":Vector2(186,224),"aneis":Vector2(192,214),"tanques":Vector2(158,214),
 	"estrelas":Vector2(62,62),"reles":Vector2(82,166),"lastro":Vector2(94,132),"pedido":Vector2(148,120)}
-const GRADE := {"recife":Vector2i(4,4),"tubos":Vector2i(3,3),"otica":Vector2i(6,3),"rumo":Vector2i(3,3)}
+const Grade = preload("res://addons/c3d_fixed/grid.gd")
+const MINIMOS := {
+	"dobre":Vector2(630,176),
+	"velas":Vector2(366,300),
+	"lacres":Vector2(798,154),
+	"ondas":Vector2(834,244),
+	"fita":Vector2(592,110),
+	"sextante":Vector2(320,310),
+	"orbita":Vector2(336,304),
+	"mergulho":Vector2(696,84),
+	"cardume":Vector2(336,304),
+	"enxerto":Vector2(584,260),
+	"viveiro":Vector2(320,310),
+	"malho":Vector2(366,300),
+	"liga":Vector2(732,132),
+	"carga":Vector2(320,310),
+	"amarras":Vector2(732,86),"otica":Vector2(552,282),"rumo":Vector2(294,294),"tubos":Vector2(216,216),
+	"recife":Vector2(256,256),"cristais":Vector2(256,256),"mosaico":Vector2(240,240),
+	"ecos":Vector2(464,264),"pulso":Vector2(240,64)}
+const GRADE := {
+	"dobre":Vector2i(3,1),
+	"velas":Vector2i(3,3),
+	"lacres":Vector2i(7,1),
+	"ondas":Vector2i(3,1),
+	"fita":Vector2i(4,1),
+	"sextante":Vector2i(5,5),
+	"orbita":Vector2i(4,4),
+	"mergulho":Vector2i(6,1),
+	"cardume":Vector2i(4,4),
+	"enxerto":Vector2i(4,1),
+	"viveiro":Vector2i(5,5),
+	"malho":Vector2i(3,3),
+	"liga":Vector2i(6,1),
+	"carga":Vector2i(5,5),
+	"amarras":Vector2i(6,1),"cristais":Vector2i(4,4),"mosaico":Vector2i(3,3),"ecos":Vector2i(4,3),"pulso":Vector2i.ONE,
+	"recife":Vector2i(4,4),"tubos":Vector2i(3,3),"otica":Vector2i(6,3),"rumo":Vector2i(3,3)}
 const PECAS := {
 	"reles":["Rele1","Rele2","Rele3","Rele4","Rele5","Rele6"],
 	"pedido":["Breve","Longo"], "lastro":["Peso1","Peso2","Peso3","Peso4","Peso5","Peso6"],
@@ -31,6 +66,7 @@ var painel := Instrumentos.new()
 var ensaio := false
 var entrada
 var venceu := false
+var fracao_ms := 0.0
 var avisos := PackedStringArray()
 
 
@@ -57,10 +93,22 @@ func grade(d: Dictionary, r: Rect2, id: String) -> void:
 		for v in Regra.VETORES:
 			d.pecas.append(area(Rect2(r.get_center()+Vector2(v)*passo-Vector2(44,44),Vector2(88,88))))
 	else:
+		var grade_ui := get_node("Grade") as Grade
+		if not grade_ui or grade_ui.cells != n:
+			avisos.append("Use C3DGrade com %d colunas e %d linhas." % [n.x,n.y])
+			return
+		if id == "cristais" and (r.position.y < 164 or r.position.x < 100):
+			avisos.append("Reserve espaco acima e a esquerda para os totais.")
+		if id == "pulso" and r.position.y < 350:
+			avisos.append("Posicione o botao abaixo da escala do sonar.")
+		if id in ["amarras","mergulho","liga","fita"] and r.position.y < {"amarras":280,"mergulho":332,"liga":268,"fita":280}[id]:
+			avisos.append("Deixe o mostrador acima dos comandos.")
 		d.passo = n.x
-		for j in n.y:
-			for i in n.x:
-				d.pecas.append(area(Rect2(r.position+Vector2(i,j)*passo+Vector2(2,2),passo-Vector2(4,4))))
+		d.pecas = grade_ui.areas(r,avisos)
+		for rect in d.pecas:
+			if rect[2] < 56 or rect[3] < 48 or (id == "ecos" and rect[2] < 104):
+				avisos.append("Reduza a margem para preservar a area de toque.")
+				break
 
 
 func exportar(m: Regra) -> Dictionary:
@@ -81,8 +129,7 @@ func exportar(m: Regra) -> Dictionary:
 		minimos.Desfazer = Vector2(152,48)
 		minimos.Reiniciar = Vector2(152,48)
 		if id in GRADE:
-			minimos.Grade = {"otica":Vector2(552,282),"rumo":Vector2(294,294),
-				"tubos":Vector2(216,216),"recife":Vector2(256,256)}[id]
+			minimos.Grade = MINIMOS[id]
 		else:
 			for k in PECAS.get(id,[]):
 				minimos[k] = TAMANHOS[id]
@@ -156,6 +203,7 @@ func atualizar() -> void:
 func _ready() -> void:
 	ensaio = not Engine.is_editor_hint() and get_tree().current_scene == self
 	set_process_input(ensaio)
+	set_process(not Engine.is_editor_hint() and name in [&"pulso",&"malho",&"mergulho",&"fita"])
 	if not ensaio and not Engine.is_editor_hint():
 		return
 	var dados: Dictionary = preload("res://jogo/torre.tres").dados()
@@ -175,12 +223,25 @@ func _ready() -> void:
 	else:
 		for filho in get_children():
 			if filho is Control:
+				if filho is Grade:
+					filho.layout_changed.connect(atualizar)
 				filho.item_rect_changed.connect(atualizar)
 				filho.visibility_changed.connect(atualizar)
 				filho.renamed.connect(atualizar)
 		child_order_changed.connect(atualizar)
 	regra = Regra.new(str(name),dados)
 	atualizar()
+
+
+func _process(delta: float) -> void:
+	if regra and is_visible_in_tree() and not venceu and (regra.id=="pulso" or regra.id in regra.dados.correio.ciclos):
+		fracao_ms += minf(delta,0.1)*1000.0
+		var indice := 0 if regra.id=="pulso" else 1
+		var canal: int = regra.a[indice]
+		regra.avancar(int(fracao_ms))
+		fracao_ms -= int(fracao_ms)
+		if canal!=regra.a[indice]:
+			queue_redraw()
 
 
 func comandos() -> Array:
@@ -204,7 +265,7 @@ func _draw() -> void:
 	painel.pintar(self)
 	if venceu:
 		draw_rect(Rect2(0,452,1024,148),Color("091922"))
-		draw_string(ThemeDB.fallback_font,Vector2(0,530),"Resolvido!    R   Repetir      Esc   Sair",HORIZONTAL_ALIGNMENT_CENTER,1024,26,Color("ffc579"))
+		draw_string(ThemeDB.fallback_font,Vector2(0,530),"Resolvido!    E / R   Repetir      Esc   Sair",HORIZONTAL_ALIGNMENT_CENTER,1024,26,Color("ffc579"))
 
 
 func jogar(op: int) -> void:
@@ -227,8 +288,8 @@ func jogar(op: int) -> void:
 		regra.reiniciar()
 		for n in painel.rodas:
 			fim = regra.jogar(n)
-		if not fim and not ensaio:
-			fechou.emit()
+	elif op == -5 and regra.segredo:
+		regra.erro = ""
 	elif op >= 0:
 		fim = regra.jogar(op)
 	if not fim or regra.id == "pedido":
@@ -258,11 +319,14 @@ func tecla(k: int) -> void:
 		jogar(-1)
 	elif not regra:
 		return
-	elif k == KEY_R:
+	elif k == KEY_R or (venceu and k in [KEY_E,KEY_ENTER,KEY_SPACE]):
 		jogar(-3)
+	elif venceu:
+		return
 	elif k == KEY_Z and not regra.segredo:
 		jogar(-2)
 	elif regra.segredo and k >= KEY_0 and k <= KEY_9:
+		regra.erro = ""
 		painel.rodas[painel.cursor] = k-KEY_0
 		painel.cursor = (painel.cursor+1)%3
 		queue_redraw()

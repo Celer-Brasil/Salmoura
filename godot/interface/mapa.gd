@@ -2,7 +2,8 @@
 extends Control
 ## Carta do ilheu. Os retangulos dos filhos definem desenho, toque e navegacao.
 const Author = preload("res://addons/c3d_fixed/author.gd")
-const DIRECOES := [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]
+const Focus = preload("res://addons/c3d_fixed/focus_graph.gd")
+const DIRECOES := Focus.DIRECTIONS
 var arte := preload("folhas.gd").new()
 var objetivo := "Marque uma sala para traçar a rota"
 var placas := ["Bombas  ?", "Cartas  ?", "Rádio  ?"]
@@ -47,51 +48,23 @@ func _get_configuration_warnings() -> PackedStringArray:
 	return author.errors
 
 
-func vizinho(areas: Dictionary, origem: String, direcao: Vector2) -> String:
-	var melhor := INF
-	var destino := origem
-	for id in areas:
-		var delta: Vector2 = areas[id].get_center() - areas[origem].get_center()
-		var frente := delta.dot(direcao)
-		var lateral := absf(delta.cross(direcao))
-		if frente > 0 and lateral <= frente and frente + lateral * 3 < melhor:
-			destino = id
-			melhor = frente + lateral * 3
-	return destino
-
-
 func exportar(author: Author, ambientes: Dictionary) -> Dictionary:
 	var minimos := {}
 	for id in ambientes:
 		minimos[id] = Vector2(166,46)
 	if size != Vector2(1024,600) or position != Vector2.ZERO or rotation or scale != Vector2.ONE:
 		author.errors.append("Mapa: mantenha a origem e as dimensoes de 1024 x 600")
-	var areas := author.controls(self,minimos,[Rect2(380,92,256,346),Rect2(10,250,1004,188)])
+	var areas := author.controls(self,minimos,[Rect2(380,92,256,346),Rect2(10,250,1004,188),Rect2(10,90,402,175),Rect2(610,90,402,176)])
 	var botoes := {}
-	var vizinhos := {}
+	var vizinhos := Focus.build(areas,author.errors)
 	var linhas := []
 	for id in areas:
 		var r: Rect2 = areas[id]
 		var c := r.get_center().floor()
 		botoes[id] = [int(c.x),int(c.y),int(r.position.x),int(r.position.y),int(r.size.x),int(r.size.y)]
-		vizinhos[id] = []
-		for direcao in DIRECOES:
-			vizinhos[id].append(vizinho(areas,id,direcao))
 		for porta in ambientes[id].doors:
 			if porta.to in areas and not [porta.to,id] in linhas:
 				linhas.append([id,porta.to])
-	for inicio in areas:
-		var fila := [inicio]
-		var vistos := {}
-		while fila:
-			var id: String = fila.pop_back()
-			if id in vistos:
-				continue
-			vistos[id] = true
-			fila.append_array(vizinhos[id])
-		if vistos.size() != areas.size():
-			author.errors.append("Mapa: nem todas as salas sao acessiveis pelo direcional a partir de " + inicio)
-			break
 	var rodape := author.controls(self,{"Pistas":Vector2(146,48),"Voltar":Vector2(146,48)},[Rect2(600,500,408,92)])
 	var layout := {"botoes":botoes,"vizinhos":vizinhos,"linhas":linhas,"ordem":areas.keys()}
 	for id in rodape:

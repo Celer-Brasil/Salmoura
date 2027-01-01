@@ -14,6 +14,19 @@ func _initialize() -> void:
 	assert(problema.is_empty(),problema)
 	var saida := OS.get_cmdline_user_args()[0]
 	arquivo = FileAccess.open(saida, FileAccess.WRITE)
+	for par in [["cofre","registro"],["socorro","diario"],["canal","sinal"]]:
+		assert(rodar("anotacao",[par[0],{},[]])=="")
+		assert(rodar("anotacao",[par[0],{par[1]:true},[]])==tabela.locks[par[0]][1])
+	assert(rodar("anotacao",["armario",{"quadro":true},[]])=="")
+	assert(rodar("anotacao",["armario",{"quadro":true},["bilhete"]])==tabela.armario)
+	assert(rodar("anotacao",["rumo",{"rota":true},[]])=="NLSLN")
+	for id in ["guincho","lacre"]:
+		var etapas := ["tanques","rumo","canal"] if id=="lacre" else ["recife","lastro","pedido"]
+		var f := {}
+		for k in range(4):
+			assert(rodar("anotacao",[id,f,[]])==tabela.locks[id][1].left(k)+"?".repeat(3-k))
+			if k<3:
+				f[etapas[k]]=true
 	var portas := {}
 	var grafo := {}
 	var pontos := {}
@@ -143,6 +156,55 @@ func _initialize() -> void:
 		rodar("inventario",[s])
 		rodar("placas",[s.feitos])
 		rodar("pistas",[s.feitos,s.mochila])
+	var desvio := estado()
+	desvio.sala = "salina"
+	desvio.mochila = ["sinalizador"]
+	desvio.visitados.maquinas = true
+	desvio.feitos = {"armario":true,"otica":true,"reles":true}
+	assert(not rodar("abrir",[desvio,"sonar",""]))
+	assert(rodar("requisito",[desvio,"mosaico"])!="")
+	assert(rodar("requisito",[desvio,"pulso"])!="")
+	for tarefa in ["cristais","mosaico","ecos","pulso"]:
+		if tarefa == "ecos":
+			assert(rodar("abrir",[desvio,"sonar",""]))
+			desvio.sala = "sonar"
+		assert(desvio.sala.capitalize() in rodar("objetivo",[desvio]))
+		assert(rodar("requisito",[desvio,tarefa])=="")
+		rodar("premiar",[desvio,tarefa])
+		assert(rodar("papel",[desvio,tarefa])=="")
+		assert(rodar("premiar",[desvio,tarefa]).is_empty())
+		var pistas: Array = rodar("pistas",[desvio.feitos,desvio.mochila])
+		assert(pistas[-2 if tarefa=="pulso" else -1][1]==tabela.games[tarefa][3])
+	var ala := desvio.duplicate(true)
+	assert(not rodar("abrir",[ala,"velorio",""]) and not rodar("abrir",[ala,"cripta",""]))
+	for local in ["sinos","velorio","cripta"]:
+		assert(rodar("abrir",[ala,local,""]))
+		ala.sala = local
+		var chave: String = {"sinos":"dobre","velorio":"velas","cripta":"lacres"}[local]
+		assert(rodar("papel",[ala,chave])==chave)
+		assert(rodar("premiar",[ala,chave]).size()>0)
+		assert(rodar("premiar",[ala,chave]).is_empty())
+		assert(rodar("pistas",[ala.feitos,ala.mochila]).back()[1]==tabela.games[chave][3])
+	assert(ala.municao==desvio.municao+regras.carga_socorro)
+	ala.feitos.portao = true
+	assert("amanhã" in str(rodar("premiar",[ala,"fim"])))
+	assert(desvio.mochila.count("cantil")==1)
+	# Percorra os dois circuitos na ordem inversa da caminhada.
+	for nome in ["doca","fundicao","estufa","aquario","cupula","telegrafo"]:
+		assert(rodar("abrir",[desvio,nome,""]))
+		desvio.sala = nome
+		var dupla: Array = tabela.correio.salas[nome]
+		assert(rodar("requisito",[desvio,dupla[1]])!="")
+		for tarefa in dupla:
+			assert(tabela.games[tarefa][0] in rodar("objetivo",[desvio]))
+			assert(rodar("requisito",[desvio,tarefa])=="")
+			assert(rodar("premiar",[desvio,tarefa]).size()>0)
+			assert(rodar("premiar",[desvio,tarefa]).is_empty())
+			rodar("pistas",[desvio.feitos,desvio.mochila])
+		if nome=="estufa":
+			assert(not rodar("abrir",[desvio,"telegrafo",""]))
+	desvio.feitos.portao = true
+	assert("Lia imita" in rodar("premiar",[desvio,"fim"])[1])
 	for modo in ["treino","visita"]:
 		var sessao: Dictionary = rodar("preparar_modo",[modo])
 		sessao.itens.clear()
@@ -170,6 +232,14 @@ func _initialize() -> void:
 			assert(rodar("vazamento",[v,100,1,esquiva])==0)
 		assert(v.aviso=="Pressão alta! Esquive")
 		assert(rodar("vazamento",[v,100,1,esquiva])==(0 if esquiva else 12))
+	var ecos := estado()
+	ecos.feitos = {"portao":true,"outra_sonar":true}
+	assert("segundo coração" in str(rodar("premiar",[ecos.duplicate(true),"fim"])))
+	for eco in tabela.assombros:
+		ecos.feitos["outra_"+eco[0]] = true
+		rodar("pistas",[ecos.feitos,[]])
+	assert("8 de 8" in str(rodar("pistas",[ecos.feitos,[]])))
+	assert("botas no bote" in str(rodar("premiar",[ecos,"fim"])))
 	var turno := estado()
 	for id in tabela.turno:
 		assert(rodar("vestigio",[turno.feitos,id])==id)
@@ -179,11 +249,13 @@ func _initialize() -> void:
 	assert(turno.municao==6 and rodar("pistas",[turno.feitos,[]]).size()==6)
 	turno.feitos.portao = true
 	assert("capitania" in rodar("premiar",[turno,"fim"])[1])
-	assert(metodos.size() == 22)
+	assert(rodar("desvios",[{}])==["telegrafo"])
+	assert(rodar("desvios",[desvio.feitos])==[])
+	assert(metodos.size() == 24)
 	testar_campanha()
 	regras = jogo.interacao
 	testar_alvos(alvos)
-	assert(metodos.size() == 25)
+	assert(metodos.size() == 27)
 	arquivo.close()
 	jogo.free()
 	print("OK: progressao, recompensas unicas, consumo de chaves e pistas")

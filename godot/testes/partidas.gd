@@ -56,6 +56,11 @@ func executar() -> void:
 		jogo.comando(KEY_E)
 		if modo == "treino":
 			assert(jogo.inimigos.size() == 2 and jogo.inimigos[1].arraia)
+			jogo.municao = 0
+			jogo.comando(KEY_Q)
+			assert(jogo.mira and jogo.mais_perto())
+			jogo.comando(KEY_E)
+			assert(jogo.municao == 0 and not jogo.mensagem and jogo.disparo.ate < 0)
 		else:
 			assert(jogo.sala.name == &"atrio" and jogo.feitos.otica)
 		jogo.comando(KEY_ESCAPE)

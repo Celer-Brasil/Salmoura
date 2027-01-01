@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1")
 titulo = "COFRE DE SOCORRO"
-instrucao = "Efetivo por turno. Veja o diário do átrio."
+instrucao = "Opcional. Leia o diário na mesa do Átrio."
 codigo = "263"
 resposta = "A tampa traz onze nomes riscados."

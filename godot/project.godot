@@ -11,13 +11,15 @@ config_version=5
 [application]
 
 config/name="Salmoura"
-config/version="0.28.0"
+config/version="0.35.0"
 run/main_scene="res://interface/abertura.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Celer/SalmouraGodot"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
 [c3d_fixed]
+
+rig_profiles={"res://atores/dalva.tscn": "res://ferramentas/dalva_ual2.json"}
 
 s31_export=true
 device_manifest="res://ferramentas/celeros/app.json"

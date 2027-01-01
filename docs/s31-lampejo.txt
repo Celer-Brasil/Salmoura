@@ -1,0 +1,15 @@
+S31FPS inicio casos=13
+S31FPS sozinha fps=46.43 p95=22 max=22 lentos=0 cortes=0 vida=100 c50=1677081 c95=1796126 n=50 ms=1077 entrada=1021 desc=0 tris=522 luz=0 esquiva=0 mun=8 paint=827369 refl=0
+S31FPS semhalo fps=46.38 p95=22 max=22 lentos=0 cortes=0 vida=100 c50=4092595 c95=4371416 n=50 ms=1078 entrada=693 desc=0 tris=1551 luz=0 esquiva=0 mun=8 paint=2216517 refl=0
+S31FPS saltar fps=46.43 p95=22 max=22 lentos=0 cortes=0 vida=100 c50=4181968 c95=4441358 n=50 ms=1077 entrada=693 desc=0 tris=1551 luz=0 esquiva=0 mun=8 paint=2378276 refl=0
+S31FPS ouvir fps=44.60 p95=22 max=65 lentos=1 cortes=0 vida=100 c50=4093084 c95=4289047 n=50 ms=1121 entrada=693 desc=0 tris=1552 luz=0 esquiva=0 mun=8 paint=2313393 refl=0
+S31FPS sozinha fps=46.38 p95=22 max=22 lentos=0 cortes=0 vida=100 c50=1655729 c95=1805816 n=50 ms=1078 entrada=692 desc=0 tris=522 luz=0 esquiva=0 mun=8 paint=784953 refl=0
+S31FPS semhalo fps=46.43 p95=22 max=22 lentos=0 cortes=0 vida=100 c50=4113210 c95=4257899 n=50 ms=1077 entrada=693 desc=0 tris=1551 luz=0 esquiva=0 mun=8 paint=2240255 refl=0
+S31FPS saltar fps=46.38 p95=22 max=22 lentos=0 cortes=0 vida=100 c50=4192875 c95=4364400 n=50 ms=1078 entrada=693 desc=0 tris=1551 luz=0 esquiva=0 mun=8 paint=2296318 refl=0
+S31FPS ouvir fps=46.38 p95=22 max=22 lentos=0 cortes=0 vida=100 c50=4078417 c95=4309355 n=50 ms=1078 entrada=692 desc=0 tris=1552 luz=0 esquiva=0 mun=8 paint=2250733 refl=0
+S31FPS sozinha fps=46.38 p95=22 max=22 lentos=0 cortes=0 vida=100 c50=1657706 c95=1771776 n=50 ms=1078 entrada=693 desc=0 tris=522 luz=0 esquiva=0 mun=8 paint=819788 refl=0
+S31FPS semhalo fps=46.38 p95=22 max=22 lentos=0 cortes=0 vida=100 c50=4099806 c95=4264581 n=50 ms=1078 entrada=694 desc=0 tris=1551 luz=0 esquiva=0 mun=8 paint=2215959 refl=0
+S31FPS saltar fps=46.38 p95=22 max=22 lentos=0 cortes=0 vida=100 c50=4183801 c95=4298760 n=50 ms=1078 entrada=693 desc=0 tris=1551 luz=0 esquiva=0 mun=8 paint=2296188 refl=0
+S31FPS ouvir fps=46.38 p95=22 max=22 lentos=0 cortes=0 vida=100 c50=4079201 c95=4222554 n=50 ms=1078 entrada=693 desc=0 tris=1552 luz=0 esquiva=0 mun=8 paint=2295546 refl=0
+S31FPS perfeita fps=45.78 p95=22 max=44 lentos=5 cortes=0 vida=100 c50=3681812 c95=4285468 n=370 ms=8083 entrada=693 desc=0 tris=1551 luz=19 esquiva=14 mun=10 paint=769247 refl=0
+S31FPS fim

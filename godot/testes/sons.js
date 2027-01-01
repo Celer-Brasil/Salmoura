@@ -18,6 +18,6 @@ if (typeof process!=="undefined") {
     var create=require("node:vm").runInNewContext(mod,{module:{}});
     var rows=fs.readFileSync(process.argv[3],"utf8").trim().split("\n");
     rows.forEach(function(line){conferir(create,line);});
-    if (rows.length!==9216) throw Error("Roteiro incompleto");
+    if (rows.length!==20*20*36) throw Error("Roteiro incompleto");
     console.log("OK: "+rows.length+" comparacoes de audio no Godot e ES5");
 }

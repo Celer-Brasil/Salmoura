@@ -41,6 +41,21 @@ size = Vector3(1.08, 2, 0.72)
 [sub_resource type="BoxShape3D" id="box8"]
 size = Vector3(0.78, 2, 0.78)
 
+[sub_resource type="BoxShape3D" id="box9"]
+size = Vector3(0.7, 0.9, 0.7)
+
+[sub_resource type="BoxShape3D" id="box10"]
+size = Vector3(0.62, 0.76, 0.62)
+
+[sub_resource type="BoxShape3D" id="box11"]
+size = Vector3(0.55, 0.33, 0.3)
+
+[sub_resource type="BoxShape3D" id="box12"]
+size = Vector3(0.6, 0.88, 0.6)
+
+[sub_resource type="BoxShape3D" id="box13"]
+size = Vector3(0.25, 0.62, 0.25)
+
 [node name="radio" type="Node3D"]
 script = ExtResource("room")
 title = "RÁDIO"
@@ -175,3 +190,23 @@ rotation = Vector3(0, 1.5708, 0)
 especie = "arraia"
 apos_item = -1
 mare_alta = true
+
+[node name="Barreira09" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(5.8, 0.45, -0.5)
+shape = SubResource("box9")
+
+[node name="Barreira10" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(3.8, 0.38, -0.4)
+shape = SubResource("box10")
+
+[node name="Barreira11" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(3.15, 0.165, -0.35)
+shape = SubResource("box11")
+
+[node name="Barreira12" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(3.6, 0.44, -6.2)
+shape = SubResource("box12")
+
+[node name="Barreira13" type="CollisionShape3D" parent="Obstaculos"]
+position = Vector3(5.6, 0.31, -6.35)
+shape = SubResource("box13")

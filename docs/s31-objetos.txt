@@ -1,0 +1,37 @@
+# Passada da bancada SalmouraBench na Guition S31 em 2026-12-31 (CelerOS 1.22.0, API 70, CPU 320 MHz),
+# com os fundos reassados com os objetos gerados e o indice arredondado. Sem trafego na ponte durante a passada.
+# Gerar a tabela: python3 testes/host/bancada.py --log docs/s31-objetos.txt --mhz 320
+[local.c3d.salmourabench] S31FPS inicio casos=26
+[local.c3d.salmourabench] S31MESAS dobre=65 velas=65 lacres=86 ondas=107 fita=65 sextante=86 orbita=86 mergulho=65
+[local.c3d.salmourabench] S31MESAS cardume=86 enxerto=64 viveiro=86 malho=87 liga=65 carga=86 amarras=86 portao=86
+[local.c3d.salmourabench] S31MESAS pedido=65 recife=87 lastro=65 rumo=86 tubos=107 tanques=65 estrelas=86 aneis=64
+[local.c3d.salmourabench] S31MESAS cristais=64 mosaico=64 ecos=64 pulso=64 guincho=64 socorro=64 cofre=65 canal=65
+[local.c3d.salmourabench] S31MESAS lacre=65 armario=65 reles=87 otica=86
+[local.c3d.salmourabench] S31FPS galpao fps=44.96 p95=24 max=48 lentos=4 cortes=0 vida=100 c50=2550803 c95=4788063 n=135 ms=3003 entrada=1219 desc=0 paint=1986271 refl=0
+[local.c3d.salmourabench] S31FPS atrio fps=46.39 p95=23 max=25 lentos=0 cortes=0 vida=100 c50=2781769 c95=3808434 n=135 ms=2910 entrada=707 desc=0 paint=1549009 refl=0
+[local.c3d.salmourabench] S31FPS corredor fps=45.06 p95=27 max=36 lentos=7 cortes=0 vida=100 c50=4172675 c95=4683540 n=135 ms=2996 entrada=812 desc=0 paint=2070461 refl=0
+[local.c3d.salmourabench] S31FPS bombas fps=45.76 p95=25 max=38 lentos=6 cortes=0 vida=78 c50=3696311 c95=4424041 n=135 ms=2950 entrada=680 desc=0 paint=1317829 refl=0
+[local.c3d.salmourabench] S31FPS maquinas fps=45.75 p95=24 max=36 lentos=5 cortes=0 vida=78 c50=3317257 c95=4642007 n=135 ms=2951 entrada=853 desc=0 paint=1485666 refl=0
+[local.c3d.salmourabench] S31FPS arquivo fps=46.41 p95=23 max=24 lentos=0 cortes=0 vida=100 c50=3503559 c95=3980829 n=135 ms=2909 entrada=762 desc=0 paint=1764088 refl=0
+[local.c3d.salmourabench] S31FPS alojamento fps=46.06 p95=24 max=35 lentos=4 cortes=0 vida=78 c50=3209500 c95=4503046 n=135 ms=2931 entrada=627 desc=0 paint=1231306 refl=0
+[local.c3d.salmourabench] S31FPS cartas fps=45.58 p95=23 max=47 lentos=2 cortes=0 vida=100 c50=2347089 c95=4575638 n=135 ms=2962 entrada=735 desc=0 paint=1907971 refl=0
+[local.c3d.salmourabench] S31FPS oficina fps=46.42 p95=24 max=26 lentos=0 cortes=0 vida=100 c50=2579012 c95=4115880 n=135 ms=2908 entrada=739 desc=0 paint=1048103 refl=0
+[local.c3d.salmourabench] S31FPS radio fps=46.38 p95=24 max=31 lentos=1 cortes=0 vida=100 c50=2497684 c95=4362085 n=135 ms=2911 entrada=741 desc=0 paint=1179055 refl=0
+[local.c3d.salmourabench] S31FPS vigia fps=41.76 p95=36 max=40 lentos=21 cortes=0 vida=100 c50=4197831 c95=5469495 n=135 ms=3233 entrada=731 desc=0 paint=2367980 refl=0
+[local.c3d.salmourabench] S31FPS lanterna fps=43.10 p95=35 max=48 lentos=12 cortes=0 vida=100 c50=2696077 c95=5178195 n=135 ms=3132 entrada=735 desc=0 paint=2655652 refl=0
+[local.c3d.salmourabench] S31FPS doca fps=46.41 p95=24 max=27 lentos=1 cortes=0 vida=100 c50=1844065 c95=3423239 n=135 ms=2909 entrada=711 desc=0 paint=575445 refl=0
+[local.c3d.salmourabench] S31FPS fundicao fps=46.38 p95=23 max=26 lentos=0 cortes=0 vida=100 c50=1820323 c95=3361042 n=135 ms=2911 entrada=724 desc=0 paint=585163 refl=0
+[local.c3d.salmourabench] S31FPS estufa fps=46.39 p95=23 max=26 lentos=0 cortes=0 vida=100 c50=1743519 c95=3272121 n=135 ms=2910 entrada=752 desc=0 paint=595061 refl=0
+[local.c3d.salmourabench] S31FPS aquario fps=44.63 p95=26 max=50 lentos=5 cortes=0 vida=100 c50=3138977 c95=5302574 n=135 ms=3025 entrada=714 desc=0 paint=1722959 refl=0
+[local.c3d.salmourabench] S31FPS cupula fps=44.33 p95=29 max=49 lentos=9 cortes=0 vida=100 c50=3564137 c95=5553072 n=135 ms=3045 entrada=697 desc=0 paint=1846891 refl=0
+[local.c3d.salmourabench] S31FPS telegrafo fps=46.39 p95=23 max=26 lentos=0 cortes=0 vida=100 c50=1801739 c95=3317259 n=135 ms=2910 entrada=750 desc=0 paint=701486 refl=0
+[local.c3d.salmourabench] S31FPS salina fps=44.97 p95=26 max=48 lentos=5 cortes=0 vida=100 c50=2962247 c95=5100632 n=135 ms=3002 entrada=747 desc=0 paint=1847683 refl=0
+[local.c3d.salmourabench] S31FPS sonar fps=44.02 p95=30 max=48 lentos=12 cortes=0 vida=100 c50=3672410 c95=5968551 n=135 ms=3067 entrada=709 desc=0 paint=1874663 refl=0
+[local.c3d.salmourabench] S31FPS sinos fps=44.61 p95=24 max=50 lentos=5 cortes=0 vida=100 c50=2566069 c95=5079717 n=135 ms=3026 entrada=780 desc=0 paint=2343898 refl=0
+[local.c3d.salmourabench] S31FPS velorio fps=46.41 p95=23 max=24 lentos=0 cortes=0 vida=100 c50=1741383 c95=2169779 n=135 ms=2909 entrada=717 desc=0 paint=610551 refl=0
+[local.c3d.salmourabench] S31FPS cripta fps=43.38 p95=36 max=49 lentos=10 cortes=0 vida=100 c50=2850132 c95=5822366 n=135 ms=3112 entrada=752 desc=0 paint=2365763 refl=0
+[local.c3d.salmourabench] S31FPS disparos fps=40.90 p95=36 max=38 lentos=29 cortes=0 vida=100 c50=4450983 c95=5547380 n=135 ms=3301 entrada=808 desc=0 paint=2378085 refl=0
+[local.c3d.salmourabench] S31FPS desvio fps=45.99 p95=23 max=42 lentos=4 cortes=0 vida=56 c50=2841861 c95=3084035 n=450 ms=9785 entrada=840 desc=0 paint=1255836 refl=0 curva=274 cm=97
+[local.c3d.salmourabench] S31FPS maquete fps=46.41 p95=23 max=23 lentos=0 cortes=0 vida=100 c50=5729990 c95=5951967 n=135 ms=2909 entrada=731 desc=0 paint=3550989 refl=26
+[local.c3d.salmourabench] S31FPS fim
+[local.c3d.salmourabench] sessao=167.5s saida=exitApp heap 7988959->7978411 pico_blocos=28673 falhas_alloc=0

@@ -1,5 +1,5 @@
 @tool
-extends Resource
+extends "res://addons/c3d_fixed/routes.gd"
 ## Regras comuns ao Godot e ao CelerOS. Guarde uma copia por partida.
 
 @export_group("Ressaca")
@@ -47,8 +47,19 @@ extends Resource
 
 @export_group("Acesso")
 ## Destino e marco obrigatorio, mesmo que Dalva ja tenha a chave.
-@export var barreiras: Dictionary[String,String] = {"atrio":"otica","radio":"tanques"}
+@export var barreiras: Dictionary[String,String] = {"atrio":"otica","radio":"tanques","sinos":"pulso","velorio":"dobre","cripta":"velas",
+	"sonar":"mosaico",
+	"aquario":"carga","fundicao":"carga","cupula":"mergulho","estufa":"malho","telegrafo":"enxerto"}
 @export var avisos: Dictionary[String,String] = {
+	"aquario":"Leve a caixa de cartas até a marca na Doca.",
+	"fundicao":"Libere a carga na bancada leste da Doca.",
+	"cupula":"Recupere a lente no mergulho do Aquário.",
+	"estufa":"Termine de rebitar a chave na Fundição.",
+	"telegrafo":"O Telégrafo precisa da seiva da Estufa.",
+	"sinos":"Emita os três pulsos no Sonar para abrir a escotilha.",
+	"velorio":"Responda ao sineiro na bancada leste dos Sinos.",
+	"cripta":"Apague as nove velas no Velório.",
+	"sonar":"Restaure a fileira de placas na bancada leste da Salina.",
 	"atrio":"Ligue o gerador e alinhe os espelhos para liberar a escada.",
 	"radio":"Escada inundada. Drene a passagem na casa de bombas."
 }
@@ -115,6 +126,9 @@ func configurar(torre: Dictionary) -> String:
 	dados.turno_ids = dados.turno.keys()
 	dados.rescue = {}
 	dados.notas_ids = dados.notes.keys()
+	dados.rumos = ""
+	for n in preload("mecanismo.gd").RUMO:
+		dados.rumos += "NLSO"[int(n)]
 	if mares.size() != 5:
 		return "O quadro de mares precisa de cinco leituras"
 	var leituras := []
@@ -197,6 +211,45 @@ func objetivo(s: Dictionary) -> String:
 		return "Restaure a energia nas máquinas"
 	if not f.has("otica"):
 		return "Alinhe os espelhos nas máquinas"
+	if s.sala in dados.correio.salas:
+		var tarefas: Array = dados.correio.salas[s.sala]
+		for j in range(2):
+			if not f.has(tarefas[j]):
+				return ("Oeste   /   " if j==0 else "Leste   /   ")+dados.games[tarefas[j]][0]
+		if f.has("ondas"):
+			return "Correio entregue   /   Volte à Oficina pela Doca"
+		if f.has("enxerto") and f.has("sextante"):
+			return "Dois circuitos ativos   /   Vá ao Telégrafo"
+		if s.sala=="aquario" and not f.has("sextante"):
+			return "Porta leste   /   Leve a lente à Cúpula"
+		if s.sala=="fundicao" and not f.has("enxerto"):
+			return "Porta leste   /   Leve a chave à Estufa"
+		if not f.has("sextante"):
+			return "Doca   /   Porta norte para o Aquário"
+		return "Doca   /   Porta leste para a Fundição"
+	if s.sala == "salina":
+		if not f.has("cristais"):
+			return "Salina   /   Conte os cristais a oeste"
+		if not f.has("mosaico"):
+			return "Salina   /   Ordene as placas a leste"
+		if not f.has("pulso"):
+			return "Salina   /   Porta leste para o Sonar"
+	if s.sala=="sonar" and f.has("pulso") and not f.has("lacres"):
+		return "Desvio opcional   /   Sinos ao norte"
+	if s.sala=="sinos":
+		if f.has("lacres"):
+			return "Volte ao Sonar pela porta sul"
+		if f.has("dobre"):
+			return "Porta oeste   /   Velório"
+		return "Sinos   /   Responda a leste" if f.has("sineiro") else "Sinos   /   Leia a carta a oeste"
+	if s.sala=="velorio":
+		if f.has("lacres"):
+			return "Volte aos Sinos pela porta leste"
+		return "Porta norte   /   Cripta" if f.has("velas") else "Velório   /   Apague as velas a leste"
+	if s.sala=="cripta":
+		return "Volte ao Velório pela porta sul" if f.has("lacres") else "Cripta   /   Rompa os lacres a leste"
+	if s.sala == "sonar" and not f.has("pulso"):
+		return "Sonar   /   Encontre os pares a oeste" if not f.has("ecos") else "Sonar   /   Emita o pulso a leste"
 	if not s.visitados.has("atrio"):
 		return "Suba a escada nas máquinas"
 	if not f.has("luz"):
@@ -204,6 +257,12 @@ func objetivo(s: Dictionary) -> String:
 			return instrucoes["tubos"]
 		for tarefa in ordem_torre:
 			if not f.has(tarefa):
+				if tarefa == "cofre" and not f.has("registro"):
+					return "Arquivo   /   Leia o livro de bordo"
+				if tarefa == "rumo" and not s.visitados.has("cartas"):
+					return "Arquivo   /   Porta oeste para Cartas"
+				if tarefa == "rumo" and not f.has("rota"):
+					return "Cartas   /   Leia a carta de navegação"
 				return instrucoes[tarefa]
 		return "Toque na lente para acender o farol"
 	var dreno: String = "dreno_"+s.sala
@@ -232,6 +291,8 @@ func chave(s: Dictionary, destino: String, local: String) -> String:
 
 
 func bloqueio(s: Dictionary, destino: String, local: String) -> String:
+	if destino=="telegrafo" and not s.feitos.has("sextante"):
+		return "O Telégrafo precisa da boia da Cúpula."
 	if destino in barreiras and not s.feitos.has(barreiras[destino]):
 		return avisos.get(destino,"A passagem está bloqueada.")
 	var item := chave(s,destino,local)
@@ -272,7 +333,7 @@ func papel(s: Dictionary, ponto: String) -> String:
 	if id in ["quadro","radio","armario","reles","otica"]:
 		return id
 	if id in dados.notes:
-		return "" if f.has(id) else id
+		return "" if f.has(id) and id not in ["diario","registro","sinal","rota"] else id
 	if f.has(id) or id in ordem_resgate:
 		return ""
 	return id if id in dados.locks or id in dados.games or id == "luz" else ""
@@ -304,7 +365,7 @@ func rotulo(s: Dictionary, id: String, destino: String, local: String) -> String
 	if id == "corpo" or (id in ["armario","reles","otica"] and s.feitos.has(id)):
 		return "OLHAR"
 	if id in dados.notes or id == "quadro":
-		return "LER"
+		return "RELER" if s.feitos.has(id) else "LER"
 	if id in dados.locks:
 		return "COFRE"
 	match id:
@@ -362,6 +423,14 @@ func achado(item: String, nome: String, qtd: int, dica: String) -> Array:
 
 
 func requisito(s: Dictionary, id: String) -> String:
+	if s.sala in dados.correio.salas:
+		var dupla: Array = dados.correio.salas[s.sala]
+		if id==dupla[1] and not s.feitos.has(dupla[0]):
+			return "Comece a oeste. "+dados.games[dupla[0]][0]+"."
+	if id == "mosaico" and not s.feitos.has("cristais"):
+		return "Sem energia. Regule os cristais na bancada oeste."
+	if id == "pulso" and not s.feitos.has("ecos"):
+		return "Sinal misturado. Separe os ecos no receptor a oeste."
 	if id == "portao" and pendente(s.feitos)!="":
 		return "O cais está sob pressão. "+aviso_dreno(s.feitos)
 	if id in dados.drenos and papel(s,id)=="":
@@ -440,6 +509,12 @@ func premiar(s: Dictionary, id: String) -> Array:
 		for postal in dados.postais:
 			if not s.feitos.has(postal):
 				completo = false
+		if s.feitos.has("lacres"):
+			final.append("Lia pendura o lacre na proa. Ao nascer do sol a data muda. Continua sendo amanhã.")
+		if s.feitos.has("pulso"):
+			final.append("Lia imita os três pulsos batendo no casco. Era ela no outro extremo do fio. Dalva responde com os nós dos dedos.")
+		if s.feitos.has("ondas"):
+			final.append("Do outro lado da baía, seis janelas se acendem. Lia reconhece a padaria pelo cheiro antes mesmo de avistar a placa.")
 		if completo:
 			final.append(dados.epilogo)
 		var equipe: bool = dados.turno_ids.size()>0
@@ -448,11 +523,27 @@ func premiar(s: Dictionary, id: String) -> Array:
 				equipe = false
 		if equipe:
 			final.append("Dalva liga o rádio e lê cada nome em voz alta. A capitania tenta interromper. Lia segura o botão até o fim da lista.")
-		final.append("Na volta, o feixe corta a névoa. Desta vez, as três sombras no casco se movem juntas.")
+		var livre: bool = dados.assombros.size()>0
+		for rastro_sala in dados.assombros:
+			if not s.feitos.has("outra_"+rastro_sala[0]):
+				livre = false
+		if livre:
+			final.append("Dalva deixa as botas no bote. Na areia, ao lado de cada pegada sua, aparece a marca de uma bota.")
+			final.append("Dalva para. As marcas de bota seguem sozinhas até o mar. Pela primeira vez, o silêncio dura.")
+		else:
+			if s.feitos.has("outra_sonar"):
+				final.append("Lia tira o fone do sonar. 'O segundo coração ainda está batendo.' Dalva corta o fio. O som passa para o casco.")
+			final.append("Na volta, o feixe corta a névoa. Desta vez, as três sombras no casco se movem juntas.")
 		return final
 	var regra: Array = dados.games.get(id,dados.locks.get(id,[]))
 	if regra.size() > 4:
 		coletar(s,regra[4],1)
+	if id in ["mergulho","malho","ondas","lacres"]:
+		coletar(s,"cartuchos",carga_socorro)
+		return [regra[3],str(carga_socorro)+" cartuchos no compartimento da bancada."]
+	if id == "pulso":
+		coletar(s,"cartuchos",carga_socorro)
+		return [regra[3],str(carga_socorro)+" cartuchos e um cantil no armário do sonar."]
 	if id == "socorro":
 		coletar(s,"cantil",1)
 		coletar(s,"cartuchos",carga_socorro)
@@ -465,25 +556,11 @@ func premiar(s: Dictionary, id: String) -> Array:
 
 
 func caminho(grafo: Dictionary, de: String, ate: String) -> Array:
-	if ate == "" or de == ate or de not in grafo or ate not in grafo:
-		return []
-	var fila := [de]
-	var anteriores := {}
-	anteriores[de] = de
-	while fila.size() > 0:
-		var id: String = fila.pop_front()
-		for adj in grafo[id]:
-			if adj in anteriores:
-				continue
-			anteriores[adj] = id
-			if adj == ate:
-				var passos := []
-				while ate != de:
-					passos.push_front(ate)
-					ate = anteriores[ate]
-				return passos
-			fila.append(adj)
-	return []
+	return shortest_path(grafo,de,ate,[])
+
+
+func desvios(f: Dictionary) -> Array:
+	return [] if f.has("sextante") and f.has("enxerto") else ["telegrafo"]
 
 
 func inventario(s: Dictionary) -> Array:
@@ -506,6 +583,25 @@ func quadro() -> String:
 	return texto
 
 
+## O caderno e os mecanismos consultam as mesmas fichas, inclusive nos saves antigos.
+func anotacao(id: String, f: Dictionary, mochila: Array) -> String:
+	if id == "armario" and f.has("quadro") and "bilhete" in mochila:
+		return dados.especiais.armario[1]
+	if id=="dobre" and f.has("sineiro"):
+		return "BORDO    /    GRAVE    AGUDO    MÉDIO    GRAVE"
+	if id == "rumo" and f.has("rota"):
+		return dados.rumos
+	if (id == "cofre" and f.has("registro")) or (id == "socorro" and f.has("diario")) or (id == "canal" and f.has("sinal")):
+		return dados.locks[id][1]
+	if id == "lacre" or id == "guincho":
+		var etapas := ["tanques","rumo","canal"] if id == "lacre" else ["recife","lastro","pedido"]
+		var numero := ""
+		for i in range(3):
+			numero += dados.locks[id][1][i] if f.has(etapas[i]) else "?"
+		return numero
+	return ""
+
+
 func pistas(f: Dictionary, mochila: Array) -> Array:
 	var notas := []
 	if "bilhete" in mochila:
@@ -515,6 +611,14 @@ func pistas(f: Dictionary, mochila: Array) -> Array:
 	for nome in dados.notas_ids:
 		if f.has(nome):
 			var recado: Array = dados.notes[nome].duplicate()
+			if nome == "registro":
+				recado[0] += "   /   Cofre do Arquivo   " + anotacao("cofre",f,mochila)
+			elif nome == "diario":
+				recado[0] += "   /   Socorro   " + anotacao("socorro",f,mochila)
+			elif nome == "rota":
+				recado[0] += "   /   " + anotacao("rumo",f,mochila)
+			elif nome == "sinal":
+				recado[0] += "   /   " + anotacao("canal",f,mochila)
 			if nome in dados.postais:
 				var lidos := 0
 				for postal in dados.postais:
@@ -522,6 +626,27 @@ func pistas(f: Dictionary, mochila: Array) -> Array:
 						lidos += 1
 				recado.append(dados.colecao+"   /   "+str(lidos)+" de "+str(dados.postais.size()))
 			notas.append(recado)
+	if f.has("rota") or f.has("cristais") or f.has("ecos"):
+		var pista := "A escotilha no piso de Cartas leva à Salina. Comece na bancada oeste."
+		for etapa in ["cristais","mosaico","ecos","pulso"]:
+			if f.has(etapa):
+				pista = dados.games[etapa][3]
+		notas.append(["Três batidas   /   Desvio opcional",pista])
+	if f.has("pulso"):
+		var dobre := "A escotilha ao norte do Sonar se abriu. Há sinos do outro lado."
+		for etapa in ["dobre","velas","lacres"]:
+			if f.has(etapa):
+				dobre = dados.games[etapa][3]
+		notas.append(["O último toque   /   Desvio opcional",dobre])
+	if f.has("tubos") or f.has("amarras"):
+		var linha := "Abra a escotilha no piso da Oficina. Desembarace os cabos e mova a caixa na Doca."
+		if f.has("carga"):
+			linha = "Norte da Doca / Aquário e Cúpula. Leste / Fundição e Estufa. Ligue os dois circuitos."
+		if f.has("ondas"):
+			linha = dados.games.ondas[3]
+		elif f.has("sextante") and f.has("enxerto"):
+			linha = "Os dois circuitos estão ligados. Entre no Telégrafo pela Cúpula ou pela Estufa."
+		notas.append(["Correio das Ilhas",linha,"Boia   /   "+("Ativa" if f.has("sextante") else "Sem luz"),"Seiva   /   "+("Ativa" if f.has("enxerto") else "Sem fluxo")])
 	if f.has("estrelas"):
 		notas.append(["Constelação","Leia as placas das bombas, das cartas e do rádio, nessa ordem."])
 	if f.has("lastro"):
@@ -531,6 +656,16 @@ func pistas(f: Dictionary, mochila: Array) -> Array:
 		for dreno in dados.drenos_ids:
 			folha.append(dados.setores[dreno]+("   /   Fechado" if f.has(dreno) else "   /   Sob pressão"))
 		notas.append(folha)
+	var sombras := 0
+	var proxima := ""
+	for rastro_sala in dados.assombros:
+		if f.has("outra_"+rastro_sala[0]):
+			sombras += 1
+		elif not proxima:
+			proxima = rastro_sala[1]
+	if sombras or f.has("outra_galpao"):
+		var rastro := "O último rastro leva ao mar." if not proxima else "Ainda há passos em "+proxima+"."
+		notas.append(["A Outra   /   "+str(sombras)+" de "+str(dados.assombros.size()),"PARE quando ela escutar. FUJA do vermelho ou esquive no bote. Não gaste balas.","Esquive dentro do círculo no clarão branco. Termine sem erros para ganhar um cartucho extra.",rastro])
 	var lidos_turno := 0
 	for chave_id in dados.turno_ids:
 		if f.has(chave_id):

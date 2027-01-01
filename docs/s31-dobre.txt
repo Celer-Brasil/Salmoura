@@ -1,0 +1,9 @@
+[app:local.c3d.salmourado] S31FPS inicio casos=6
+[app:local.c3d.salmourado] S31MESAS dobre=71 velas=64 lacres=86
+[app:local.c3d.salmourado] S31FPS sinos fps=45.42 p95=22 max=64 lentos=10 cortes=0 vida=100 c50=3870716 c95=4402290 n=510 ms=11229 entrada=1065 desc=0 tris=1569 luz=36 esquiva=28 mun=10 pico=247 cPico=4431689
+[app:local.c3d.salmourado] S31FPS velorio fps=46.40 p95=22 max=22 lentos=0 cortes=0 vida=100 c50=1666820 c95=1822842 n=180 ms=3879 entrada=695 desc=0 tris=530 luz=0 esquiva=0 mun=8 pico=1 cPico=1648706
+[app:local.c3d.salmourado] S31FPS cripta fps=45.43 p95=22 max=44 lentos=14 cortes=0 vida=100 c50=3758327 c95=4310977 n=660 ms=14527 entrada=704 desc=0 tris=1569 luz=37 esquiva=28 mun=10 pico=59 cPico=4461964
+[app:local.c3d.salmourado] S31FPS sinos fps=45.68 p95=22 max=43 lentos=8 cortes=0 vida=100 c50=3715219 c95=4292952 n=510 ms=11165 entrada=708 desc=0 tris=1569 luz=36 esquiva=28 mun=10 pico=172 cPico=3710212
+[app:local.c3d.salmourado] S31FPS velorio fps=46.39 p95=22 max=22 lentos=0 cortes=0 vida=100 c50=1538789 c95=1622287 n=180 ms=3880 entrada=691 desc=0 tris=506 luz=0 esquiva=0 mun=8 pico=0 cPico=1537024
+[app:local.c3d.salmourado] S31FPS cripta fps=45.43 p95=22 max=43 lentos=14 cortes=0 vida=100 c50=3836287 c95=4348838 n=660 ms=14528 entrada=702 desc=0 tris=1572 luz=37 esquiva=28 mun=10 pico=57 cPico=4297844
+[app:local.c3d.salmourado] S31FPS fim

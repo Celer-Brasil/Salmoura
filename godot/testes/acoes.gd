@@ -142,10 +142,44 @@ func _initialize() -> void:
 						for marca in [-1,0,10,11,319,320,389,390,800]:
 							var quadro := base.duplicate()
 							rodar("perseguir",[quadro,ms*0.001,dist,lado,livre,regras.marcas.golpes["arraia" if arraia else "crosta"].avanco+marca,marca == 800])
+			f.life = 4
+			f.does = "ataca"
+			f.alerta = true
 			rodar("ferir",[f,1])
+			assert(f.contra and f.life == 3-regras.dano_contragolpe and not f.furia)
+			assert(rodar("pausa",[f]) == regras.pausa_forte)
+			var recuo := 0.0
+			for i in 60:
+				rodar("perseguir",[f,ms*0.001,1.8,0,true,200,false])
+				recuo -= f.passo
+			assert(is_equal_approx(recuo,regras.empurrao_contragolpe) and f.does == "dor")
+			rodar("perseguir",[f,ms*0.001,1.8,0,true,200,true])
+			f.ofusca = true
+			rodar("perseguir",[f,ms*0.001,3.0,0.1,true,0,false])
+			var passo: float = regras.passo_arraia if arraia else regras.passo_crosta
+			assert(is_equal_approx(f.passo,passo*ms*0.001*regras.passo_ofuscado))
+			f.life = 2
+			rodar("ferir",[f,1])
+			assert(not f.contra and f.furia == not arraia)
+			assert(rodar("pausa",[f]) == regras.pausa_acerto)
 			rodar("perseguir",[f,ms*0.001,0.8,0,true,200,true])
+			rodar("perseguir",[f,ms*0.001,3.0,0.1,true,0,false])
+			assert(is_equal_approx(f.passo,passo*ms*0.001*(regras.passo_ofuscado if arraia else regras.pressa_furia)))
 			rodar("ferir",[f,100])
 			rodar("perseguir",[f,ms*0.001,0.8,0,true,200,true])
+	# Na fronteira da antecipação só há um tiro. Toques vencidos não ficam ativos.
+	var fila := {"ate":-1.0,"pronto":1000.0}
+	var inicio: int = 1000-regras.antecipar_tiro
+	assert(not rodar("gatilho",[fila,inicio-1,true,true,2]))
+	assert(not rodar("gatilho",[fila,1000,false,true,2]) and fila.ate<0)
+	assert(not rodar("gatilho",[fila,inicio,true,true,2]))
+	assert(rodar("gatilho",[fila,1000,false,true,2]) and fila.ate<0)
+	assert(rodar("carga_tiro",[fila,1000])==0)
+	assert(rodar("carga_tiro",[fila,fila.pronto-1])==11)
+	assert(rodar("carga_tiro",[fila,fila.pronto])==12)
+	assert(not rodar("gatilho",[fila,fila.pronto,false,true,1]))
+	assert(not rodar("gatilho",[fila,fila.pronto-1,true,true,1]))
+	assert(not rodar("gatilho",[fila,fila.pronto,false,false,1]) and fila.ate<0)
 	for alvo in [false,true]:
 		var arma := {"ate":-1.0,"pronto":0.0}
 		for t in [0, regras.intervalo_tiro-regras.antecipar_tiro-1, regras.intervalo_tiro, regras.intervalo_tiro+1]:
@@ -159,12 +193,64 @@ func _initialize() -> void:
 			for ocupado in [false,true]:
 				rodar("ferimento",[vida,imune,ocupado])
 	consultas()
+	var falha := {"fase":0.0}
+	var quedas := 0
+	for i in 700:
+		var energia: float = rodar("oscilar",[falha,22.0,3,false])
+		quedas += int(energia == regras.energia_falha)
+	assert(quedas >= 20 and quedas <= 28)
+	assert(rodar("oscilar",[falha,22.0,1,false]) == regras.energia_sala)
+	for i in 20:
+		rodar("oscilar",[falha,22.0,0,true])
+	assert(rodar("oscilar",[falha,22.0,0,true]) == regras.energia_outra)
 	var guarda := {}
 	rodar("nascer",[guarda,false,0,1.25])
 	for distancia in [1.26,1.25,1.24]:
 		rodar("perseguir",[guarda,0.5,distancia,0.0,true,0.0,false])
 		assert(guarda.does == ("anda" if distancia < 1.25 else "espera"))
-	assert(metodos.size()==23)
+	var t := {"nivel":0,"intervalo":0.0,"restante":0.0,"aviso":"","eco":3200.0}
+	assert(rodar("escutar",[t,3200,"arquivo"])=="batidas")
+	assert(rodar("escutar",[t,3000,"arquivo"])=="")
+	rodar("nascer",[guarda,false,0,4.0])
+	assert(not rodar("perceber",[guarda,9.0,true,true,t]) and t.nivel==1)
+	assert(rodar("escutar",[t,20,"arquivo"])=="pulso")
+	assert(rodar("escutar",[t,30,"arquivo"])=="")
+	assert(rodar("perceber",[guarda,1.0,false,true,t]))
+	assert(not rodar("perceber",[guarda,18.0,false,false,t]))
+	assert(rodar("perceber",[guarda,18.0,true,false,t]) and guarda.wake)
+	rodar("perseguir",[guarda,0.5,4.25,0.0,false,0.0,false])
+	assert(guarda.does=="anda")
+	assert(rodar("perceber",[guarda,1.0,false,true,t]) and t.nivel==3)
+	for local in regras.aparicoes:
+		for caso in ["andar","esquivar","falhar","precisa"]:
+			var sombra := {}
+			rodar("assombrar",[sombra,local,0.0,0.0,{},"campanha"])
+			var x := 1.2
+			var vida := 100 if caso=="andar" else 5
+			var premios := 0
+			for passo in 180:
+				if sombra.etapa==2:
+					if caso=="andar" and sombra.fugir and x==sombra.tx:
+						x += 1.25
+					if caso=="falhar" and not sombra.fugir:
+						x += 0.02
+				var precisa: bool = caso=="precisa" and sombra.etapa==2 and sombra.lampejo and not sombra.aparou
+				rodar("reflexo",[sombra,100.0,x,0.0,caso=="esquivar" or precisa,vida,0])
+				vida += sombra.cura-sombra.dano
+				assert(vida>=1)
+				premios += sombra.bonus+sombra.cura
+				if not sombra.ativa:
+					break
+			assert(not sombra.ativa)
+			if local=="galpao":
+				assert(premios==0 and vida==(100 if caso=="andar" else 5))
+			elif caso=="falhar":
+				assert(premios==0 and vida==1)
+			elif caso=="precisa":
+				assert(sombra.precisa and premios==11 and vida==15)
+			else:
+				assert(premios==(1 if caso=="andar" else 10))
+	assert(metodos.size()==30)
 	regras = jogo.entrada.Perfil
 	var pad := {}
 	var b: Dictionary = jogo.entrada.botoes
@@ -183,6 +269,6 @@ func _initialize() -> void:
 					rodar("apontar",[mira,1000+atraso*passo,passo in [0,2],disparar,pressionado,passo<4])
 	arquivo.close()
 	jogo.free()
-	assert(metodos.size()==25)
+	assert(metodos.size()==32)
 	print("OK: ",metodos.size()," metodos de controles, movimento e combate executados no Godot")
 	quit()
