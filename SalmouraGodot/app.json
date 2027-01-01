@@ -1,0 +1,25 @@
+{
+  "name": "SalmouraGodot",
+  "packageName": "local.c3d.salmouragodot",
+  "version": "0.28.0",
+  "api": 62,
+  "author": "CelerOS",
+  "type": "Game",
+  "category": "Arcade",
+  "description": "Sobreviva no Ilhéu Raso e resgate a tripulação. Guition S31 com CLRN. Na primeira abertura, baixe 8,4 MiB por Wi-Fi para o microSD. Depois, jogue offline.",
+  "changelog": "Novo menu com atalhos ilustrados, indicação de vigor e dicas para explorar ou treinar sem alterar a campanha. Mantém as partidas anteriores.",
+  "boards": [
+    "guition-s31"
+  ],
+  "requires": [
+    "native",
+    "psram"
+  ],
+  "permissions": [
+    "input",
+    "fs",
+    "net"
+  ],
+  "topbar": false,
+  "main": "main.js"
+}
